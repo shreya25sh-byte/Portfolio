@@ -10,7 +10,7 @@ import RAPIER from "./vendor/rapier.es.js";
 export default async function initJenga3D(root, { CORE, FLUFF, say, onScore, onEnd }) {
   await RAPIER.init();
   const scene3 = root.querySelector("#jg-scene");
-  const L = 3, H = 0.6, W = 1, GAP = 0.025;            // block: length, height, width (a real Jenga block is 15:3:5)
+  const L = 3, H = 0.6, W = 1, GAP = 0.035;            // block: length, height, width (a real Jenga block is 15:3:5)
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const touchOnly = matchMedia("(hover: none)").matches;
   const HINT = touchOnly
@@ -240,11 +240,11 @@ export default async function initJenga3D(root, { CORE, FLUFF, say, onScore, onE
     dead = won = false; score = 0; onScore(0); held = null; endT = 0; topCount = 0;
     root.classList.remove("is-down", "is-won");
     blocks = layout().map((d) => {
-      const b = { ...d, k: 1 + (rnd() - 0.5) * 0.006, mesh: meshFor(d), home: slot(d.li, d.bi), out: false, onTop: false, warned: false, glow: 0 };
+      const b = { ...d, k: 1 + (rnd() - 0.5) * 0.004, mesh: meshFor(d), home: slot(d.li, d.bi), out: false, onTop: false, warned: false, glow: 0 };
       b.mesh.scale.set(b.k, 1, 1);
       // real blocks are never perfectly square: a hair of yaw and offset each
-      b.home.quat.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), (rnd() - 0.5) * 0.012));
-      b.home.pos.x += (rnd() - 0.5) * 0.02; b.home.pos.z += (rnd() - 0.5) * 0.02;
+      b.home.quat.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), (rnd() - 0.5) * 0.004));   // under the gap between blocks, so neighbours never touch side to side
+      b.home.pos.x += (rnd() - 0.5) * 0.008; b.home.pos.z += (rnd() - 0.5) * 0.008;
       return b;
     });
     blocks.forEach((b) => b.mesh.material.forEach((m) => (m.emissiveIntensity = 0)));
