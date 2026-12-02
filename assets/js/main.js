@@ -1316,14 +1316,12 @@ if (jenga) {
       if (!e.isIntersecting) return;
       io3.disconnect();
       import(new URL("assets/js/jenga3d.js?v=20261202a", document.baseURI).href)
-        .then((m) => {
-          three = m.default(jenga, {
-            CORE, FLUFF, say,
-            onScore: (n) => (scoreEl.textContent = n),
-            onEnd: (won, proof) => (won ? confetti(50) : showOver(proof)),
-          });
-          jenga.classList.add("is-3d");
-        })
+        .then((m) => m.default(jenga, {
+          CORE, FLUFF, say,
+          onScore: (n) => (scoreEl.textContent = n),
+          onEnd: (won, proof) => (won ? confetti(50) : showOver(proof)),
+        }))
+        .then((api) => { three = api; jenga.classList.add("is-3d"); })
         .catch(() => {});
     }, { rootMargin: "400px" });
     io3.observe(jenga);
