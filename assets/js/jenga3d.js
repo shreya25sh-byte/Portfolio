@@ -122,7 +122,7 @@ export default function initJenga3D(root, { CORE, FLUFF, say, onScore, onEnd }) 
       }
     }
     root.classList.remove("is-down", "is-won");
-    say('<span class="mono">Hover a block · tap to pull · drag to spin</span>');
+    say(matchMedia("(hover: none)").matches ? '<span class="mono">Tap a block to read it · tap again to pull · drag to spin</span>' : '<span class="mono">Hover a block · tap to pull · drag to spin</span>');
   };
 
   // ---------- easing + motion helpers ----------
@@ -152,6 +152,16 @@ export default function initJenga3D(root, { CORE, FLUFF, say, onScore, onEnd }) 
   };
   const glow = (b, v) => b && b.mesh.material.forEach((m) => (m.emissiveIntensity = v));
   const cv = renderer.domElement;
+  const touchHint = '<span class="mono">Tap a block to read it · tap again to pull · drag to spin</span>';
+  if (matchMedia("(hover: none)").matches) say(touchHint);
+  // hover (mouse) or first tap (touch): lift the block a little, glow it and show what it is
+  const select = (b) => {
+    if (b === hovered) return;
+    glow(hovered, 0); hovered = b; glow(b, 0.18); idle = 0;
+    cv.style.cursor = b ? "pointer" : "grab";
+    if (b) say(b.proof ? `<b>${b.name}</b> · ${b.proof}` : `<b>${b.name}</b>`);
+    else if (!dead && matchMedia("(hover: none)").matches) say(touchHint);   // tapped empty space: let go of the selection
+  };
   cv.addEventListener("pointerdown", (e) => { drag = { x: e.clientX, y: e.clientY }; moved = false; cv.setPointerCapture(e.pointerId); });
   cv.addEventListener("pointermove", (e) => {
     if (drag) {
@@ -160,11 +170,18 @@ export default function initJenga3D(root, { CORE, FLUFF, say, onScore, onEnd }) 
       vTheta = -dx * 0.008; theta += vTheta; phi = Math.min(1.1, Math.max(0.08, phi + dy * 0.004));
       drag = { x: e.clientX, y: e.clientY }; idle = 0; return;
     }
-    const b = dead ? null : pick(e);
-    if (b !== hovered) { glow(hovered, 0); hovered = b; glow(b, 0.18); cv.style.cursor = b ? "pointer" : "grab"; if (b) say(b.proof ? `<b>${b.name}</b> · ${b.proof}` : `<b>${b.name}</b>`); }
+    if (e.pointerType !== "mouse") return;                                 // touch has no hover: selection happens on tap
+    select(dead ? null : pick(e));
   });
-  cv.addEventListener("pointerleave", () => { glow(hovered, 0); hovered = null; });
-  cv.addEventListener("pointerup", (e) => { const wasDrag = moved; drag = null; if (!wasDrag) { const b = pick(e); if (b) pull(b); } });
+  cv.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") { glow(hovered, 0); hovered = null; } });
+  cv.addEventListener("pointerup", (e) => {
+    const wasDrag = moved; drag = null;
+    if (wasDrag || dead) return;
+    const b = pick(e);
+    // mouse: the hover already showed it, so a click pulls. touch: first tap shows it, a second tap on the same block pulls
+    if (e.pointerType === "mouse" || (b && b === hovered)) { if (b) pull(b); }
+    else select(b);
+  });
 
   // a resting block is a flat box: footprint rectangle (centre, long-axis direction, half sizes) plus a bottom and top height
   const foot = (pos, quat, y0) => {
@@ -388,7 +405,7 @@ export default function initJenga3D(root, { CORE, FLUFF, say, onScore, onEnd }) 
     if (!visible) { last = now; return; }
     const dt = Math.min(0.033, (now - last) / 1000); last = now;
     if (!drag) { if (Math.abs(vTheta) > 1e-4 && !reduced) { theta += vTheta; vTheta *= 0.92; } else vTheta = 0; }
-    if (!drag && !reduced) { idle += dt; if (idle > 1.5) theta += dt * 0.12; }
+    if (!drag && !reduced) { idle += dt; if (idle > 1.5 && !hovered) theta += dt * 0.12; }   // never turn the tower while you're aiming at a block
     anims = anims.filter((a) => a(dt));
     // ease the camera back while the tower comes down so the whole spill stays in frame
     radius += ((root.classList.contains("is-down") ? baseRadius * 1.35 : baseRadius) - radius) * Math.min(1, dt * 2);

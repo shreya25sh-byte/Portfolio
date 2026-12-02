@@ -1271,7 +1271,7 @@ if (jenga) {
       }
       tower.appendChild(layer);
     }
-    say('<span class="mono">Hover a block · tap to pull · drag to spin</span>');
+    say(matchMedia("(hover: none)").matches ? '<span class="mono">Tap a block to read it · tap again to pull · drag to spin</span>' : '<span class="mono">Hover a block · tap to pull · drag to spin</span>');
   };
   const pull = (b, li) => {
     if (dead || moved || b.classList.contains("is-out")) return;
@@ -1315,7 +1315,7 @@ if (jenga) {
     const io3 = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io3.disconnect();
-      import(new URL("assets/js/jenga3d.js?v=20261123c", document.baseURI).href)
+      import(new URL("assets/js/jenga3d.js?v=20261202a", document.baseURI).href)
         .then((m) => {
           three = m.default(jenga, {
             CORE, FLUFF, say,
