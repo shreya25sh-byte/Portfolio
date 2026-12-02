@@ -117,7 +117,7 @@ export default async function initJenga3D(root, { CORE, FLUFF, say, onScore, onE
   const tex = (c) => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t; };
   // a box with rounded edges and smooth normals across them, so every edge picks up a highlight
   const roundedBox = (w, h, d, r) => {
-    const g = new THREE.BoxGeometry(1, 1, 1, 6, 6, 6), p = g.attributes.position, n = g.attributes.normal;
+    const g = new THREE.BoxGeometry(1, 1, 1, 6, 6, 6), p = g.attributes.position, n = g.attributes.normal, uv = g.attributes.uv;
     const half = [w / 2, h / 2, d / 2], v = new THREE.Vector3(), inner = new THREE.Vector3();
     // pull the grid lines next to each face edge in to within r, so the rounding has vertices to bend
     const remap = (u, hv) => { const a = Math.abs(u), s = Math.sign(u); if (a > 0.49) return s * hv; if (a > 0.3) return s * (hv - r * 0.45); if (a > 0.15) return s * (hv - r); return u * 2 * (hv - r); };
@@ -125,6 +125,11 @@ export default async function initJenga3D(root, { CORE, FLUFF, say, onScore, onE
       v.set(remap(p.getX(i), half[0]), remap(p.getY(i), half[1]), remap(p.getZ(i), half[2]));
       inner.set(THREE.MathUtils.clamp(v.x, -half[0] + r, half[0] - r), THREE.MathUtils.clamp(v.y, -half[1] + r, half[1] - r), THREE.MathUtils.clamp(v.z, -half[2] + r, half[2] - r));
       const off = v.clone().sub(inner);
+      // texture coordinates follow the final shape, so a label keeps its proportions instead of stretching with the edge band
+      const fx = n.getX(i), fy = n.getY(i), fz = n.getZ(i), xn = v.x / w + 0.5, yn = v.y / h + 0.5, zn = v.z / d + 0.5;
+      if (Math.abs(fx) > 0.5) uv.setXY(i, fx > 0 ? 1 - zn : zn, yn);
+      else if (Math.abs(fy) > 0.5) uv.setXY(i, xn, fy > 0 ? 1 - zn : zn);
+      else uv.setXY(i, fz > 0 ? xn : 1 - xn, yn);
       if (off.lengthSq() > 1e-10) { off.normalize(); v.copy(inner).addScaledVector(off, r); n.setXYZ(i, off.x, off.y, off.z); }
       p.setXYZ(i, v.x, v.y, v.z);
     }
