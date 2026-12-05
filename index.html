@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261205f">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261205g">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -276,12 +276,12 @@
             <div class="jenga__hud">
               <span class="mono jenga__score"><b id="jg-score">0</b> / <span id="jg-total">6</span> shortcuts caught</span>
               <div class="jenga__ctrl">
-                <button type="button" data-rot="-1" aria-label="Rotate left">↺</button>
-                <button type="button" data-rot="1" aria-label="Rotate right">↻</button>
+                <button type="button" data-rot="-1" aria-label="Rotate left"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.7"/><path d="M4 4v4h4"/></svg></button>
+                <button type="button" data-rot="1" aria-label="Rotate right"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v4h-4"/></svg></button>
                 <button type="button" class="jenga__rebuild" id="jg-rebuild">Rebuild</button>
               </div>
             </div>
-            <div class="jenga__scene" id="jg-scene"><div class="jenga__tower" id="jg-tower"></div><div class="jenga__floor" aria-hidden="true"></div><div class="jenga__over" id="jg-over" hidden role="status"><p class="jenga__over-k mono" id="jg-over-k">The tower fell</p><p class="jenga__over-lesson" id="jg-over-lesson">Every research step holds the design up.</p><button type="button" class="btn btn--accent jenga__again" id="jg-again">↻ Rebuild the tower</button><p class="jenga__over-proof" id="jg-over-proof" tabindex="0"></p></div></div>
+            <div class="jenga__scene" id="jg-scene"><div class="jenga__tower" id="jg-tower"></div><div class="jenga__floor" aria-hidden="true"></div><div class="jenga__over" id="jg-over" hidden role="status"><p class="jenga__over-k mono" id="jg-over-k">The tower fell</p><p class="jenga__over-lesson" id="jg-over-lesson">Every research step holds the design up.</p><button type="button" class="btn btn--accent jenga__again" id="jg-again"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v4h-4"/></svg>Rebuild the tower</button><p class="jenga__over-proof" id="jg-over-proof" tabindex="0"></p></div></div>
             <p class="jenga__caption" id="jg-caption" aria-live="polite"><span class="mono">Hover a block · tap to pull · drag to spin</span></p>
           </div>
       </div>
@@ -329,7 +329,7 @@
       </div>
     </section>
     <dialog class="demo" id="demo" aria-labelledby="demo-title">
-    <div class="demo__head"><div><span class="mono demo__kicker" id="demo-kicker"></span><h3 id="demo-title"></h3></div><button type="button" class="demo__x" data-demo-close aria-label="Close">✕</button></div>
+    <div class="demo__head"><div><span class="mono demo__kicker" id="demo-kicker"></span><h3 id="demo-title"></h3></div><button type="button" class="demo__x" data-demo-close aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <div class="demo__body" id="demo-body"></div>
     <div class="demo__foot"><span class="mono" id="demo-note"></span><a class="demo__link" id="demo-link" href="#">Read the case study →</a></div>
   </dialog>
@@ -403,7 +403,7 @@
   <button class="tldr-fab" data-tldr aria-haspopup="dialog"><span class="timer" aria-hidden="true"></span>30-second version</button>
   <div class="tldr-panel" role="dialog" aria-modal="true" aria-labelledby="tldr-title" aria-hidden="true">
     <div class="tldr-card">
-      <button class="tldr-close" aria-label="Close">✕</button>
+      <button class="tldr-close" aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       <span class="mono">For busy recruiters</span>
       <h3 id="tldr-title">Shreya, <span class="serif">in 30 seconds.</span></h3>
       <ul>
@@ -422,6 +422,6 @@
     </div>
   </div>
 
-  <script src="assets/js/main.js?v=20261205f"></script>
+  <script src="assets/js/main.js?v=20261205g"></script>
 </body>
 </html>

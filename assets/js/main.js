@@ -455,7 +455,7 @@ if (figs.length) {
   lb.setAttribute("role", "dialog");
   lb.setAttribute("aria-modal", "true");
   lb.setAttribute("aria-label", "Image preview");
-  lb.innerHTML = '<img alt=""><p></p><button aria-label="Close">✕</button>';
+  lb.innerHTML = '<img alt=""><p></p><button aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>';
   document.body.appendChild(lb);
   let last;
   const close = () => { lb.classList.remove("is-on"); last?.focus(); };
@@ -1321,7 +1321,7 @@ if (jenga) {
     const io3 = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io3.disconnect();
-      import(new URL("assets/js/jenga3d.js?v=20261205f", document.baseURI).href)
+      import(new URL("assets/js/jenga3d.js?v=20261205g", document.baseURI).href)
         .then((m) => m.default(jenga, {
           CORE, FLUFF, say,
           onScore: (n) => (scoreEl.textContent = n),

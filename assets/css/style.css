@@ -4174,3 +4174,34 @@ a.ext, b.ext, .work__item .ext, .xrow .ext { display: inline !important; padding
   .contact .footer { margin-top: 32px !important; }
 }
 @media (prefers-reduced-motion: reduce) { .toc a::after { transition: none; } }
+
+/* ===== Type scale (Dec 2026): 11.5 labels · 14 small UI · 16 body · 20/22/26/32 headings · fluid display =====
+   Snaps the stray in-between sizes found in an audit onto the scale. */
+/* labels never under 11px (Shreya's floor) */
+.work__talks .mono, .ticket__sub, .work__cta, .work__cta i, .likert__ends span { font-size: 11.5px !important; }
+/* small UI text: one step, 14px */
+.work__talks .ext, .tlx__row label span, .reqs__legend, .bar-row__label, .bar-row__val, .work__name,
+.seg button, .hbar span, .ld__meta b, .lattoy__chips button, .tabs button, .tiers__end,
+.xcard__stat span, .about-stats span, .impact__stats span, .method span, .rq__t, .big-stat span { font-size: 14px !important; }
+/* running text never under 16px */
+ul.work .work__desc, .about__text p, .about__text p strong, .about__text p .accent, .tools__track li, .tools__track li span,
+.xp__role span, .steps3 b, .tlx__row label b, .method b, .funnel__bar span, .lattoy__meter span { font-size: 16px !important; }
+/* card and widget titles: one heading step */
+h3.h-4, .insight h3, .likert__head h3, .tasks b, .finding__body h3 { font-size: 22px !important; line-height: 1.2; letter-spacing: -0.01em; }
+@media (max-width: 600px) { h3.h-4, .insight h3, .likert__head h3, .tasks b, .finding__body h3 { font-size: 20px !important; } }
+/* figures in data blocks read as numbers */
+.impact__num, .about-stats b, .impact__stats b, .big-stat b, .bar-row__val, .xcard__stat, .ld__meta b, .loader__count, [data-count] { font-variant-numeric: tabular-nums lining-nums; }
+ul.work li.work__item p.work__desc, .about .about__text p.reveal, .about .about__text p.reveal * { font-size: 16px !important; }
+.mgrid a.method b { font-size: 16px !important; } .mgrid a.method span { font-size: 14px !important; }
+/* chapter subheadings: one step (26 desktop, 22 phone) */
+section.chapter h3.reveal, section.chapter .prose h3, .fig-row .reveal h3, .reqs__needs h3 { font-size: 26px !important; line-height: 1.15; }
+@media (max-width: 600px) { section.chapter h3.reveal, section.chapter .prose h3, .fig-row .reveal h3, .reqs__needs h3 { font-size: 22px !important; } }
+#about .about__text p, #about .about__text p * { font-size: 16px !important; }
+ul.work .work__item[data-id] .work__desc { font-size: 16px !important; }
+/* citations inside flex rows: grow the tap area invisibly instead of padding the row taller */
+.work__talks .ext, .xrow .ext { padding-block: 0 !important; position: relative; }
+.work__talks .ext::before, .xrow .ext::before { content: ""; position: absolute; inset: -10px -4px; }
+/* One icon family: line icons (2px stroke, round caps) instead of text glyphs for close / rotate / rebuild */
+.jenga__again { display: inline-flex !important; align-items: center; gap: 8px; }
+.tldr-close, .demo__x, .lightbox > button, .jenga__ctrl button[data-rot] { display: inline-grid !important; place-items: center; }
+.tldr-close svg, .demo__x svg, .lightbox > button svg { width: 18px; height: 18px; }
