@@ -4294,3 +4294,11 @@ h3.h-4.mono, .insight h3.h-4.mono, dt, .mono b.st-15, .ticket__title { font-weig
 /* Geist has no italic file: emphasis in body text is medium weight instead */
 p em, li em, td, th, td b { font-style: normal !important; }
 p em, li em { font-weight: 500; }
+/* Jenga: while the 3D tower loads, show a quiet placeholder instead of the flat backup tower */
+.jenga.is-loading3d .jenga__tower, .jenga.is-loading3d .jenga__floor { visibility: hidden; }
+.jenga.is-loading3d .jenga__scene { background: #1b1918; }
+.jenga.is-loading3d .jenga__scene::after { content: "Setting up the tower…"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); color: #a8a59d; font: 500 14px/1 var(--f-sans); animation: jgLoad 1.4s ease-in-out infinite; }
+@keyframes jgLoad { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .jenga.is-loading3d .jenga__scene::after { animation: none; } }
+.jenga.is-loading3d .jenga__scene { height: 520px; }
+@media (max-width: 640px) { .jenga.is-loading3d .jenga__scene { height: 440px; } }

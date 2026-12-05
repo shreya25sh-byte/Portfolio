@@ -1318,18 +1318,22 @@ if (jenga) {
   // Upgrade to real 3D + physics when the section is near (the CSS tower stays as the fallback)
   const webgl = (() => { try { return !!document.createElement("canvas").getContext("webgl2"); } catch { return false; } })();
   if (webgl) {
+    // hold the flat tower back while the 3D one loads, so it never flashes first; it returns only if 3D fails or stalls
+    jenga.classList.add("is-loading3d");
+    const fallback = () => jenga.classList.remove("is-loading3d");
+    const stall = setTimeout(() => { if (!three) fallback(); }, 8000);
     const io3 = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io3.disconnect();
-      import(new URL("assets/js/jenga3d.js?v=20261205o", document.baseURI).href)
+      import(new URL("assets/js/jenga3d.js?v=20261205p", document.baseURI).href)
         .then((m) => m.default(jenga, {
           CORE, FLUFF, say,
           onScore: (n) => (scoreEl.textContent = n),
           onEnd: (won, proof) => (won ? confetti(50) : showOver(proof)),
         }))
-        .then((api) => { three = api; jenga.classList.add("is-3d"); })
-        .catch(() => {});
-    }, { rootMargin: "400px" });
+        .then((api) => { three = api; clearTimeout(stall); jenga.classList.add("is-3d"); jenga.classList.remove("is-loading3d"); })
+        .catch(() => { clearTimeout(stall); fallback(); });
+    }, { rootMargin: "900px" });
     io3.observe(jenga);
   }
 }
