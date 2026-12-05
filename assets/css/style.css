@@ -528,7 +528,7 @@ section { position: relative; }
 .insight .mono { color: var(--c); }
 .insight .h-4 { font-size: 19px; letter-spacing: -0.02em; font-weight: 500; margin: 10px 0 10px; line-height: 1.3; }
 .insight p { margin: 0; color: var(--muted); font-size: 14.5px; }
-.insight .arrow { display: block; margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line-strong); font-size: 14.5px; color: var(--text); }
+.insight .arrow { display: block; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line-strong); font-size: 14.5px; color: var(--text); }
 .insight .arrow::before { content: "Design response → "; color: var(--c); font-family: var(--f-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; display: block; margin-bottom: 4px; }
 
 .quote { margin: 48px 0 0; padding: 32px 0; border-block: 1px solid var(--line); font-family: var(--f-serif); font-style: italic; font-size: clamp(28px, 3.6vw, 48px); line-height: 1.15; letter-spacing: -0.01em; }
@@ -703,7 +703,7 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
 .likert { border: 1px solid var(--line); border-radius: 24px; background: var(--bg-2); padding: 22px; display: flex; flex-direction: column; gap: 16px; }
 .likert__head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; }
 .likert__head .h-4 { margin: 0; font-size: 22px; font-weight: 500; letter-spacing: -0.02em; }
-.likert__q { display: grid; gap: 10px; padding: 14px 0; border-top: 1px dashed var(--line-strong); }
+.likert__q { display: grid; gap: 10px; padding: 14px 0; border-top: 1px solid var(--line-strong); }
 .likert__q p { margin: 0; font-size: 15.5px; }
 .likert__scale { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
 .likert__scale button {
@@ -777,7 +777,7 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
 .funnel__row.is-gap .funnel__bar span { left: calc(6.4% + 18px); }
 .funnel__row.is-gap .funnel__bar i { background: repeating-linear-gradient(45deg, var(--c) 0 8px, transparent 8px 14px); }
 .funnel__row b { font-family: var(--f-mono); font-weight: 400; font-size: 18px; text-align: right; }
-.gap-callout { margin-top: 22px; display: flex; gap: 18px; align-items: center; padding: 18px 20px; border-radius: 16px; border: 1px dashed var(--c); }
+.gap-callout { margin-top: 22px; display: flex; gap: 18px; align-items: center; padding: 18px 20px; border-radius: 16px; border: 1px solid var(--c); }
 .gap-callout b { font-size: clamp(44px, 6vw, 72px); letter-spacing: -0.05em; line-height: 1; font-weight: 500; color: var(--c); }
 .gap-callout p { margin: 0; color: var(--body-ink); }
 .bench { display: grid; grid-template-columns: repeat(auto-fill, minmax(54px, 1fr)); gap: 10px; }
@@ -1272,7 +1272,7 @@ body::before, body::after, .spark, .cursor, .cursor-dot { display: none !importa
 
 /* Section heads: page numbers + cut lines */
 main { counter-reset: page; }
-.section-head { counter-increment: page; position: relative; padding-top: 26px; border-top: 1.5px dashed var(--line-strong); }
+.section-head { counter-increment: page; position: relative; padding-top: 26px; border-top: 1.5px solid var(--line-strong); }
 .section-head::before { content: "✂"; position: absolute; top: -13px; left: 0; background: var(--bg); padding-right: 10px; font-size: 18px; color: var(--text); }
 .section-head > .mono::after { content: "p. " counter(page, decimal-leading-zero); margin-left: auto; color: var(--dim); }
 .section-head > .mono { width: 100%; }
@@ -2587,7 +2587,7 @@ ul.work .work__item { position: relative; }
 .demo__out span { font-size: 14px; line-height: 1.5; }
 .demo [hidden] { display: none !important; }
 /* MSES */
-.dq { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; padding-top: 10px; border-top: 1px dashed var(--line-strong); }
+.dq { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; padding-top: 10px; border-top: 1px solid var(--line-strong); }
 .dq p { margin: 0; font-size: 14.5px; }
 .dq__s { display: flex; gap: 5px; }
 .dq__s button { width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--line-strong); background: var(--bg); font-family: var(--f-mono); font-size: 12px; cursor: pointer; }
@@ -2833,7 +2833,7 @@ ul.work .work__desc { padding-left: 22px !important; padding-right: 22px !import
 .masthead { border-top: 1px solid var(--text) !important; border-bottom: 1px solid var(--text) !important; font-weight: 400; }
 .masthead b { font-weight: 400 !important; }
 /* MSES card: "Presented at" folded into the card */
-ul.work .work__talks { display: block; margin: 6px 22px 0 !important; padding: 12px 0 0 !important; border-top: 1px dashed var(--line-strong); }
+ul.work .work__talks { display: block; margin: 6px 22px 0 !important; padding: 12px 0 0 !important; border-top: 1px solid var(--line-strong); }
 .work__talks-h { display: block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
 .work__talks .wt { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; padding: 5px 0; font-size: 14.5px; }
 .work__talks .wt time { font-size: 11.5px; color: var(--muted); width: 58px; flex: none; }
@@ -3637,7 +3637,7 @@ ul.work .work__item[data-id="idetc"] .work__thumb img { object-position: 82% 35%
 .xcard__tag { background: #fbe788 !important; border-radius: 999px; }
 .xcard__name { font-family: var(--f-serif) !important; font-style: italic; font-weight: 400 !important; font-size: 30px !important; line-height: 1 !important; letter-spacing: -.01em; }
 .xcard__desc { font-size: 14.5px; }
-.xcard__stat { border-top: 1px dashed #111 !important; padding-top: 14px; }
+.xcard__stat { border-top: 1px solid #111 !important; padding-top: 14px; }
 .xcard__stat strong { color: #c4127a !important; font-size: 38px !important; }
 .xcard::after { content: "↗"; position: absolute; top: 18px; right: 18px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #111; color: #fff; font-size: 14px; transition: transform .3s var(--ease), background .3s, color .3s; }
 .xcard:hover::after, .xcard:focus-visible::after { background: #ff3fa4; color: #111; transform: rotate(45deg); }
@@ -3694,7 +3694,7 @@ ul.work .work__tags li, .finding__tag, .footer__credit, .xcard__tag, .work__pill
 /* Contact: survey response card (replaces the doodle) */
 .contact__doodle { display: none !important; }
 .rcard { position: absolute; right: 0; top: 0; width: 330px; margin: 0; padding: 18px 20px 20px; background: #fff; border: 1.5px solid #111; border-radius: 18px; box-shadow: 4px 4px 0 #111; transform: rotate(2.5deg); z-index: 2; }
-.rcard__head { display: flex; justify-content: space-between; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-bottom: 10px; border-bottom: 1px dashed #111; }
+.rcard__head { display: flex; justify-content: space-between; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-bottom: 10px; border-bottom: 1px solid #111; }
 .rcard fieldset { border: 0; margin: 0; padding: 0; }
 .rcard__q { padding: 0; margin: 14px 0 10px; font: italic 400 24px/1.15 var(--f-serif); color: var(--text); }
 .rcard label { display: flex; align-items: center; gap: 12px; padding: 7px 0; font-size: 16px; line-height: 1.4; cursor: pointer; }
@@ -3704,7 +3704,7 @@ ul.work .work__tags li, .finding__tag, .footer__credit, .xcard__tag, .work__pill
 .rcard input:checked::after { transform: rotate(-45deg) scale(1); }
 .rcard input:focus-visible { outline: 2px solid #c4127a; outline-offset: 3px; }
 .rcard input:checked + span { text-decoration: underline; text-decoration-color: #ff3fa4; text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.rcard__foot { margin: 12px 0 0; padding-top: 10px; border-top: 1px dashed #111; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.rcard__foot { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid #111; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .rcard__stamp { position: absolute; right: -18px; bottom: -22px; width: 92px; height: 92px; border: 2px solid #c4127a; border-radius: 50%; display: grid; place-content: center; text-align: center; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: #c4127a; background: rgba(255,255,255,.75); transform: rotate(-14deg); box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 5.5px #c4127a; }
 .rcard__stamp b { display: block; font-weight: 500; font-size: 10px; }
 @media (max-width: 1000px) { .rcard { position: relative; margin: 0 0 40px; transform: rotate(-1.5deg); width: min(330px, 100%); } }
@@ -3802,7 +3802,7 @@ ul.work .work__item .demo-btn:hover .demo-btn__play { background: #ffe14d; }
 .scope2, .umap { background: #fff; border: 1.5px solid #111; border-radius: 18px; padding: 22px 24px; }
 .scope2__h { margin: 0 0 14px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .scope2__list { margin: 0; display: grid; gap: 12px; }
-.scope2__list div { display: grid; grid-template-columns: 130px 1fr; gap: 12px; padding-top: 12px; border-top: 1px dashed rgba(17,17,17,.25); }
+.scope2__list div { display: grid; grid-template-columns: 130px 1fr; gap: 12px; padding-top: 12px; border-top: 1px solid rgba(17,17,17,.25); }
 .scope2__list div:first-child { border-top: 0; padding-top: 0; }
 .scope2__list dt { font-weight: 600; font-size: 16px; }
 .scope2__list dd { margin: 0; font-size: 16px; line-height: 1.5; color: var(--body-ink); }
@@ -4302,3 +4302,21 @@ p em, li em { font-weight: 500; }
 @media (prefers-reduced-motion: reduce) { .jenga.is-loading3d .jenga__scene::after { animation: none; } }
 .jenga.is-loading3d .jenga__scene { height: 520px; }
 @media (max-width: 640px) { .jenga.is-loading3d .jenga__scene { height: 440px; } }
+
+
+/* ===== Sharper edition (Dec 2026): same zine, fewer craft cues =====
+   Straight edges instead of tilts and tape, tighter corners, solid rules, no doodles. The soft pink offset shadows stay. */
+/* corners: cut, not bubbly */
+.btn, .demo-btn, .tldr-fab, .status, .tag, ul.work .work__tags li, .work__pill, .xcard__tag, .win-badge, .tools__track li, .seg, .seg button,
+.work__cta, .chip, .jenga__rebuild, .about__cta .btn, .contact__row .btn, .stack-ctrl .btn, .finding__tag, .redesign-tag,
+ul.work .work__item .demo-btn.demo-btn, .ticket__stub { border-radius: 6px !important; }
+ul.work .work__item, .xcard, .about-stats, .insight, .widget, .tldr-card, .rcard, .impact, .method, .persona, .jenga, .ticket__main { border-radius: 8px !important; }
+.status__dot { border-radius: 50% !important; }
+/* nothing sits at an angle by accident */
+.ticket, .rcard, .work__badges .wb--a, .roles .role.is-open .sk { transform: none !important; }
+@media (min-width: 1001px) { .ticket { transform: none !important; } }
+.tldr-fab:hover { transform: translateY(-2px) !important; }
+.about-stats > div:hover { transform: translateY(-2px) !important; }
+.featured__card:hover, .quest:hover, .talk:hover, .insight:hover, .work__link:hover .work__thumb { transform: translate(-2px, -2px) !important; }
+/* no tape, no doodles */
+.polaroid::before, .lens::before, .contact__doodle { display: none !important; }
