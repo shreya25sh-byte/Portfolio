@@ -1203,22 +1203,22 @@ if (jenga) {
   const tower = $("#jg-tower"), scene = $("#jg-scene"), cap = $("#jg-caption"), scoreEl = $("#jg-score");
   const L = 172, W = 64, H = 36, GAP = 2, LAYERS = 8;
   const CORE = [
-    ["", "User interviews", "No real voices, no foundation.", "Calidus: on-site interviews with factory workers and repair technicians."],
-    ["", "Observe users", "You only heard what people say, not what they do.", "Calidus: site visits showed dead spaces and hinges that trap dirt."],
-    ["", "Define the problem", "Solving the wrong problem, beautifully.", "Totsecure: a brief built on parent injury data before any sketch."],
-    ["", "Synthesize", "Piles of notes, zero insight.", "Godrej: 90 surveys and 10 interviews into 4 personas and 3 briefs."],
-    ["", "Personas from research", "Designing for nobody in particular.", "Totsecure: “Amy” came straight from parent survey data."],
-    ["", "Ideate", "One idea is not a choice.", "Calidus: 3 concept directions before choosing one."],
-    ["", "Sketch", "Straight to pixels? Wobbly.", "Totsecure: pages of latch and hinge mechanism sketches."],
-    ["", "Wireframe", "Skipped the skeleton. It sags.", "Calidus: a 6-screen HMI flow mapped before styling."],
-    ["", "Prototype", "Nothing to put in front of users.", "Totsecure: a working ESP32 lock. Calidus: a 1:5 scale model."],
-    ["", "Usability testing", "Shipped on a hunch. Down it goes.", "Innovation vs habit: 5 real tasks on 2 UI versions, timed."],
-    ["", "Iterate", "First drafts don't hold weight.", "Calidus and Totsecure: I redesigned my own earlier app screens."],
-    ["", "Measure outcomes", "No proof it worked.", "MSES: 16 of 17 items validated. Lattices: −11.4 dB, measured."],
-    ["", "Accessibility", "Designed for some, fails for many.", "MSES: found 2 background factors that leave students behind."],
-    ["", "Competitor scan", "Reinvented a worse wheel.", "Godrej: 17 chairs across 7 brands, benchmarked."],
-    ["", "Journey map", "Lost the thread of the experience.", "Calidus: mapped a full stability-testing workflow."],
-    ["", "Clear goals", "No goal, no direction.", "Totsecure: 12 measurable requirements with target values."],
+    ["", "User interviews", "No real voices, no foundation.", "Calidus: on-site interviews with factory workers and repair technicians.", "User interviews are crucial to design."],
+    ["", "Observe users", "You only heard what people say, not what they do.", "Calidus: site visits showed dead spaces and hinges that trap dirt.", "Watching people reveals what they never say."],
+    ["", "Define the problem", "Solving the wrong problem, beautifully.", "Totsecure: a brief built on parent injury data before any sketch.", "A clear problem keeps the whole design honest."],
+    ["", "Synthesize", "Piles of notes, zero insight.", "Godrej: 90 surveys and 10 interviews into 4 personas and 3 briefs.", "Synthesis turns raw research into decisions."],
+    ["", "Personas from research", "Designing for nobody in particular.", "Totsecure: “Amy” came straight from parent survey data.", "Personas built on research keep real users in the room."],
+    ["", "Ideate", "One idea is not a choice.", "Calidus: 3 concept directions before choosing one.", "Good design explores many ideas before picking one."],
+    ["", "Sketch", "Straight to pixels? Wobbly.", "Totsecure: pages of latch and hinge mechanism sketches.", "Sketching keeps ideas cheap to test and easy to change."],
+    ["", "Wireframe", "Skipped the skeleton. It sags.", "Calidus: a 6-screen HMI flow mapped before styling.", "Wireframes get the structure right before the style."],
+    ["", "Prototype", "Nothing to put in front of users.", "Totsecure: a working ESP32 lock. Calidus: a 1:5 scale model.", "A prototype is where ideas meet real people."],
+    ["", "Usability testing", "Shipped on a hunch. Down it goes.", "Innovation vs habit: 5 real tasks on 2 UI versions, timed.", "Usability testing catches what the team can't see."],
+    ["", "Iterate", "First drafts don't hold weight.", "Calidus and Totsecure: I redesigned my own earlier app screens.", "Great design comes from iteration, not first drafts."],
+    ["", "Measure outcomes", "No proof it worked.", "MSES: 16 of 17 items validated. Lattices: −11.4 dB, measured.", "Measuring outcomes proves a design actually worked."],
+    ["", "Accessibility", "Designed for some, fails for many.", "MSES: found 2 background factors that leave students behind.", "Accessible design works better for everyone."],
+    ["", "Competitor scan", "Reinvented a worse wheel.", "Godrej: 17 chairs across 7 brands, benchmarked.", "Knowing the landscape saves you from a worse wheel."],
+    ["", "Journey map", "Lost the thread of the experience.", "Calidus: mapped a full stability-testing workflow.", "Journey maps show the whole experience, not one screen."],
+    ["", "Clear goals", "No goal, no direction.", "Totsecure: 12 measurable requirements with target values.", "Clear goals give every design decision a direction."],
   ];
   const FLUFF = [
     ["", "Fake readings", "Made-up data holds nothing up."], ["", "Ignore biases", "Blind spots aren't a method."],
@@ -1238,7 +1238,13 @@ if (jenga) {
   const say = (html) => (cap.innerHTML = html);
   // after a real step is pulled, let the fall play out, then offer a rebuild over the tower
   const over = $("#jg-over"); let overT;
-  const showOver = (proof) => { $("#jg-over-proof").innerHTML = proof ? `<span class="jg-tag mono">Where I learned it</span><span>${proof}</span>` : ""; clearTimeout(overT); overT = setTimeout(() => { over.hidden = false; requestAnimationFrame(() => over.classList.add("is-on")); }, 3600); };
+  const showOver = (proof) => {
+    const c = CORE.find((x) => x[3] === proof);
+    $("#jg-over-k").textContent = c ? `You pulled ${c[1]}` : "The tower fell";
+    $("#jg-over-lesson").textContent = c ? c[4] : "Every research step holds the design up.";
+    $("#jg-over-proof").innerHTML = proof ? `<span class="jg-tag mono">Where I learned it</span><span>${proof}</span>` : "";
+    clearTimeout(overT); overT = setTimeout(() => { over.hidden = false; requestAnimationFrame(() => over.classList.add("is-on")); }, 3600);
+  };
   const hideOver = () => { clearTimeout(overT); over.classList.remove("is-on"); over.hidden = true; };
   const build = () => {
     dead = false; score = 0; scoreEl.textContent = 0;
@@ -1315,7 +1321,7 @@ if (jenga) {
     const io3 = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io3.disconnect();
-      import(new URL("assets/js/jenga3d.js?v=20261205a", document.baseURI).href)
+      import(new URL("assets/js/jenga3d.js?v=20261205b", document.baseURI).href)
         .then((m) => {
           three = m.default(jenga, {
             CORE, FLUFF, say,
