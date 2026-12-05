@@ -3369,7 +3369,7 @@ ul.work .work__link:hover .work__thumb, .work__link:hover .work__thumb { transfo
 
 /* MSES self-check: compact scale */
 .likert__scale { grid-template-columns: repeat(6, 44px) !important; gap: 8px !important; justify-content: start; }
-.likert__scale button { height: 36px !important; min-height: 0 !important; padding: 0 !important; font-size: 14px !important; border-radius: 10px !important; }
+.likert__scale button { height: 44px !important; min-height: 0 !important; padding: 0 !important; font-size: 14px !important; border-radius: 10px !important; }
 .likert__scale button[aria-pressed="true"] { transform: none !important; }
 .likert__ends { width: calc(6 * 44px + 5 * 8px); font-size: 10.5px !important; }
 .likert__q { padding: 12px 0 !important; gap: 8px !important; }
@@ -4140,14 +4140,37 @@ ul.work .work__item .work__title, ul.work .work__item[data-id="idetc"] .work__ti
 @media (hover: none) { .jenga__over-proof { filter: blur(.8px); } .jenga__over-proof:active { filter: none; opacity: 1; } }
 @media (max-width: 640px) { .jenga__over { padding-bottom: 110px; } .jenga__over-lesson { font-size: 30px; } }
 @media (prefers-reduced-motion: reduce) { .jenga__over-proof { transition: none; } }
-<<<<<<< HEAD
 /* Jenga sound toggle: icon only, 44px circle */
 .jenga__ctrl .jenga__mute { width: 44px; min-width: 44px; height: 44px; padding: 0; display: inline-grid; place-items: center; }
-=======
 /* Jenga fall caption: a quiet footnote, not a second headline; it steps aside once the game-over card shows */
 .jenga.is-down .jenga__caption { border-top: 1px solid rgba(255, 63, 164, .55) !important; padding: 14px 18px !important; }
 .jenga .jenga__caption .jg-learn { font-family: var(--f-sans); font-size: 15px; line-height: 1.5; color: #c9c6be; }
 .jenga.is-down .jenga__caption .jg-learn b { font-family: var(--f-display); font-size: 17px; color: #ff7ac2 !important; }
 .jenga__caption { transition: opacity .25s ease; }
 .jenga:has(.jenga__over.is-on) .jenga__caption { opacity: 0; visibility: hidden; }
->>>>>>> claude/ux-research-portfolio-9tp4mu
+
+/* ===== UX pass 2 · Dec 2026: case studies + phone hero + contact spacing ===== */
+/* Same global nav order on every page (set in markup) and 44px hit areas everywhere, not just on touch */
+.crumbs a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 6px; margin-inline: -6px; }
+.toc a { min-height: 44px; align-items: center; padding: 0 0 0 14px !important; position: relative; }
+.toc a::after { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 2px; border-radius: 2px; background: var(--c, #ff3fa4); transform: scaleY(0); transition: transform .2s var(--ease-out); }
+.toc a.is-active::after { transform: scaleY(1); }
+.toc a.is-active { color: var(--text) !important; font-weight: 500; }
+/* inline citations: bigger hit area without moving the text around them */
+a.ext, b.ext, .work__item .ext, .xrow .ext { display: inline !important; padding-block: 10px; margin-block: 0 !important; }
+/* toy controls inside case studies */
+.lattoy__chips button, .likert__scale button, .ht__go { min-height: 44px !important; }
+.ht__b, .lk { position: relative; }
+.ht__b::before, .lk::before { content: ""; position: absolute; inset: -8px; }
+.ht__b:active, .lattoy__chips button:active, .likert__scale button:active, .ht__go:active { transform: scale(.94); }
+/* Phone hero: the photo stack sits fully inside the first screen */
+@media (max-width: 600px) {
+  .hero { padding-top: 96px !important; }
+  .hero-stack { height: 262px !important; }
+}
+/* Contact on phones: no dead band between the ticket and the footer */
+@media (max-width: 700px) {
+  .contact .ticket { margin-bottom: 0 !important; }
+  .contact .footer { margin-top: 32px !important; }
+}
+@media (prefers-reduced-motion: reduce) { .toc a::after { transition: none; } }
