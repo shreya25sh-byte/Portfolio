@@ -204,8 +204,11 @@ export default async function initJenga3D(root, { CORE, FLUFF, say, onScore, onE
   };
   const ctrl = root.querySelector(".jenga__ctrl");
   const muteBtn = document.createElement("button");
-  muteBtn.type = "button"; muteBtn.className = "jenga__mute"; muteBtn.setAttribute("aria-pressed", "false");
-  const muteLabel = () => { muteBtn.textContent = muted ? "Sound off" : "Sound on"; muteBtn.setAttribute("aria-pressed", String(muted)); };
+  muteBtn.type = "button"; muteBtn.className = "jenga__mute";
+  const SPK = '<path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor" stroke="none"/>';
+  const ICON_ON = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">${SPK}<path d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/></svg>`;
+  const ICON_OFF = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">${SPK}<path d="m16 9.5 5 5m0-5-5 5"/></svg>`;
+  const muteLabel = () => { muteBtn.innerHTML = muted ? ICON_OFF : ICON_ON; const l = muted ? "Turn sound on" : "Mute sound"; muteBtn.setAttribute("aria-label", l); muteBtn.title = l; };
   muteBtn.addEventListener("click", () => { muted = !muted; if (muted && scrape) scrape.gain.value = 0; if (!muted) { audio(); ac && ac.resume(); } muteLabel(); });
   muteLabel(); ctrl && ctrl.prepend(muteBtn);
 
