@@ -4367,3 +4367,39 @@ ul.work .work__item, .xcard, .about-stats, .insight, .widget, .tldr-card, .rcard
   .ribbons .tools__track svg { width: 15px; height: 15px; }
   .ribbons .tools__h { margin-bottom: 8px !important; }
 }
+
+/* ===== Phone pass (Dec 2026): touch-first polish, same content and look =====
+   Skills applied: one rhythm (24/40/56 spacing), 44px targets, no hover- or mouse-only copy, no layout shift, thumb-friendly rows. */
+@media (max-width: 600px) {
+  /* masthead: one compact line instead of three stacked ones */
+  .masthead { flex-direction: row !important; flex-wrap: nowrap !important; justify-content: space-between !important; gap: 8px !important; padding-block: 8px !important; text-align: left !important; }
+  .masthead > span { white-space: nowrap; font-size: 11px !important; }
+  .masthead > span:nth-child(2) { display: none !important; }
+  /* vertical rhythm: sections breathe without dead bands */
+  .section { padding-bottom: 56px !important; }
+  #work.section { padding-top: 16px !important; }
+  .contact { padding-top: 56px !important; }
+  .hero { padding-bottom: 40px !important; }
+  .case-hero { padding-top: 108px !important; padding-bottom: 40px !important; }
+  .case-body .chapter { margin-top: 48px !important; }
+  .case-body .chapter:first-child { margin-top: 40px !important; }
+  /* role strip: three equal cells, one line each */
+  .roles .rn, .roles .rn * { font-size: 16px !important; line-height: 1.15 !important; white-space: nowrap; }
+  .roles .role { padding-inline: 4px !important; }
+  /* contact actions: an even two-by-two grid of full-width buttons */
+  .contact__row { display: grid !important; grid-template-columns: 1fr 1fr; gap: 12px !important; }
+  .contact__row .btn { justify-content: center; width: 100%; min-height: 48px; }
+  /* tap targets: inline citations and sliders */
+  cite a.ext, .quote cite a, a.ext { padding-block: 12px !important; margin-block: -12px !important; }
+  input[type="range"] { height: 44px !important; background: linear-gradient(var(--surface-2), var(--surface-2)) center / 100% 4px no-repeat !important; }
+}
+/* touch screens: the photo-stack hint stops talking about double-clicks */
+@media (hover: none) { .hero-stack__hint { display: none !important; } }
+@media (max-width: 600px) {
+  .hero .masthead { display: flex !important; grid-template-columns: none !important; justify-content: space-between !important; }
+  .hero .masthead > span { justify-self: auto !important; text-align: left !important; }
+  .hero .masthead > span:last-child { text-align: right !important; }
+  .roles .rn, .roles .rn * { font-size: 14px !important; }
+  .contact__row .btn { white-space: nowrap; padding-inline: 14px !important; gap: 8px; }
+}
+@media (pointer: coarse) { .hero-stack__hint { display: none !important; } }
