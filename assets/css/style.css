@@ -4438,3 +4438,18 @@ ul.work .work__item, .xcard, .about-stats, .insight, .widget, .tldr-card, .rcard
   .case-hero { padding-top: 72px !important; }
   .case-hero .crumbs { margin-bottom: 20px !important; }
 }
+
+/* Phone contact actions: one primary (full width), three quiet secondaries in a row; HIG-sized */
+@media (max-width: 600px) {
+  .contact .contact__row { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; }
+  .contact .contact__row .btn { min-height: 44px !important; height: 44px; padding: 0 10px !important; font-size: 15px !important; gap: 6px !important; box-shadow: none !important; border-width: 1px !important; }
+  .contact .contact__row .btn svg { width: 12px; height: 12px; }
+  .contact .contact__row .btn--accent { grid-column: 1 / -1; height: 48px; min-height: 48px !important; font-size: 16px !important; box-shadow: 3px 3px 0 #ff3fa4 !important; }
+  .contact .contact__row .btn:not(.btn--accent) { background: transparent !important; }
+  .tldr-card .contact__row .btn { min-height: 44px !important; font-size: 15px !important; }
+}
+@media (max-width: 600px) {
+  .contact .contact__row { row-gap: 10px !important; }
+  .contact .contact__row .btn:not(.btn--accent) { font-size: 14px !important; padding: 0 6px !important; white-space: nowrap; }
+  .contact .contact__row .btn:not(.btn--accent) svg { display: none !important; }
+}
