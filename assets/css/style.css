@@ -4320,3 +4320,35 @@ ul.work .work__item, .xcard, .about-stats, .insight, .widget, .tldr-card, .rcard
 .featured__card:hover, .quest:hover, .talk:hover, .insight:hover, .work__link:hover .work__thumb { transform: translate(-2px, -2px) !important; }
 /* no tape, no doodles */
 .polaroid::before, .lens::before, .contact__doodle { display: none !important; }
+
+/* ===== Phone: every project card fits one screen (Dec 2026) =====
+   The card keeps what a visitor needs to decide (picture, title, the result, two lines of context, the award, the actions);
+   method tags and the talk list live in the case study. */
+@media (max-width: 600px) {
+  ul.work .work__item .work__tags, ul.work .work__item .work__ext { display: none !important; }
+  ul.work .work__item .work__talks { border-top: 0 !important; padding-top: 0 !important; margin-top: 10px !important; }
+  ul.work .work__item .work__talks > :not(.is-win), ul.work .work__item .wt.is-win > :not(.win-badge) { display: none !important; }
+  ul.work .work__item .wt.is-win { display: block !important; margin: 0 !important; padding: 0 !important; }
+  ul.work .work__item .work__thumb { height: 168px !important; min-height: 0 !important; aspect-ratio: auto !important; }
+  ul.work .work__item .work__thumb img { height: 100% !important; object-fit: cover; }
+  ul.work .work__item .work__about { display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; margin-bottom: 6px !important; }
+  ul.work .work__item .work__meta { row-gap: 10px; }
+}
+@media (max-width: 600px) {
+  /* drawn covers shrink to fit whole; photos fill the frame */
+  ul.work .work__item[data-id="habit"] .work__thumb, ul.work .work__item[data-id="dfam"] .work__thumb { height: 196px !important; }
+  ul.work .work__item[data-id="habit"] .work__thumb img, ul.work .work__item[data-id="dfam"] .work__thumb img { object-fit: cover !important; object-position: center 55%; }
+}
+
+/* Phone footer: two quiet lines instead of a stacked list; a smaller ticket */
+@media (max-width: 700px) {
+  .contact .ticket { zoom: .72; margin: 32px 0 8px !important; }
+  .contact .footer { display: grid !important; grid-template-columns: 1fr auto; align-items: baseline; gap: 6px 16px !important; margin-top: 28px !important; padding-top: 16px !important; }
+  .contact .footer .footer__name { grid-column: 1; font-size: 16px !important; }
+  .contact .footer > div:nth-of-type(2) { grid-column: 2; font-size: 14px !important; color: var(--muted); }
+  .contact .footer > div:nth-of-type(2) small { display: none !important; }
+  .contact .footer > div:nth-of-type(3) { grid-column: 1 / -1; font-size: 14px !important; line-height: 1.5; color: var(--muted); }
+  .contact .footer > div:nth-of-type(3) small { display: inline !important; margin-right: 6px; font-size: 14px !important; letter-spacing: 0 !important; text-transform: none !important; }
+  .contact .footer .footer__credit { margin-top: 10px !important; padding-top: 12px !important; font-size: 13px !important; line-height: 1.5; }
+  .contact .footer .footer__credit a { margin-left: 4px; }
+}
