@@ -1243,7 +1243,7 @@ if (jenga) {
     $("#jg-over-k").textContent = c ? `You pulled ${c[1]}` : "The tower fell";
     $("#jg-over-lesson").textContent = c ? c[4] : "Every research step holds the design up.";
     $("#jg-over-proof").innerHTML = proof ? `<span class="jg-tag mono">Where I learned it</span><span>${proof}</span>` : "";
-    clearTimeout(overT); overT = setTimeout(() => { over.hidden = false; requestAnimationFrame(() => over.classList.add("is-on")); }, 3600);
+    clearTimeout(overT); overT = setTimeout(() => { over.hidden = false; requestAnimationFrame(() => over.classList.add("is-on")); }, 1500);
   };
   const hideOver = () => { clearTimeout(overT); over.classList.remove("is-on"); over.hidden = true; };
   const build = () => {
@@ -1321,7 +1321,7 @@ if (jenga) {
     const io3 = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io3.disconnect();
-      import(new URL("assets/js/jenga3d.js?v=20261205b", document.baseURI).href)
+      import(new URL("assets/js/jenga3d.js?v=20261205c", document.baseURI).href)
         .then((m) => m.default(jenga, {
           CORE, FLUFF, say,
           onScore: (n) => (scoreEl.textContent = n),

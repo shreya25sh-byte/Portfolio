@@ -357,7 +357,7 @@ export default async function initJenga3D(root, { CORE, FLUFF, say, onScore, onE
     });
     say(`<span class="jg-learn"><b>${b.name}.</b> ${b.why}</span>`);
     shake = 0.05;
-    endT = setTimeout(() => onEnd(false, b.proof), reduced ? 300 : 2600);
+    endT = setTimeout(() => onEnd(false, b.proof), reduced ? 300 : 600);
   };
   const extract = (b) => {
     // shortcut is out: lift it, carry it over the tower and set it down on top, as real Jenga's rules ask
@@ -464,7 +464,7 @@ export default async function initJenga3D(root, { CORE, FLUFF, say, onScore, onE
       // a shortcut that wasn't pulled can still fall if you knock the tower: any block well below its layer ends the round
       if (!dead && !won && now > settleUntil && !held) {
         const fell = blocks.find((b) => b.rb && !b.out && !b.onTop && b.rb.translation().y < b.home.pos.y - H * 1.6);
-        if (fell) { dead = true; root.classList.add("is-down"); say(`<span class="jg-learn"><b>The tower came down.</b> Gently does it.</span>`); endT = setTimeout(() => onEnd(false, fell.proof || ""), 2000); }
+        if (fell) { dead = true; root.classList.add("is-down"); say(`<span class="jg-learn"><b>The tower came down.</b> Gently does it.</span>`); endT = setTimeout(() => onEnd(false, fell.proof || ""), 400); }
       }
       blocks.forEach((b) => {
         if (!b.rb) return;
