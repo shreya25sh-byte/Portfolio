@@ -4453,3 +4453,27 @@ ul.work .work__item, .xcard, .about-stats, .insight, .widget, .tldr-card, .rcard
   .contact .contact__row .btn:not(.btn--accent) { font-size: 14px !important; padding: 0 6px !important; white-space: nowrap; }
   .contact .contact__row .btn:not(.btn--accent) svg { display: none !important; }
 }
+
+/* ===== Button system (Dec 2026), whole site =====
+   Primary  = filled ink, pink offset, 48px, 16px label. One per section.
+   Secondary = outline, no shadow, 48px (44px in a phone row), 15px label.
+   Controls (tabs, chips, small actions) = 44px. */
+.btn, a.btn, button.btn { min-height: 48px !important; height: 48px; padding: 0 20px !important; font-size: 16px !important; line-height: 1 !important; box-sizing: border-box; }
+.btn:not(.btn--accent) { box-shadow: none !important; border-width: 1px !important; background: transparent !important; font-size: 15px !important; }
+.btn:not(.btn--accent):hover { background: #111 !important; color: #f8f7f3 !important; }
+.btn--accent { box-shadow: 3px 3px 0 #ff3fa4 !important; }
+.btn--sm { height: 48px; }
+/* About: "Contact me" is the section's action; flipping the photo stack is a quiet control */
+.stack-next { min-height: 44px !important; height: 44px; padding: 0 16px !important; font-size: 15px !important; box-shadow: none !important; background: transparent !important; color: #111 !important; border: 1px solid #111 !important; }
+.stack-next:hover { background: #111 !important; color: #f8f7f3 !important; }
+/* project cards: Quick demo leads, "Read case study" is the quiet partner at the same height */
+ul.work .work__item .work__cta { min-height: 44px !important; height: 44px; box-sizing: border-box; display: inline-flex !important; align-items: center; }
+ul.work .work__item .demo-btn.demo-btn { min-height: 44px !important; height: 44px; box-sizing: border-box; }
+/* small actions inside the studies */
+.ht__go { min-height: 44px !important; padding: 0 18px !important; font-size: 15px !important; }
+@media (max-width: 600px) {
+  .hero__cta .btn { height: 48px; min-height: 48px !important; }
+  .contact .contact__row .btn:not(.btn--accent) { height: 44px; min-height: 44px !important; }
+}
+.ht__overlay .ht__go, button.ht__go[data-ht-go] { min-height: 44px !important; height: 44px !important; padding: 0 18px !important; }
+.stack-next, .ht__go { border-radius: 6px !important; }
