@@ -4561,3 +4561,38 @@ ul.work .work__item .demo-btn.demo-btn { min-height: 44px !important; height: 44
   .contact .footer, .contact .footer__credit { border-color: var(--hair) !important; }
 }
 @media (max-width: 600px) { .work__talks .win-badge, ul.work .win-badge { background: rgba(17,17,17,.05) !important; border-color: transparent !important; color: #111 !important; } }
+
+/* ===== Phone layout pass (Dec 2026) ===== */
+@media (max-width: 600px) {
+  /* case hero: a readable title, then facts as label → value rows */
+  .case-hero h1 { font-size: 34px !important; line-height: 1.02 !important; }
+  .case-hero .meta { display: grid !important; grid-template-columns: 1fr !important; gap: 0 !important; margin-top: 24px !important; padding-top: 8px !important; }
+  .case-hero .meta > div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--hair); }
+  .case-hero .meta > div:last-child { border-bottom: 0; }
+  .case-hero .meta .h-4 { margin: 0 !important; }
+  .case-hero .meta p:not(.h-4) { margin: 0 !important; font-size: 15px !important; line-height: 1.45 !important; }
+  /* impact: the number on its own line, the sentence under it, stats as a clean list */
+  .impact { margin-top: 24px !important; border-top: 1px solid var(--hair) !important; border-bottom: 0 !important; }
+  .impact__hero { display: block !important; padding: 18px 0 16px !important; border-bottom: 1px solid var(--hair) !important; }
+  .impact__num { font-size: 56px !important; line-height: 1 !important; margin: 6px 0 8px !important; }
+  .impact__label { font-size: 20px !important; line-height: 1.25 !important; margin: 0 0 8px !important; max-width: none !important; }
+  .impact__note { margin: 0 !important; }
+  .impact__stats { display: grid !important; grid-template-columns: 1fr !important; border-bottom: 0 !important; }
+  .impact__stats > div { display: grid !important; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 12px 0 !important; border: 0 !important; border-bottom: 1px solid var(--hair) !important; }
+  .impact__stats b { font-size: 28px !important; line-height: 1 !important; }
+  .impact__stats span { font-size: 15px !important; line-height: 1.4 !important; }
+  .case-hero .cover { margin-top: 24px !important; }
+  .case-body .chapter:first-child { margin-top: 32px !important; }
+  /* project cards: the category label was clipped inside the picture; the title says enough */
+  ul.work .work__item .work__pill { display: none !important; }
+  /* calm the game frame; centre the ticket */
+  .jenga { box-shadow: none !important; }
+  .contact .ticket { margin-left: auto !important; margin-right: auto !important; }
+}
+@media (max-width: 600px) {
+  .impact, .case-hero .impact { border-radius: 0 !important; border-left: 0 !important; border-right: 0 !important; }
+  .case-hero { padding-bottom: 8px !important; }
+  .case-body { margin-top: 0 !important; padding-top: 0 !important; }
+  .case-body section.chapter:first-of-type { margin-top: 24px !important; }
+  .hero__award { padding-block: 13px; margin-block: -13px; }
+}
