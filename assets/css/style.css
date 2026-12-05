@@ -4352,3 +4352,18 @@ ul.work .work__item, .xcard, .about-stats, .insight, .widget, .tldr-card, .rcard
   .contact .footer .footer__credit { margin-top: 10px !important; padding-top: 12px !important; font-size: 13px !important; line-height: 1.5; }
   .contact .footer .footer__credit a { margin-left: 4px; }
 }
+
+/* ===== Tools / research pills, tidy everywhere (Dec 2026) =====
+   With Reduce Motion the ribbons stop and wrap: give that list the page margins and compact, even pills.
+   On phones the pills are a size smaller either way. */
+@media (prefers-reduced-motion: reduce) {
+  .ribbons .tools .tools__view { box-sizing: border-box; width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter) !important; overflow: visible; }
+  .ribbons .tools__track { gap: 8px !important; padding: 0 !important; }
+  .ribbons .tools__track ~ .tools__track { display: none !important; }
+  .ribbons { gap: 26px !important; }
+}
+@media (max-width: 600px) {
+  .ribbons .tools .tools__track li { font-size: 14px !important; padding: 6px 12px !important; gap: 6px !important; border-width: 1px !important; }
+  .ribbons .tools__track svg { width: 15px; height: 15px; }
+  .ribbons .tools__h { margin-bottom: 8px !important; }
+}
