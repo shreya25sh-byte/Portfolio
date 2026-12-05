@@ -17,8 +17,10 @@
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="assets/fonts/PPEditorialNew-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/PPEditorialNew-Italic.woff2" as="font" type="font/woff2" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261205p">
+  <link rel="stylesheet" href="assets/css/style.min.css?v=20261205q">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -75,7 +77,7 @@
           <a class="hero-card" data-slot="0" href="work/dfam.html"><img src="assets/img/dfam-cover.webp" alt="" width="1600" height="1000"><span>DFAM<b>04</b></span></a>
           <a class="hero-card" data-slot="1" href="work/totsecure.html"><img src="assets/img/totsecure-cover.webp" alt="" width="1600" height="1000"><span>Totsecure<b>03</b></span></a>
           <a class="hero-card" data-slot="2" href="work/habit.html"><img src="assets/img/habit-cover.webp" alt="" width="1600" height="1000"><span>Innovation vs habit<b>02</b></span></a>
-          <a class="hero-card" data-slot="3" href="work/idetc.html"><img src="assets/img/idetc-podium.webp" alt="Shreya presenting her research at ASME IDETC-CIE, Anaheim" width="940" height="705"><span>MSES · ASME IDETC<b>01</b></span></a>
+          <a class="hero-card" data-slot="3" href="work/idetc.html"><img src="assets/img/idetc-podium.webp" fetchpriority="high" alt="Shreya presenting her research at ASME IDETC-CIE, Anaheim" width="940" height="705"><span>MSES · ASME IDETC<b>01</b></span></a>
           </div><span class="hero-stack__hint" aria-hidden="true">Drag or toss a print · double-click to tidy</span></div>
       </div>
     </section>
@@ -175,7 +177,7 @@
             <div class="stack" aria-label="Photos of Shreya. Click to shuffle." data-cursor="Shuffle">
               <figure class="polaroid"><img src="assets/img/quest-photo.webp" alt="A lit-up Ganesh pandal at night, photographed by Shreya" loading="lazy" width="1000" height="842"><figcaption>Behind my camera</figcaption></figure>
               <figure class="polaroid polaroid--fit"><img src="assets/img/quest-dance.webp" alt="Shreya performing Bharatanatyam on stage in a red and gold costume" loading="lazy" width="1000" height="841"><figcaption>Bharatanatyam, on stage</figcaption></figure>
-              <figure class="polaroid"><img src="assets/img/about.webp" alt="Shreya smiling on the marble staircase of the New York Public Library" width="900" height="1200"><figcaption>Off duty, still curious</figcaption></figure>
+              <figure class="polaroid"><img src="assets/img/about.webp" loading="lazy" decoding="async" alt="Shreya smiling on the marble staircase of the New York Public Library" width="900" height="1200"><figcaption>Off duty, still curious</figcaption></figure>
               <figure class="polaroid"><img src="assets/img/village.webp" alt="A collage of Shreya’s people: family on a garden bench, her dance troupe in saris, friends at a trampoline park, a rooftop night in New York, a friend at a vineyard, her brother in the mountains and Penn State graduation at the Nittany Lion" loading="lazy" width="1000" height="1195"><figcaption>my village</figcaption></figure>
               <figure class="polaroid polaroid--logo"><div class="logo-story"><img src="assets/img/logo-ink.svg" alt="Shreya's logo" loading="lazy" width="256" height="256"><img class="logo-story__img" src="assets/img/logo-story.webp" alt="Story behind my logo: श्र, the first letter of my name in my mother tongue, plus H, the first letter of my last name in English" loading="lazy" width="575" height="390"></div><figcaption>my mark: श्र + H</figcaption></figure>
             </div>
@@ -390,7 +392,7 @@
                   <button type="button" data-ldv="int" aria-pressed="false">Inside the mechanism</button>
                 </div>
                 <div class="ld__imgs fig__frame">
-                  <img data-v="ext" data-s="locked" src="assets/img/totsecure-locked.webp" alt="Render: Totsecure locked, latch hooked over the pin" width="980" height="400">
+                  <img data-v="ext" data-s="locked" src="assets/img/totsecure-locked.webp" loading="lazy" decoding="async" alt="Render: Totsecure locked, latch hooked over the pin" width="980" height="400">
                   <img data-v="ext" data-s="open" src="assets/img/totsecure-unlocked.webp" alt="Render: Totsecure unlocked, latch pulled back from the pin" width="980" height="400" loading="lazy">
                   <img data-v="int" data-s="locked" src="assets/img/totsecure-mech-locked.webp" alt="Cutaway render, locked: the hook inside the housing holds the wall bracket" width="980" height="398" loading="lazy">
                   <img data-v="int" data-s="open" src="assets/img/totsecure-mech-open.webp" alt="Cutaway render, unlocked: the hook pulls back and the wall bracket slides free" width="980" height="398" loading="lazy">
@@ -422,6 +424,6 @@
     </div>
   </div>
 
-  <script src="assets/js/main.js?v=20261205p"></script>
+  <script src="assets/js/main.min.js?v=20261205q"></script>
 </body>
 </html>
