@@ -4527,3 +4527,37 @@ ul.work .work__item .demo-btn.demo-btn { min-height: 44px !important; height: 44
   #about .stack { width: min(220px, 58vw) !important; }
   #about .stack-ctrl { position: relative; z-index: 2; }
 }
+
+/* ===== Phone: calm (Dec 2026) =====
+   60-30-10: paper ground, ink text, pink only for the one action or emphasis per screen.
+   Fewer frames, hairline greys instead of black boxes, plain labels instead of boxed ones. */
+@media (max-width: 600px) {
+  :root { --hair: rgba(17, 17, 17, .12); }
+  /* one colour moment (the hero block); everything else on paper */
+  .roles { display: none !important; }
+  #about, #about .section-head::before { background: transparent !important; }
+  /* headings: the accent word stays italic but in ink; pink is kept for the hero and buttons */
+  .h2 .serif, .chapter h2 .serif, .contact__big .serif, .case-hero h1 .serif, .case-hero__sub .serif, .xcard__name, .work__title .serif { color: inherit !important; }
+  /* section rules: hairline, not 2px black */
+  .section-head, .chapter, .section-head::before { border-top-color: var(--hair) !important; border-top-width: 1px !important; }
+  .chapter { border-top: 1px solid var(--hair) !important; }
+  section.section > .wrap > .section-head { border-top: 1px solid var(--hair) !important; }
+  /* labels: plain small caps text, no boxes */
+  .chapter > .mono, .work__pill, .xcard__tag, .finding__tag, .redesign-tag { background: none !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; color: #55534d !important; }
+  ul.work .work__item .work__pill { position: static !important; display: block; margin: 16px 20px 0; }
+  /* cards: hairline grey frame, no offset shadow */
+  ul.work .work__item, .xcard, .widget, .insight, .tldr > div, .about-stats, .persona, .rcard { border-color: var(--hair) !important; box-shadow: none !important; }
+  ul.work .work__item .work__thumb { border-color: var(--hair) !important; }
+  /* pills and tags: soft fill, no outline */
+  .ribbons .tools .tools__track li, ul.work .work__tags li, .xp .tag, .tag { border-color: transparent !important; background: rgba(17, 17, 17, .05) !important; }
+  /* only primary buttons keep the pink offset; card demo buttons go flat */
+  ul.work .work__item .demo-btn.demo-btn { box-shadow: none !important; }
+  .fold__btn, .stack-next, ul.work .work__item .work__cta { border-color: rgba(17, 17, 17, .3) !important; }
+  /* experience: quiet rows */
+  .xp { border-color: var(--hair) !important; }
+  .xp__plus { border-color: rgba(17, 17, 17, .3) !important; }
+  .seg { border-color: var(--hair) !important; }
+  /* masthead-style rules in the contact block */
+  .contact .footer, .contact .footer__credit { border-color: var(--hair) !important; }
+}
+@media (max-width: 600px) { .work__talks .win-badge, ul.work .win-badge { background: rgba(17,17,17,.05) !important; border-color: transparent !important; color: #111 !important; } }
