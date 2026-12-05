@@ -4610,3 +4610,16 @@ ul.work .work__item .demo-btn.demo-btn { min-height: 44px !important; height: 44
   .contact .contact__row .btn:not(.btn--accent) { order: 1; }
   .contact .ticket { zoom: .62 !important; }
 }
+
+/* Phone cards: Quick demo and Read case study as a matched pair (same height, type and icon; emphasis differs) */
+@media (max-width: 600px) {
+  ul.work .work__item .demo-btn.demo-btn, ul.work .work__item .work__cta {
+    height: 40px !important; min-height: 40px !important; padding: 0 14px 0 8px !important; gap: 8px !important; box-sizing: border-box;
+    font: 500 15px/1 var(--f-sans) !important; letter-spacing: 0 !important; text-transform: none !important; border-radius: 6px !important; box-shadow: none !important;
+    display: inline-flex !important; align-items: center; width: auto !important; position: relative; }
+  ul.work .work__item .demo-btn.demo-btn::after, ul.work .work__item .work__cta::after { content: ""; position: absolute; inset: -2px 0; }
+  ul.work .work__item .work__cta { border: 1px solid rgba(17, 17, 17, .3) !important; background: transparent !important; color: #111 !important; }
+  ul.work .work__item .demo-btn__play, ul.work .work__item .work__cta i { width: 24px !important; height: 24px !important; min-width: 24px; flex: none; display: inline-grid !important; place-items: center; border-radius: 50% !important; font-style: normal; font-size: 10px !important; }
+  ul.work .work__item .work__cta i { background: #111 !important; color: #fff !important; font-size: 12px !important; }
+  ul.work .work__item .demo-btn small { font-size: 12px !important; }
+}
