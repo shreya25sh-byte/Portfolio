@@ -4672,3 +4672,14 @@ ul.work .work__item .demo-btn.demo-btn { min-height: 44px !important; height: 44
   .contact .footer .footer__credit a { display: inline-block; font-size: 13px !important; margin: 2px 0 0 !important; padding-block: 12px; margin-block: -12px; }
 }
 @media (max-width: 600px) { .contact .section-head .mono, .contact .wrap > .mono, .contact span.mono:first-child { display: block; margin-bottom: 10px !important; } }
+
+/* Phone: compact buttons everywhere (40px drawn, 44px touch area via an invisible margin) */
+@media (max-width: 600px) {
+  .hero__cta .btn--accent, .contact .contact__row .btn--accent, .about__cta .btn--accent, .fold__btn, .stack-next {
+    height: 40px !important; min-height: 40px !important; padding: 0 14px !important; font-size: 14px !important; position: relative; }
+  .hero__cta .btn--accent::after, .contact .contact__row .btn--accent::after, .about__cta .btn--accent::after, .fold__btn::after, .stack-next::after { content: ""; position: absolute; inset: -2px 0; }
+  .hero__cta .btn--accent svg { width: 12px; height: 12px; }
+  .hero__cta .btn:not(.btn--accent), .contact .contact__row .btn:not(.btn--accent) { font-size: 14px !important; }
+  .contact .contact__row .btn--accent { box-shadow: none !important; }
+  .about__cta .btn--accent { box-shadow: none !important; }
+}
