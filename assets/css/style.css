@@ -4596,3 +4596,17 @@ ul.work .work__item .demo-btn.demo-btn { min-height: 44px !important; height: 44
   .case-body section.chapter:first-of-type { margin-top: 24px !important; }
   .hero__award { padding-block: 13px; margin-block: -13px; }
 }
+
+/* Phone contact: lighter actions. One compact primary; the rest are text links with a 44px hit area. */
+@media (max-width: 600px) {
+  .contact .contact__row { display: flex !important; flex-wrap: wrap; align-items: center; gap: 4px 20px !important; }
+  .contact .contact__row .btn--accent { flex: 0 0 auto; width: auto !important; height: 44px !important; min-height: 44px !important; padding: 0 18px !important; font-size: 15px !important; box-shadow: 2px 2px 0 #ff3fa4 !important; margin-bottom: 6px; }
+  .contact .contact__row .btn:not(.btn--accent) { flex: 0 0 auto; width: auto !important; height: 44px !important; min-height: 44px !important; padding: 0 !important; border: 0 !important;
+    background: none !important; font-size: 15px !important; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: rgba(17, 17, 17, .35); }
+  .contact .contact__row .btn:not(.btn--accent) svg { display: inline-block !important; width: 11px; height: 11px; }
+  .contact .contact__row .btn--accent + .btn { margin-left: 0; }
+  .contact .contact__row .btn--accent { order: -1; }
+  .contact .contact__row::after { content: ""; order: 0; flex-basis: 100%; height: 0; }
+  .contact .contact__row .btn:not(.btn--accent) { order: 1; }
+  .contact .ticket { zoom: .62 !important; }
+}
