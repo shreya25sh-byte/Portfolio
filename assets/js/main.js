@@ -1315,7 +1315,7 @@ if (jenga) {
     const io3 = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io3.disconnect();
-      import(new URL("assets/js/jenga3d.js?v=20261202a", document.baseURI).href)
+      import(new URL("assets/js/jenga3d.js?v=20261205a", document.baseURI).href)
         .then((m) => {
           three = m.default(jenga, {
             CORE, FLUFF, say,
@@ -1901,3 +1901,45 @@ $$(".tools").forEach((t) => {
   v.addEventListener("click", toggle);
   v.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
 });
+
+/* UX pass · Dec 2026: nav shows where you are; 30s button steps aside; copy-email confirms on the button */
+(() => {
+  const links = [...document.querySelectorAll('.nav__links a[href^="#"]')];
+  const secs = links.map((a) => document.getElementById(a.getAttribute("href").slice(1))).filter(Boolean);
+  const fab = document.querySelector(".tldr-fab");
+  const hero = document.querySelector(".hero, header + main section, main > section");
+  const contact = document.getElementById("contact");
+  let raf = 0;
+  const update = () => {
+    raf = 0;
+    const mid = innerHeight * 0.35;
+    let cur = null;
+    secs.forEach((s) => { const r = s.getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) cur = s.id; });
+    links.forEach((a) => { if (a.getAttribute("href") === "#" + cur) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+    if (fab) {
+      const past = scrollY > (hero ? hero.getBoundingClientRect().bottom + scrollY - 80 : innerHeight * 0.8);
+      fab.classList.toggle("is-compact", past);
+      const atEnd = contact ? contact.getBoundingClientRect().top < innerHeight * 0.6 : false;
+      const away = atEnd && document.activeElement !== fab;
+      fab.classList.toggle("is-away", away);
+      if (away) fab.setAttribute("tabindex", "-1"); else fab.removeAttribute("tabindex");
+    }
+  };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(update); };
+  addEventListener("scroll", kick, { passive: true });
+  addEventListener("resize", kick);
+  update();
+
+  document.querySelectorAll("[data-copy-email]").forEach((b) => {
+    const label = b.childNodes[0];
+    b.addEventListener("click", () => {
+      if (!label || label.nodeType !== 3 || b.classList.contains("is-copied")) return;
+      const was = label.textContent;
+      setTimeout(() => {
+        if (!navigator.clipboard) return;
+        b.style.minWidth = b.offsetWidth + "px"; b.classList.add("is-copied"); label.textContent = "Copied ✓";
+        setTimeout(() => { b.classList.remove("is-copied"); label.textContent = was; b.style.minWidth = ""; }, 1600);
+      }, 0);
+    });
+  });
+})();

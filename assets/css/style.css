@@ -4077,3 +4077,52 @@ ul.work .work__item .work__title, ul.work .work__item[data-id="idetc"] .work__ti
 .masthead__reader.is-new { animation: readerStamp .7s cubic-bezier(.22,1,.36,1) both; }
 @keyframes readerStamp { 0% { opacity: 0; transform: translateY(-6px) scale(1.25); } 100% { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .masthead__reader.is-new { animation: none; } }
+
+/* ===== UX pass · Dec 2026 (design-engineering + usability heuristics) ===== */
+:root { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1); }
+/* Specific transition properties instead of "all" */
+.tag { transition: color .2s ease, background-color .2s ease, border-color .2s ease; }
+.seg button { transition: color .2s ease, background-color .2s ease, transform .16s var(--ease-out); }
+.method::after { transition: opacity .2s var(--ease-out), transform .2s var(--ease-out); }
+/* Press feedback: every pressable thing answers the finger */
+.btn, .seg button, .demo-btn, .role-btn, .jenga__rebuild, .jenga button, .tldr-fab, .nav__toggle, .xp__toggle, button.xp__head, .demo__x { transition-property: transform, background-color, color, box-shadow, opacity; transition-duration: .16s; transition-timing-function: var(--ease-out); }
+.btn:active, .seg button:active, .demo-btn:active, .role-btn:active, .jenga button:active, .nav__toggle:active, .demo__x:active, .nav__links a:active { transform: scale(.97) !important; }
+.tldr-fab:active { transform: scale(.96) !important; }
+/* Hit targets: 44px minimum */
+.nav__links a { min-height: 44px; display: inline-flex !important; align-items: center; }
+.status { min-height: 44px; }
+.seg button { min-height: 44px; }
+.jenga button { min-width: 44px; min-height: 44px; }
+.work__item .ext, .xrow .ext, b.ext, a.ext { display: inline-block; padding-block: 6px; margin-block: -6px; }
+.footer__credit a { display: inline-block; padding-block: 12px; margin-block: -12px; }
+/* Nav: show where you are (scroll-spy sets aria-current) */
+.nav__links a { position: relative; }
+.nav__links a::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 8px; height: 2px; background: #ff3fa4; border-radius: 2px; transform: scaleX(0); transform-origin: left; transition: transform .25s var(--ease-out); }
+.nav__links a[aria-current="true"]::after { transform: scaleX(1); }
+.nav__links a[aria-current="true"] { color: var(--text); }
+@media (max-width: 900px) { .nav__links a::after { left: 0; right: auto; width: 28px; bottom: 6px; } }
+/* Hover lifts only where a real pointer hovers (no sticky hover after a tap) */
+@media (hover: none) { .tldr-fab:hover { transform: none; } }
+/* 30-second button: compact once you're past the hero, steps aside at the contact section */
+.tldr-fab { transition: transform .3s var(--ease-out), opacity .2s ease, padding .25s var(--ease-out), background-color .2s ease; }
+@media (min-width: 701px) {
+  .tldr-fab.is-compact { padding: 8px 14px 8px 8px; font-size: 0; gap: 6px; }
+  .tldr-fab.is-compact::after { content: "30s"; font-size: 13px; }
+  .tldr-fab.is-compact .timer { width: 22px; height: 22px; }
+  .tldr-fab.is-compact:hover, .tldr-fab.is-compact:focus-visible { padding: 12px 18px 12px 12px; font-size: 14px; gap: 10px; }
+  .tldr-fab.is-compact:hover::after, .tldr-fab.is-compact:focus-visible::after { content: none; }
+  .tldr-fab.is-compact:hover .timer, .tldr-fab.is-compact:focus-visible .timer { width: 26px; height: 26px; }
+}
+.tldr-fab.is-away { opacity: 0; transform: translateY(16px) scale(.96) !important; pointer-events: none; }
+/* Copy-email: confirm on the button itself, not only in a toast */
+[data-copy-email].is-copied { background: #111 !important; color: #fff !important; }
+/* Footer on phones: one tidy column, no orphaned label */
+@media (max-width: 700px) {
+  .contact .footer { grid-template-columns: 1fr; gap: 14px; align-items: start; margin-top: 56px; }
+  .contact .footer > div { display: block; }
+  .contact .footer small { display: block; margin-bottom: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav__links a::after, .tldr-fab, .btn, .seg button { transition-duration: .01ms !important; }
+  .btn:active, .seg button:active, .tldr-fab:active { transform: none !important; }
+}
