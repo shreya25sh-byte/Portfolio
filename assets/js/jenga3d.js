@@ -285,6 +285,8 @@ export default async function initJenga3D(root, { CORE, FLUFF, say, onScore, onE
     return new THREE.Vector2((c.x - a.x) * r.width / 2, -(c.y - a.y) * r.height / 2);   // pixels per world unit along the axis
   };
   const grab = (b, e, auto) => {
+    // one hand, one block: wait until the shortcut you just pulled has been set down on top
+    if (blocks.some((o) => o.carry)) return false;
     audio(); ac && ac.state === "suspended" && ac.resume();
     const axis = axisOf(b), sd = screenDir(b, axis);
     // a tap pushes the block out of whichever end faces away from you, the way you'd poke it through
