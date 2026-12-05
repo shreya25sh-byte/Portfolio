@@ -4507,3 +4507,23 @@ ul.work .work__item .demo-btn.demo-btn { min-height: 44px !important; height: 44
   .hero .hero__award { flex-wrap: nowrap; white-space: nowrap; }
 }
 @media (max-width: 379px) { .hero__title { font-size: 38px !important; } .hero .hero-stack { height: 270px !important; } }
+
+/* ===== Phone: less to read at once (Dec 2026) ===== */
+.fold__btn { display: none; }
+@media (max-width: 600px) {
+  .fold__btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; margin: 4px 0 0; border: 1px solid #111; border-radius: 6px; background: transparent;
+    color: #111; font: 500 15px/1 var(--f-sans); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform .12s ease-out; }
+  .fold__btn:active { transform: scale(.97); }
+  .fold__btn svg { transition: transform .2s ease-out; }
+  .fold__btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .fold__more:not([hidden]) { margin-top: 16px; }
+  .fold__more:not([hidden]) + * { margin-top: 0; }
+  .is-folded .fold__more[hidden] ~ .fold__btn { display: none; }
+  /* repeats and extras that the cards and chapters already cover */
+  .impact__methods, .tools--skills, #work .section-head .lede, #process .section-head .lede, #about .section-head .lede, #experience .section-head .lede { display: none !important; }
+}
+@media (max-width: 600px) and (prefers-reduced-motion: reduce) { .fold__btn, .fold__btn svg { transition: none; } }
+@media (max-width: 600px) {
+  #about .stack { width: min(220px, 58vw) !important; }
+  #about .stack-ctrl { position: relative; z-index: 2; }
+}

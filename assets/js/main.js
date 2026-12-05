@@ -1325,7 +1325,7 @@ if (jenga) {
     const io3 = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io3.disconnect();
-      import(new URL("assets/js/jenga3d.min.js?v=20261205z", document.baseURI).href)
+      import(new URL("assets/js/jenga3d.min.js?v=20261206b", document.baseURI).href)
         .then((m) => m.default(jenga, {
           CORE, FLUFF, say,
           onScore: (n) => (scoreEl.textContent = n),
@@ -1982,4 +1982,34 @@ $$(".tools").forEach((t) => {
     new MutationObserver(sync).observe(document.querySelector(".nav__links"), { subtree: true, attributes: true, attributeFilter: ["aria-current"] });
     sync();
   }
+})();
+
+/* Phone: progressive disclosure. Each case-study chapter shows its label, heading and lead paragraph;
+   the rest sits behind "Read more". About keeps its first paragraph and ask; roles start collapsed. Desktop untouched. */
+(() => {
+  if (!matchMedia("(max-width: 600px)").matches) return;
+  const fold = (host, nodes, label, min = 260) => {
+    const hidden = nodes.reduce((h, n) => h + n.getBoundingClientRect().height, 0);
+    if (hidden < min) return;
+    const more = document.createElement("div"); more.className = "fold__more"; more.hidden = true;
+    nodes[0].before(more); nodes.forEach((n) => more.appendChild(n));
+    const btn = document.createElement("button"); btn.type = "button"; btn.className = "fold__btn"; btn.setAttribute("aria-expanded", "false");
+    btn.innerHTML = `<span>${label}</span><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>`;
+    more.before(btn);
+    btn.addEventListener("click", () => { const open = more.hidden; more.hidden = !open; btn.setAttribute("aria-expanded", String(open)); btn.querySelector("span").textContent = open ? "Show less" : label; if (!open) host.scrollIntoView({ block: "start" }); });
+    host.classList.add("is-folded");
+  };
+  document.querySelectorAll("section.chapter").forEach((ch) => {
+    const kids = [...ch.children]; const h2 = kids.findIndex((k) => k.tagName === "H2"); if (h2 < 0) return;
+    const rest = kids.slice(h2 + 1); if (!rest.length) return;
+    let keep = 0; const first = rest[0];
+    if (first.classList.contains("prose")) { const ps = [...first.children]; if (ps.length > 1) { const extra = ps.slice(1); const wrap = document.createElement("div"); wrap.className = "prose"; extra.forEach((p) => wrap.appendChild(p)); first.after(wrap); rest.splice(1, 0, wrap); } keep = 1; }
+    else if (first.tagName === "P") keep = 1;
+    fold(ch, rest.slice(keep), "Read more");
+  });
+  const about = document.querySelector(".about__text");
+  if (about) { const ps = [...about.querySelectorAll(":scope > p:not(.about__seek)")].slice(1); if (ps.length) fold(about, ps, "More about me", 0); }
+  document.querySelectorAll("details.xp[open]").forEach((d) => d.removeAttribute("open"));
+  const openTo = () => { const t = location.hash && document.getElementById(location.hash.slice(1)); const m = t && t.closest(".fold__more"); if (m && m.hidden) m.previousElementSibling.click(); };
+  addEventListener("hashchange", openTo); openTo();
 })();
