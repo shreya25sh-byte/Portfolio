@@ -4205,3 +4205,41 @@ ul.work .work__item[data-id] .work__desc { font-size: 16px !important; }
 .jenga__again { display: inline-flex !important; align-items: center; gap: 8px; }
 .tldr-close, .demo__x, .lightbox > button, .jenga__ctrl button[data-rot] { display: inline-grid !important; place-items: center; }
 .tldr-close svg, .demo__x svg, .lightbox > button svg { width: 18px; height: 18px; }
+
+/* ===== Typography v2 (Dec 2026) =====
+   Caps are for small labels only; anything you read as a sentence or a button is sentence case.
+   One tracking for caps, one weight step for labels, tighter tracking as headings grow, better line breaks. */
+body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+p, li, figcaption, blockquote, dd { text-wrap: pretty; }
+h1, h2, h3, h4, .h2, .work__title, .xcard__name, .case-hero h1, .contact__big { text-wrap: balance; }
+/* 1 · sentence-like text is never all-caps */
+.xp__type, .impact__note, .quote cite, .chapter a.ext, .prose a.ext, .scope2__h, .umap__note, .work__cta, .demo-btn small,
+.likert__ends span, .redesign-tag, .stack-count, .ticket__tear, .hero-stack__hint, .jenga__caption .mono, .footer__credit, .footer__credit a {
+  text-transform: none !important; letter-spacing: 0 !important; }
+.xp__type { font-size: 14px !important; color: var(--muted); }
+.impact__note { font-size: 14px !important; }
+.quote cite { font-size: 14px !important; }
+.chapter a.ext, .prose a.ext { font-size: inherit !important; }
+.scope2__h { font-family: var(--f-sans) !important; font-size: 14px !important; font-weight: 600; color: var(--text) !important; }
+.umap__note { font-family: var(--f-sans) !important; font-size: 14px !important; }
+.footer__credit { font-size: 14px !important; font-family: var(--f-sans) !important; }
+.hero-stack__hint, .jenga__caption .mono { font-family: var(--f-sans) !important; font-size: 13px !important; }
+/* buttons read like the site's other buttons */
+.work__cta, ul.work .work__item .work__cta { font-family: var(--f-sans) !important; font-size: 14px !important; font-weight: 500 !important; }
+/* tags: sentence case chips, still small */
+ul.work .work__tags li, .work__tags .tag, .xp .tag, .tag { text-transform: none !important; letter-spacing: 0 !important; font-family: var(--f-sans) !important; font-size: 13px !important; }
+/* 2 · every remaining caps label: same size, tracking and weight */
+.mono, small.mono, .crumbs, .crumbs a, .nav__links a, .masthead span, .masthead b, .hero__eyebrow span, .work__pill, .work__talks-h,
+.win-badge, .impact__kicker, .xcard__tag, .finding__tag, .h-4.mono, h3.h-4.mono, p.h-4.mono, .h-5, .method small, .status {
+  letter-spacing: .08em !important; }
+.section-head .mono, .work__talks-h, .impact__kicker, .chapter > .mono, .extra__label, .tools__h, .hero__eyebrow span { font-weight: 500; }
+/* 3 · headings: tighter as they grow */
+.hero__title { letter-spacing: -0.035em; }
+.h2, .chapter h2, .case-hero h1 { letter-spacing: -0.03em; }
+.work__title, .xcard__name, h3.h-4:not(.mono), .xp__role b { letter-spacing: -0.015em; }
+/* 4 · body copy: richer ink and a comfortable measure */
+ul.work .work__desc, .xcard__body p, .about__text p, .prose p, .chapter p { color: var(--body-ink) !important; }
+.prose p, .chapter > p, .about__text p { max-width: 66ch; }
+/* sentence-case items keep normal tracking even when they also carry .mono */
+span.xp__type.mono, ul.work .work__item span.work__cta, ul.work .work__item .work__cta.mono, p.impact__note, p.mono.scope2__h, p.umap__note.mono,
+.jenga__caption span.mono, p.footer__credit.mono, .footer__credit.mono a, span.stack-count.mono, .demo-btn small, .widget__bar span.mono.muted, .likert__head span.mono.muted { letter-spacing: 0 !important; }
