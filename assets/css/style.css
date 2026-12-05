@@ -4654,3 +4654,21 @@ ul.work .work__item .demo-btn.demo-btn { min-height: 44px !important; height: 44
   .hero .hero__award span::before { content: "· "; }
 }
 @media (max-width: 379px) { .hero__title { font-size: 36px !important; } }
+
+/* ===== Phone contact: one left edge, grouped actions, one spacing scale (12 / 24 / 40) ===== */
+@media (max-width: 600px) {
+  .contact .wrap > .section-head, .contact .section-head { margin-bottom: 0 !important; }
+  .contact .contact__big, .contact .h2 { margin: 0 0 12px !important; }
+  .contact .lede { margin: 0 0 24px !important; font-size: 17px !important; line-height: 1.45 !important; }
+  /* actions: primary and its links read as one group */
+  .contact .contact__row { margin: 0 !important; row-gap: 0 !important; column-gap: 20px !important; }
+  .contact .contact__row .btn--accent { margin: 0 0 4px !important; }
+  /* ticket: same left edge, smaller, 24px under the actions */
+  .contact .ticket { zoom: .56 !important; margin: 24px 0 0 !important; align-self: flex-start !important; transform: none !important; }
+  /* footer: 40px above, tidy lines */
+  .contact .footer { margin-top: 40px !important; padding-top: 16px !important; row-gap: 4px !important; }
+  .contact .footer .footer__credit { font-size: 0 !important; margin-top: 12px !important; padding-top: 12px !important; }
+  .contact .footer .footer__credit::before { content: "Made with Figma, Claude Design and Claude Code"; display: block; font-size: 13px; line-height: 1.5; color: var(--muted); }
+  .contact .footer .footer__credit a { display: inline-block; font-size: 13px !important; margin: 2px 0 0 !important; padding-block: 12px; margin-block: -12px; }
+}
+@media (max-width: 600px) { .contact .section-head .mono, .contact .wrap > .mono, .contact span.mono:first-child { display: block; margin-bottom: 10px !important; } }
