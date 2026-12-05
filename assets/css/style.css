@@ -3891,7 +3891,7 @@ ul.work .work__pill { background: #fbe788 !important; color: #111 !important; }
 .tools__view:hover .tools__track { animation-play-state: paused; }
 .tools__track li { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; padding: 8px 14px; border: 1.5px solid #111; border-radius: 999px; background: #fff; font-size: 15px; color: var(--text); }
 .tools__track svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
-.tools--skills .tools__track li { background: #fbe788; }
+.tools--skills .tools__track li { background: #fff; }
 @keyframes toolsRoll { to { transform: translateX(calc(-100% - 10px)); } }
 @media (prefers-reduced-motion: reduce) {
   .tools__view { -webkit-mask: none; mask: none; }
