@@ -4140,3 +4140,9 @@ ul.work .work__item .work__title, ul.work .work__item[data-id="idetc"] .work__ti
 @media (hover: none) { .jenga__over-proof { filter: blur(.8px); } .jenga__over-proof:active { filter: none; opacity: 1; } }
 @media (max-width: 640px) { .jenga__over { padding-bottom: 110px; } .jenga__over-lesson { font-size: 30px; } }
 @media (prefers-reduced-motion: reduce) { .jenga__over-proof { transition: none; } }
+/* Jenga fall caption: a quiet footnote, not a second headline; it steps aside once the game-over card shows */
+.jenga.is-down .jenga__caption { border-top: 1px solid rgba(255, 63, 164, .55) !important; padding: 14px 18px !important; }
+.jenga .jenga__caption .jg-learn { font-family: var(--f-sans); font-size: 15px; line-height: 1.5; color: #c9c6be; }
+.jenga.is-down .jenga__caption .jg-learn b { font-family: var(--f-display); font-size: 17px; color: #ff7ac2 !important; }
+.jenga__caption { transition: opacity .25s ease; }
+.jenga:has(.jenga__over.is-on) .jenga__caption { opacity: 0; visibility: hidden; }
