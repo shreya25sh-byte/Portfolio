@@ -1325,7 +1325,7 @@ if (jenga) {
     const io3 = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io3.disconnect();
-      import(new URL("assets/js/jenga3d.min.js?v=20261205v", document.baseURI).href)
+      import(new URL("assets/js/jenga3d.min.js?v=20261205w", document.baseURI).href)
         .then((m) => m.default(jenga, {
           CORE, FLUFF, say,
           onScore: (n) => (scoreEl.textContent = n),
@@ -1950,4 +1950,36 @@ $$(".tools").forEach((t) => {
       }, 0);
     });
   });
+})();
+
+/* Phone: app-style bottom tab bar (Work · About · Experience · Contact · 30s). Mirrors the nav's scroll-spy. */
+(() => {
+  const links = [...document.querySelectorAll(".nav__links a")];
+  if (!links.length) return;
+  const I = {
+    work: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
+    about: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>',
+    experience: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
+    contact: '<path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4V6a1 1 0 0 1 1-1z"/>',
+    tldr: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2.5h4"/>',
+  };
+  const svg = (k) => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
+  const bar = document.createElement("nav");
+  bar.className = "tabbar"; bar.setAttribute("aria-label", "Sections");
+  const onCase = !document.getElementById("work");
+  bar.innerHTML = links.map((a) => {
+    const k = a.getAttribute("href").split("#")[1] || "work";
+    const cur = onCase && k === "work" ? ' aria-current="page"' : "";
+    return `<a class="tabbar__i" href="${a.getAttribute("href")}" data-k="${k}"${cur}>${svg(I[k] ? k : "work")}<span>${a.textContent.trim()}</span></a>`;
+  }).join("") + (document.querySelector(".tldr-fab") ? `<button type="button" class="tabbar__i" data-k="tldr" aria-haspopup="dialog">${svg("tldr")}<span>30 sec</span></button>` : "");
+  document.body.appendChild(bar);
+  bar.querySelector('[data-k="tldr"]')?.addEventListener("click", () => document.querySelector(".tldr-fab")?.click());
+  if (!onCase) {
+    const sync = () => links.forEach((a) => {
+      const t = bar.querySelector(`[data-k="${a.getAttribute("href").split("#")[1]}"]`);
+      if (t) a.hasAttribute("aria-current") ? t.setAttribute("aria-current", "true") : t.removeAttribute("aria-current");
+    });
+    new MutationObserver(sync).observe(document.querySelector(".nav__links"), { subtree: true, attributes: true, attributeFilter: ["aria-current"] });
+    sync();
+  }
 })();
