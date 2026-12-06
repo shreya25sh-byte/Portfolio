@@ -4662,3 +4662,11 @@ ul.work .work__item .demo-btn.demo-btn { min-height: 44px !important; height: 44
   ul.work li.work__item .demo-btn.demo-btn { position: absolute !important; top: auto !important; left: auto !important; right: 23px !important; bottom: 23px !important; }
   ul.work .work__item .work__cta, ul.work .work__item .demo-btn.demo-btn { white-space: nowrap; }
 }
+/* Phone: slimmer yellow role strip */
+@media (max-width: 600px) {
+  .roles .role, .roles .roles__row > li { min-height: 0 !important; height: auto !important; padding-top: 10px !important; padding-bottom: 10px !important; }
+  .roles .rn, .roles .rn * { font-size: 14px !important; line-height: 1.1 !important; }
+  .roles, .roles .roles__row { min-height: 0 !important; height: auto !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+}
+@media (max-width: 600px) { .roles .role, .roles .roles__row > li { padding-top: 6px !important; padding-bottom: 6px !important; } .roles .rn { padding: 0 !important; min-height: 0 !important; } }
+@media (max-width: 600px) { .roles .role, .roles .roles__row > li { padding-top: 10px !important; padding-bottom: 10px !important; } }
