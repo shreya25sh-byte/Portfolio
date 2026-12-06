@@ -4650,3 +4650,15 @@ ul.work .work__item .demo-btn.demo-btn { min-height: 44px !important; height: 44
 /* Phone hero headline: more compact */
 @media (max-width: 600px) { .hero__title { font-size: 32px !important; line-height: 1.02 !important; margin-bottom: 18px !important; } .hero__hi, .hero__hi span { font-size: 18px !important; } }
 @media (max-width: 379px) { .hero__title { font-size: 29px !important; } }
+/* Phone cards: Quick demo and Read case study side by side at the bottom */
+@media (max-width: 600px) {
+  ul.work .work__item .work__cta, ul.work .work__item .demo-btn.demo-btn { width: calc((100% - 56px) / 2) !important; justify-content: center; padding: 0 8px 0 6px !important; font-size: 14px !important; gap: 6px !important; }
+  ul.work .work__item .demo-btn.demo-btn { position: absolute !important; right: 23px; bottom: 23px; margin: 0 !important; }
+  ul.work .work__item .demo-btn small { display: none !important; }
+  ul.work .work__item .demo-btn__play, ul.work .work__item .work__cta i { width: 22px !important; height: 22px !important; min-width: 22px; }
+  ul.work .work__item .work__meta { min-height: 0 !important; padding-top: 4px; }
+}
+@media (max-width: 600px) {
+  ul.work li.work__item .demo-btn.demo-btn { position: absolute !important; top: auto !important; left: auto !important; right: 23px !important; bottom: 23px !important; }
+  ul.work .work__item .work__cta, ul.work .work__item .demo-btn.demo-btn { white-space: nowrap; }
+}
