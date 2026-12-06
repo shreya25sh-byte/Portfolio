@@ -4647,3 +4647,6 @@ ul.work .work__item .demo-btn.demo-btn { min-height: 44px !important; height: 44
   .hero__cta .btn:not(.btn--accent) { border: 1px solid #111 !important; background: transparent !important; text-decoration: none !important; padding: 0 14px !important; }
   .hero__cta { gap: 12px !important; }
 }
+/* Phone hero headline: more compact */
+@media (max-width: 600px) { .hero__title { font-size: 32px !important; line-height: 1.02 !important; margin-bottom: 18px !important; } .hero__hi, .hero__hi span { font-size: 18px !important; } }
+@media (max-width: 379px) { .hero__title { font-size: 29px !important; } }
