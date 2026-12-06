@@ -4697,3 +4697,22 @@ ul.work .work__item .demo-btn.demo-btn { min-height: 44px !important; height: 44
 .xcard__launch::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #ff3fa4; }
 @media (max-width: 600px) { .launch { grid-template-columns: 1fr; } .launch__t { font-size: 16px; } .launch__go { justify-self: start; } }
 @media (prefers-reduced-motion: reduce) { .launch { transition: none; } }
+
+/* ===== Case studies: visuals first, fewer words (all sizes) ===== */
+.fold__btn { display: inline-flex !important; align-items: center; gap: 8px; height: 40px; padding: 0 14px; margin: 4px 0 8px; border: 1px solid rgba(17, 17, 17, .3); border-radius: 6px;
+  background: transparent; color: #111; font: 500 14px/1 var(--f-sans); cursor: pointer; position: relative; transition: transform .12s ease-out, background-color .15s ease; }
+.fold__btn::after { content: ""; position: absolute; inset: -2px 0; }
+@media (hover: hover) { .fold__btn:hover { background: rgba(17, 17, 17, .05); } }
+.fold__btn:active { transform: scale(.97); }
+.fold__btn svg { transition: transform .2s ease-out; }
+.fold__btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.fold__more:not([hidden]) { margin: 8px 0 16px; }
+.lead-clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+.is-open .lead-clamp { display: block; -webkit-line-clamp: unset; overflow: visible; }
+.peek { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; cursor: pointer; }
+.peek.is-open { display: block; -webkit-line-clamp: unset; overflow: visible; }
+.peek[role="button"]:focus-visible { outline: 2px solid #c4127a; outline-offset: 3px; border-radius: 4px; }
+/* visuals get the room: figures and widgets run the full text column */
+section.chapter > figure, section.chapter > .fig, section.chapter > .widget, section.chapter > .fig-row { margin-top: 24px; }
+@media (prefers-reduced-motion: reduce) { .fold__btn, .fold__btn svg { transition: none; } }
+section.chapter > .prose, section.chapter > p.lead-clamp { margin-top: 20px; }

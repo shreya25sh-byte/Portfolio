@@ -1325,7 +1325,7 @@ if (jenga) {
     const io3 = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io3.disconnect();
-      import(new URL("assets/js/jenga3d.min.js?v=20261206q", document.baseURI).href)
+      import(new URL("assets/js/jenga3d.min.js?v=20261206r", document.baseURI).href)
         .then((m) => m.default(jenga, {
           CORE, FLUFF, say,
           onScore: (n) => (scoreEl.textContent = n),
@@ -1984,32 +1984,55 @@ $$(".tools").forEach((t) => {
   }
 })();
 
-/* Phone: progressive disclosure. Each case-study chapter shows its label, heading and lead paragraph;
-   the rest sits behind "Read more". About keeps its first paragraph and ask; roles start collapsed. Desktop untouched. */
+/* Case studies: visuals first, fewer words (all screen sizes).
+   Each chapter keeps its pictures, charts and widgets in place; only its first paragraph shows (3 lines),
+   the other paragraphs sit behind "Read more". Card text shows a 3-line preview that opens on tap.
+   Phone only: About keeps its first paragraph and ask; roles start collapsed. */
 (() => {
-  if (!matchMedia("(max-width: 600px)").matches) return;
-  const fold = (host, nodes, label, min = 260) => {
+  const chev = '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>';
+  const makeFold = (host, after, nodes, label, min = 0) => {
     const hidden = nodes.reduce((h, n) => h + n.getBoundingClientRect().height, 0);
-    if (hidden < min) return;
+    if (!nodes.length || hidden < min) return null;
     const more = document.createElement("div"); more.className = "fold__more"; more.hidden = true;
-    nodes[0].before(more); nodes.forEach((n) => more.appendChild(n));
+    nodes.forEach((n) => more.appendChild(n));
     const btn = document.createElement("button"); btn.type = "button"; btn.className = "fold__btn"; btn.setAttribute("aria-expanded", "false");
-    btn.innerHTML = `<span>${label}</span><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>`;
-    more.before(btn);
-    btn.addEventListener("click", () => { const open = more.hidden; more.hidden = !open; btn.setAttribute("aria-expanded", String(open)); btn.querySelector("span").textContent = open ? "Show less" : label; if (!open) host.scrollIntoView({ block: "start" }); });
+    btn.innerHTML = `<span>${label}</span>${chev}`;
+    after.after(btn); btn.after(more);
+    btn.addEventListener("click", () => { const open = more.hidden; more.hidden = !open; host.classList.toggle("is-open", open); btn.setAttribute("aria-expanded", String(open)); btn.querySelector("span").textContent = open ? "Show less" : label; });
     host.classList.add("is-folded");
+    return btn;
   };
+  // chapters
   document.querySelectorAll("section.chapter").forEach((ch) => {
-    const kids = [...ch.children]; const h2 = kids.findIndex((k) => k.tagName === "H2"); if (h2 < 0) return;
-    const rest = kids.slice(h2 + 1); if (!rest.length) return;
-    let keep = 0; const first = rest[0];
-    if (first.classList.contains("prose")) { const ps = [...first.children]; if (ps.length > 1) { const extra = ps.slice(1); const wrap = document.createElement("div"); wrap.className = "prose"; extra.forEach((p) => wrap.appendChild(p)); first.after(wrap); rest.splice(1, 0, wrap); } keep = 1; }
-    else if (first.tagName === "P") keep = 1;
-    fold(ch, rest.slice(keep), "Read more");
+    const paras = [];
+    [...ch.children].forEach((k) => {
+      if (k.tagName === "P" && !k.classList.contains("muted")) paras.push(k);
+      else if (k.classList.contains("prose")) [...k.children].forEach((p) => p.tagName === "P" && paras.push(p));
+    });
+    if (!paras.length) return;
+    const lead = paras[0]; lead.classList.add("lead-clamp");
+    const anchor = lead.parentElement.classList.contains("prose") ? lead.parentElement : lead;
+    const rest = paras.slice(1);
+    const btn = makeFold(ch, anchor, rest, "Read more");
+    if (!btn) {
+      // single paragraph: a clamp alone; reveal the rest of it on tap if it overflows
+      requestAnimationFrame(() => { if (lead.scrollHeight > lead.clientHeight + 2) { const b = document.createElement("button"); b.type = "button"; b.className = "fold__btn"; b.setAttribute("aria-expanded", "false"); b.innerHTML = `<span>Read more</span>${chev}`; anchor.after(b); b.addEventListener("click", () => { const open = !ch.classList.contains("is-open"); ch.classList.toggle("is-open", open); b.setAttribute("aria-expanded", String(open)); b.querySelector("span").textContent = open ? "Show less" : "Read more"; }); } else lead.classList.remove("lead-clamp"); });
+    }
   });
-  const about = document.querySelector(".about__text");
-  if (about) { const ps = [...about.querySelectorAll(":scope > p:not(.about__seek)")].slice(1); if (ps.length) fold(about, ps, "More about me", 0); }
-  document.querySelectorAll("details.xp[open]").forEach((d) => d.removeAttribute("open"));
+  // card text: 3-line previews that open on tap
+  document.querySelectorAll(".insight p, .tldr p, .finding__body p:not(.finding__tag), .persona__bio").forEach((p) => {
+    p.classList.add("peek");
+    requestAnimationFrame(() => {
+      if (p.scrollHeight <= p.clientHeight + 2) { p.classList.remove("peek"); return; }
+      p.tabIndex = 0; p.setAttribute("role", "button"); p.setAttribute("aria-expanded", "false");
+      const t = () => { const o = p.classList.toggle("is-open"); p.setAttribute("aria-expanded", String(o)); };
+      p.addEventListener("click", t); p.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); t(); } });
+    });
+  });
   const openTo = () => { const t = location.hash && document.getElementById(location.hash.slice(1)); const m = t && t.closest(".fold__more"); if (m && m.hidden) m.previousElementSibling.click(); };
   addEventListener("hashchange", openTo); openTo();
+  if (!matchMedia("(max-width: 600px)").matches) return;
+  const about = document.querySelector(".about__text");
+  if (about) { const ps = [...about.querySelectorAll(":scope > p:not(.about__seek)")]; if (ps.length > 1) makeFold(about, ps[0], ps.slice(1), "More about me"); }
+  document.querySelectorAll("details.xp[open]").forEach((d) => d.removeAttribute("open"));
 })();
