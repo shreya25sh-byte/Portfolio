@@ -1325,7 +1325,7 @@ if (jenga) {
     const io3 = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io3.disconnect();
-      import(new URL("assets/js/jenga3d.min.js?v=20261206s", document.baseURI).href)
+      import(new URL("assets/js/jenga3d.min.js?v=20261206t", document.baseURI).href)
         .then((m) => m.default(jenga, {
           CORE, FLUFF, say,
           onScore: (n) => (scoreEl.textContent = n),
@@ -2016,18 +2016,18 @@ $$(".tools").forEach((t) => {
     const btn = makeFold(ch, anchor, rest, "Read more");
     if (!btn) {
       // single paragraph: a clamp alone; reveal the rest of it on tap if it overflows
-      requestAnimationFrame(() => { if (lead.scrollHeight > lead.clientHeight + 2) { const b = document.createElement("button"); b.type = "button"; b.className = "fold__btn"; b.setAttribute("aria-expanded", "false"); b.innerHTML = `<span>Read more</span>${chev}`; anchor.after(b); b.addEventListener("click", () => { const open = !ch.classList.contains("is-open"); ch.classList.toggle("is-open", open); b.setAttribute("aria-expanded", String(open)); b.querySelector("span").textContent = open ? "Show less" : "Read more"; }); } else lead.classList.remove("lead-clamp"); });
+      const later = (f) => (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(f, 200)); later(() => { if (lead.scrollHeight - lead.clientHeight > parseFloat(getComputedStyle(lead).lineHeight) * .8) { const b = document.createElement("button"); b.type = "button"; b.className = "fold__btn"; b.setAttribute("aria-expanded", "false"); b.innerHTML = `<span>Read more</span>${chev}`; anchor.after(b); b.addEventListener("click", () => { const open = !ch.classList.contains("is-open"); ch.classList.toggle("is-open", open); b.setAttribute("aria-expanded", String(open)); b.querySelector("span").textContent = open ? "Show less" : "Read more"; }); } else lead.classList.remove("lead-clamp"); });
     }
   });
   // card text: 3-line previews that open on tap
   document.querySelectorAll(".insight p, .tldr p, .finding__body p:not(.finding__tag), .persona__bio").forEach((p) => {
     p.classList.add("peek");
-    requestAnimationFrame(() => {
-      if (p.scrollHeight <= p.clientHeight + 2) { p.classList.remove("peek"); return; }
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(() => {
+      if (p.scrollHeight - p.clientHeight <= 6) { p.classList.remove("peek"); return; }
       p.tabIndex = 0; p.setAttribute("role", "button"); p.setAttribute("aria-expanded", "false");
       const t = () => { const o = p.classList.toggle("is-open"); p.setAttribute("aria-expanded", String(o)); };
       p.addEventListener("click", t); p.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); t(); } });
-    });
+    }, 200));
   });
   const openTo = () => { const t = location.hash && document.getElementById(location.hash.slice(1)); const m = t && t.closest(".fold__more"); if (m && m.hidden) m.previousElementSibling.click(); };
   addEventListener("hashchange", openTo); openTo();

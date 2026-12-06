@@ -4721,3 +4721,6 @@ section.chapter > .prose, section.chapter > p.lead-clamp { margin-top: 20px; }
 .case .launch__k { color: color-mix(in srgb, var(--c, #111) 85%, #000) !important; }
 .xcard .xcard__launch { color: color-mix(in srgb, var(--xc, #c4127a) 85%, #000) !important; }
 .xcard .xcard__launch::before { background: var(--xc, #ff3fa4) !important; }
+/* Case studies: small label chips (Lesson, Definition…) use the page's theme colour, not the site pink */
+.case .insight > .mono { background: color-mix(in srgb, var(--c, #ff3fa4) 22%, #fff) !important; color: color-mix(in srgb, var(--c, #111) 70%, #000) !important; }
+.case .fold__btn[aria-expanded="true"], .case .fold__btn:focus-visible { border-color: var(--c, #111); }
