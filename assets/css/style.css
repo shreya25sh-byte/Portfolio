@@ -4716,3 +4716,8 @@ ul.work .work__item .demo-btn.demo-btn { min-height: 44px !important; height: 44
 section.chapter > figure, section.chapter > .fig, section.chapter > .widget, section.chapter > .fig-row { margin-top: 24px; }
 @media (prefers-reduced-motion: reduce) { .fold__btn, .fold__btn svg { transition: none; } }
 section.chapter > .prose, section.chapter > p.lead-clamp { margin-top: 20px; }
+/* Launch callout follows the page's theme colour (orange on Godrej), not the site pink */
+.case .launch { box-shadow: 3px 3px 0 var(--c, #111) !important; }
+.case .launch__k { color: color-mix(in srgb, var(--c, #111) 85%, #000) !important; }
+.xcard .xcard__launch { color: color-mix(in srgb, var(--xc, #c4127a) 85%, #000) !important; }
+.xcard .xcard__launch::before { background: var(--xc, #ff3fa4) !important; }
