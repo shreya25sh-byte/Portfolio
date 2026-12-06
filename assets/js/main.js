@@ -1325,7 +1325,7 @@ if (jenga) {
     const io3 = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io3.disconnect();
-      import(new URL("assets/js/jenga3d.min.js?v=20261206n", document.baseURI).href)
+      import(new URL("assets/js/jenga3d.min.js?v=20261206o", document.baseURI).href)
         .then((m) => m.default(jenga, {
           CORE, FLUFF, say,
           onScore: (n) => (scoreEl.textContent = n),
@@ -1829,7 +1829,7 @@ $$("[data-href]").forEach((el) => {
 (() => {
   const items = $$("ul.work > .work__item");
   if (items.length < 2 || reduced) return;
-  const mq = matchMedia("(min-width: 1000px)");
+  const mq = matchMedia("(min-width: 1000px), (max-width: 600px)");
   let raf = 0;
   const upd = () => {
     raf = 0;

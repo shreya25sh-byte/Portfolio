@@ -4670,3 +4670,13 @@ ul.work .work__item .demo-btn.demo-btn { min-height: 44px !important; height: 44
 }
 @media (max-width: 600px) { .roles .role, .roles .roles__row > li { padding-top: 6px !important; padding-bottom: 6px !important; } .roles .rn { padding: 0 !important; min-height: 0 !important; } }
 @media (max-width: 600px) { .roles .role, .roles .roles__row > li { padding-top: 10px !important; padding-bottom: 10px !important; } }
+/* Phone: project cards stack as you scroll, like desktop; the covered card blurs and fades back */
+@media (max-width: 600px) {
+  ul.work .work__item { position: sticky !important; top: calc(72px + env(safe-area-inset-top, 0px)) !important; margin-bottom: 28px !important; background: #fff;
+    box-shadow: 0 -10px 30px -18px rgba(0, 0, 0, .25) !important; filter: blur(calc(var(--p, 0) * 2px)); }
+  ul.work .work__item:nth-child(2) { top: calc(84px + env(safe-area-inset-top, 0px)) !important; }
+  ul.work .work__item:nth-child(3) { top: calc(96px + env(safe-area-inset-top, 0px)) !important; }
+  ul.work .work__item:nth-child(4) { top: calc(108px + env(safe-area-inset-top, 0px)) !important; }
+  ul.work .work__item::before { content: ""; position: absolute; inset: 0; z-index: 5; background: #f8f7f3; opacity: calc(var(--p, 0) * .55); pointer-events: none; display: block !important; border-radius: inherit; }
+}
+@media (max-width: 600px) and (prefers-reduced-motion: reduce) { ul.work .work__item { filter: none; } }
