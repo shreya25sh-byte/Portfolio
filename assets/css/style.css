@@ -4763,3 +4763,28 @@ ul.work li.work__item[data-id] { border-radius: 8px !important; }
   ul.work li.work__item .demo-btn small { font-size: 13px !important; }
 }
 @media (min-width: 601px) { ul.work li.work__item .demo-btn.demo-btn { bottom: 18px !important; } ul.work li.work__item[data-id="idetc"] .demo-btn.demo-btn { bottom: 14px !important; } }
+
+/* ===== Phone: case-study intro summary, one tidy block ===== */
+@media (max-width: 600px) {
+  :root { --hair: rgba(17, 17, 17, .14); }
+  .case-hero h1 { font-size: 13px !important; font-family: var(--f-sans) !important; font-weight: 500 !important; letter-spacing: .08em !important; text-transform: uppercase; color: #55534d; margin: 0 0 8px !important; }
+  .case-hero__sub { font-size: 30px !important; line-height: 1.05 !important; margin: 0 !important; }
+  /* facts: label → value rows with hairlines */
+  .case-hero .meta { margin-top: 24px !important; padding: 0 !important; border-top: 1px solid var(--hair) !important; }
+  .case-hero .meta > div { grid-template-columns: 88px minmax(0, 1fr) !important; gap: 12px !important; padding: 12px 0 !important; border-bottom: 1px solid var(--hair) !important; }
+  .case-hero .meta > div:last-child { border-bottom: 1px solid var(--hair) !important; }
+  .case-hero .meta .h-4 { font-size: 11.5px !important; padding-top: 3px; }
+  .case-hero .meta p:not(.h-4) { font-size: 15px !important; line-height: 1.4 !important; }
+  /* impact: label, number, sentence, source, then stat rows on the same grid as the facts */
+  .impact { margin-top: 28px !important; border: 0 !important; }
+  .impact__hero { padding: 0 0 16px !important; border-bottom: 1px solid var(--hair) !important; }
+  .impact__kicker { display: block; margin-bottom: 6px; }
+  .impact__num { font-size: 48px !important; line-height: 1 !important; margin: 0 0 10px !important; letter-spacing: -0.02em; }
+  .impact__num i { font-size: 18px !important; vertical-align: top; margin-left: 2px; }
+  .impact__label { font-size: 18px !important; line-height: 1.3 !important; margin: 0 0 6px !important; }
+  .impact__note { font-size: 13px !important; }
+  .impact__stats > div { grid-template-columns: 88px minmax(0, 1fr) !important; gap: 12px !important; padding: 12px 0 !important; border-bottom: 1px solid var(--hair) !important; align-items: baseline; }
+  .impact__stats b { font-size: 22px !important; white-space: nowrap; }
+  .impact__stats span { font-size: 14px !important; line-height: 1.4 !important; }
+}
+@media (max-width: 600px) { .case-hero h1.split, .case-hero h1.split * { font-size: 13px !important; letter-spacing: .08em !important; } }
