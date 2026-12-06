@@ -4686,3 +4686,14 @@ ul.work .work__item .demo-btn.demo-btn { min-height: 44px !important; height: 44
   .xcards .xcard:nth-child(2) { top: calc(84px + env(safe-area-inset-top, 0px)); }
 }
 @media (max-width: 600px) { .xcards { align-items: start; padding-bottom: 40px; } .xcards .xcard:last-child { margin-bottom: 0; } }
+/* Godrej: launch callout */
+.launch { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 16px; margin-top: 24px; padding: 16px 20px; border: 1px solid #111; border-radius: 8px; background: #fff; color: #111; text-decoration: none; box-shadow: 3px 3px 0 #ff3fa4; transition: transform .16s ease-out; }
+.launch:hover { transform: translate(-2px, -2px); }
+.launch:active { transform: scale(.98); }
+.launch__k { grid-column: 1 / -1; font-size: 11.5px; letter-spacing: .08em; color: #c4127a; }
+.launch__t { font-size: 17px; line-height: 1.35; }
+.launch__go { font: 500 15px/1 var(--f-sans); white-space: nowrap; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+.xcard__launch { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font: 500 13px/1.3 var(--f-sans); color: #c4127a; }
+.xcard__launch::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #ff3fa4; }
+@media (max-width: 600px) { .launch { grid-template-columns: 1fr; } .launch__t { font-size: 16px; } .launch__go { justify-self: start; } }
+@media (prefers-reduced-motion: reduce) { .launch { transition: none; } }
