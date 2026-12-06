@@ -4680,3 +4680,9 @@ ul.work .work__item .demo-btn.demo-btn { min-height: 44px !important; height: 44
   ul.work .work__item::before { content: ""; position: absolute; inset: 0; z-index: 5; background: #f8f7f3; opacity: calc(var(--p, 0) * .55); pointer-events: none; display: block !important; border-radius: inherit; }
 }
 @media (max-width: 600px) and (prefers-reduced-motion: reduce) { ul.work .work__item { filter: none; } }
+/* Phone: industry cards stack on scroll too */
+@media (max-width: 600px) {
+  .xcards .xcard { position: sticky !important; top: calc(72px + env(safe-area-inset-top, 0px)); background: #fff !important; margin-bottom: 24px; }
+  .xcards .xcard:nth-child(2) { top: calc(84px + env(safe-area-inset-top, 0px)); }
+}
+@media (max-width: 600px) { .xcards { align-items: start; padding-bottom: 40px; } .xcards .xcard:last-child { margin-bottom: 0; } }
