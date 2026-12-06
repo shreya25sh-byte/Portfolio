@@ -4724,3 +4724,29 @@ section.chapter > .prose, section.chapter > p.lead-clamp { margin-top: 20px; }
 /* Case studies: small label chips (Lesson, Definition…) use the page's theme colour, not the site pink */
 .case .insight > .mono { background: color-mix(in srgb, var(--c, #ff3fa4) 22%, #fff) !important; color: color-mix(in srgb, var(--c, #111) 70%, #000) !important; }
 .case .fold__btn[aria-expanded="true"], .case .fold__btn:focus-visible { border-color: var(--c, #111); }
+/* Phone: the 30-second card fits one screen, no scrolling */
+@media (max-width: 600px) {
+  .tldr-panel { padding: 12px !important; align-items: center !important; }
+  .tldr-card { max-height: none !important; overflow: visible !important; padding: 18px 18px 18px !important; width: 100% !important; box-sizing: border-box; }
+  .tldr-card .mono { font-size: 11px !important; }
+  .tldr-card h3 { font-size: 28px !important; line-height: 1.02 !important; margin: 6px 48px 12px 0 !important; }
+  .tldr-card ul { gap: 0 !important; margin: 0 0 14px !important; }
+  .tldr-card li { font-size: 14px !important; line-height: 1.4 !important; padding: 8px 0 !important; }
+  .tldr-card .contact__row { display: flex !important; flex-wrap: nowrap !important; gap: 8px !important; }
+  .tldr-card .contact__row .btn { height: 40px !important; min-height: 40px !important; padding: 0 12px !important; font-size: 14px !important; flex: 1 1 auto; justify-content: center; white-space: nowrap; }
+  .tldr-close { width: 40px !important; height: 40px !important; top: 12px !important; right: 12px !important; }
+}
+@media (max-width: 600px) and (max-height: 700px) {
+  .tldr-card { padding: 14px 16px !important; }
+  .tldr-card > .mono { display: none !important; }
+  .tldr-card h3 { font-size: 24px !important; margin: 0 48px 8px 0 !important; }
+  .tldr-card li { padding: 6px 0 !important; line-height: 1.35 !important; }
+  .tldr-card ul { margin-bottom: 10px !important; }
+}
+@media (max-width: 600px) and (max-height: 700px) {
+  .tldr-panel { padding: 8px !important; }
+  .tldr-card li { font-size: 13px !important; padding: 5px 0 !important; }
+  .tldr-card h3 { font-size: 22px !important; }
+}
+@media (max-width: 600px) { .tldr-card li, .tldr-card li span { font-size: 14px !important; line-height: 1.4 !important; } .tldr-card li { padding-right: 0 !important; } }
+@media (max-width: 600px) and (max-height: 700px) { .tldr-card li, .tldr-card li span { font-size: 13px !important; line-height: 1.35 !important; } }
