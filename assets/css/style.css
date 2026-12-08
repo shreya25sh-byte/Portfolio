@@ -4954,3 +4954,36 @@ body.case .tag, body.case .work__tags span { border-color: color-mix(in srgb, va
   box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 10px 22px -14px rgba(17, 17, 17, .35), 0 1px 3px rgba(17,17,17,.06) !important; }
 .btn--accent, .tldr-fab, .demo-btn { box-shadow: 3px 3px 0 #ff3fa4, 0 10px 22px -12px rgba(17, 17, 17, .45) !important; }
 .demo-btn { box-shadow: 0 10px 22px -12px rgba(17, 17, 17, .45) !important; }
+
+/* ==== One border system (preview) ====
+   edge: 1px soft ink hairline · radius: controls 12, cards/frames 18, labels pill
+   shadow: one soft dark lift for cards; buttons as set above.
+   (:not(#_):not(#__) only raises specificity over older one-off rules) */
+:root { --edge: rgba(17, 17, 17, .14); --lift: 0 1px 0 rgba(255,255,255,.9) inset, 0 18px 36px -22px rgba(17,17,17,.28), 0 2px 6px -2px rgba(17,17,17,.08); }
+
+/* buttons & controls */
+:is(.btn, .demo-btn, .work__cta, .fold__btn, .tldr-fab, .stack-next, .jenga__rebuild, .ht__go, .ld__btn, .tools__track li, .lattoy__chips button, .likert__scale button, .methods li, .seg, .xp-tabs, .tabs.seg, .explorer > div):not(#_):not(#__) {
+  border: 1px solid var(--edge) !important; border-radius: 12px !important; }
+:is(.lattoy__chips button, .methods li):not(#_):not(#__) { border-radius: 999px !important; }
+:is(.tools__track li):not(#_):not(#__) { background: rgba(255,255,255,.7) !important; box-shadow: 0 1px 2px rgba(17,17,17,.05) !important; }
+:is(.lattoy__chips button[aria-pressed="true"], .lattoy__chips button.is-on):not(#_):not(#__) { border-color: #111 !important; }
+:is(.tldr-close, .lightbox button, .xp__plus):not(#_):not(#__) { border: 1px solid var(--edge) !important; }
+
+/* small labels: all pills */
+:is(.work__pill, .xcard__tag, .finding__tag, .win-badge, .work__tags li, .redesign-tag):not(#_):not(#__) { border-radius: 999px !important; }
+:is(.work__pill, .finding__tag, .win-badge, .work__tags li):not(#_):not(#__) { border-color: var(--edge) !important; }
+
+/* cards, frames, panels: same edge, 18px, one soft lift */
+:is(.polaroid, .fig__frame, .cover, .persona, .video-frame, .reqs__needs, .lattoy, .table-scroll, .tldr-card, .likert, .pain-grid, .scope2, .ua-wrap, .umap, .land2__g, .ht__race, .ht__verdict, .specimen, .finding, .tasks > div, .tapp-notes > div, .persona__kids > div, .umap__list li, .swatch):not(#_):not(#__) {
+  border: 1px solid var(--edge) !important; }
+:is(.polaroid, .fig__frame, .cover, .persona, .video-frame, .reqs__needs, .lattoy, .table-scroll, .tldr-card, .likert, .pain-grid, .scope2, .ua-wrap, .umap, .land2__g, .finding):not(#_):not(#__) {
+  border-radius: 18px !important; box-shadow: var(--lift) !important; }
+:is(.tasks > div, .tapp-notes > div, .persona__kids > div, .umap__list li, .ht__race, .ht__verdict, .specimen, .swatch):not(#_):not(#__) { border-radius: 12px !important; }
+:is(.fig__frame, .cover, .video-frame, .table-scroll):not(#_):not(#__) { overflow: hidden; }
+.jenga:not(#_):not(#__) { border-radius: 18px !important; box-shadow: 0 24px 48px -26px rgba(17,17,17,.5) !important; }
+.toast:not(#_):not(#__) { border: 1px solid var(--edge) !important; box-shadow: 0 12px 28px -14px rgba(17,17,17,.4) !important; }
+.launch:not(#_):not(#__) { border-radius: 18px !important; box-shadow: var(--lift) !important; }
+.ht__phone:not(#_):not(#__) { box-shadow: 0 30px 60px -30px rgba(17,17,17,.55) !important; }
+.chapter > .mono:not(#_):not(#__) { border: 1px solid color-mix(in srgb, var(--c, #111) 30%, transparent) !important; border-radius: 999px !important; padding: 5px 12px !important; }
+.rq__n:not(#_):not(#__), em.mono:not(#_):not(#__) { border-color: var(--edge) !important; border-radius: 6px !important; }
+@media (max-width: 600px) { .xcards .xcard:not(#_):not(#__) { background: linear-gradient(180deg, #fff, #faf9f6) !important; } }
