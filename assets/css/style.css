@@ -4817,3 +4817,22 @@ ul.work li.work__item[data-id] { border-radius: 8px !important; }
   .case-hero .meta p:not(.h-4) { font-size: 14px !important; line-height: 1.4 !important; color: #2f2d29; }
 }
 @media (max-width: 600px) { .case-hero .meta > div, .case-hero .meta > div:last-child { border-bottom: 0 !important; } }
+
+/* Phone: demo card fits the screen (header, content and footer all visible, no scrolling) */
+@media (max-width: 600px) {
+  .demo, .demo--wide { width: calc(100vw - 24px) !important; max-width: none; max-height: calc(100dvh - 24px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) !important;
+    margin: auto; box-shadow: 4px 4px 0 var(--dc) !important; overflow: hidden; }
+  .demo[open] { display: flex !important; flex-direction: column; }
+  .demo__head { flex: none; padding: 12px 14px 10px !important; gap: 10px; }
+  .demo__head h3 { font-size: 22px !important; }
+  .demo__kicker { font-size: 11px !important; }
+  .demo__x { width: 36px !important; height: 36px !important; position: relative; }
+  .demo__x::after { content: ""; position: absolute; inset: -4px; }
+  .demo__body, .demo--wide .demo__body { flex: 1 1 auto; min-height: 0; max-height: none !important; overflow: hidden !important; padding: 12px 14px !important; gap: 10px !important; }
+  .demo__foot { flex: none; padding: 10px 14px !important; gap: 10px; }
+  .demo__foot .mono { font-size: 11px !important; line-height: 1.3; }
+  .demo__link { font-size: 14px !important; white-space: nowrap; }
+}
+@media (max-width: 600px) { .demo .likert__scale button { aspect-ratio: 1; width: 40px !important; height: 40px !important; flex: none; } .demo:focus { outline: none; } }
+@media (max-width: 600px) { .demo__body.is-scroll { overflow-y: auto !important; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; } }
+@media (max-width: 600px) { .demo__body, .demo--wide .demo__body { overflow-y: auto !important; overscroll-behavior: contain; } }

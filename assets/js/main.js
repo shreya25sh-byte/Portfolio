@@ -1325,7 +1325,7 @@ if (jenga) {
     const io3 = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io3.disconnect();
-      import(new URL("assets/js/jenga3d.min.js?v=20261206x", document.baseURI).href)
+      import(new URL("assets/js/jenga3d.min.js?v=20261208a", document.baseURI).href)
         .then((m) => m.default(jenga, {
           CORE, FLUFF, say,
           onScore: (n) => (scoreEl.textContent = n),
@@ -1653,7 +1653,22 @@ if (demo) {
     $("#demo-kicker").textContent = d.kicker; $("#demo-title").textContent = d.title; note.textContent = d.note; link.href = d.href;
     demo.dataset.c = id; demo.classList.toggle("demo--wide", !!d.wide); d.render();
     demo.showModal ? demo.showModal() : demo.setAttribute("open", "");
+    fit(); body.querySelectorAll("img").forEach((im) => !im.complete && im.addEventListener("load", fit, { once: true }));
+    demo.tabIndex = -1; demo.focus({ preventScroll: true });
   };
+  // phones: shrink the demo content so the whole card sits inside the screen, no scrolling
+  const fit = () => {
+    body.style.zoom = "";
+    if (!matchMedia("(max-width: 600px)").matches) return;
+    requestAnimationFrame(() => {
+      const top = body.getBoundingClientRect().top, pad = parseFloat(getComputedStyle(body).paddingBottom) || 0;
+      let bottom = 0; body.querySelectorAll("*").forEach((el) => { const r = el.getBoundingClientRect(); if (r.height && r.bottom > bottom) bottom = r.bottom; });
+      const room = body.clientHeight, need = Math.max(body.scrollHeight, bottom - top + pad);
+      if (need > room + 2) body.style.zoom = Math.max(0.72, room / need).toFixed(3);
+      body.classList.toggle("is-scroll", need * Math.max(0.72, room / need) > room + 2);
+    });
+  };
+  addEventListener("resize", () => demo.open && fit());
   $$("[data-demo]").forEach((b) => b.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); open(b.dataset.demo); }));
   $$("[data-demo-close]", demo).forEach((b) => b.addEventListener("click", () => demo.close()));
   demo.addEventListener("close", () => { body.innerHTML = ""; });
