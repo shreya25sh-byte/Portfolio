@@ -4844,28 +4844,6 @@ ul.work li.work__item[data-id] { border-radius: 8px !important; }
 .progress, .scroll-progress, [class*="progress-bar"] { background: linear-gradient(90deg, #ff3fa4, #ff9ad1) !important; }
 
 /* ===== Modern touches, round 2 (preview) ===== */
-/* 6 · smooth fade between pages (Chrome/Edge/Safari 18+) */
-@view-transition { navigation: auto; }
-::view-transition-old(root) { animation: vtOut .22s ease both; }
-::view-transition-new(root) { animation: vtIn .32s cubic-bezier(.23,1,.32,1) both; }
-@keyframes vtOut { to { opacity: 0; transform: translateY(-6px); } }
-@keyframes vtIn { from { opacity: 0; transform: translateY(10px); } }
-@media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }
-/* 7 · quiet dot-grid behind the hero */
-.hero { background-image: radial-gradient(rgba(17,17,17,.09) 1px, transparent 1.2px); background-size: 22px 22px; background-position: center top;
-  -webkit-mask-image: none; }
-.hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 120px; background: linear-gradient(transparent, var(--bg, #eeede8)); pointer-events: none; z-index: 0; }
-/* 8 · "leave a mark." gets a hand-drawn underline that draws itself in */
-.hero__title .serif { position: relative; }
-.hero__title .serif::after { content: ""; position: absolute; left: 0; right: 4%; bottom: -.08em; height: .14em; border-radius: 99px;
-  background: linear-gradient(90deg, #ff3fa4, #ffb3db); transform-origin: left; transform: scaleX(0); animation: drawLine .9s .6s cubic-bezier(.23,1,.32,1) forwards; opacity: .55; }
-@keyframes drawLine { to { transform: scaleX(1); } }
-@media (prefers-reduced-motion: reduce) { .hero__title .serif::after { animation: none; transform: none; } }
-/* 9 · About stats as a bento grid of soft tiles */
-.about-stats { border: 0 !important; background: none !important; gap: 10px !important; overflow: visible !important; }
-.about-stats > div { background: #fff !important; border: 1px solid rgba(17,17,17,.12) !important; border-radius: 14px !important; padding: 16px !important; flex-direction: column !important; align-items: flex-start !important; gap: 2px !important;
-  transition: transform .25s cubic-bezier(.23,1,.32,1), box-shadow .25s ease !important; }
-@media (hover: hover) { .about-stats > div:hover { transform: translateY(-3px) !important; box-shadow: 0 12px 24px -16px rgba(17,17,17,.35) !important; } }
 /* 10 · rounded, softly lifted images in case studies */
 .case-body .fig__frame, .case-body figure img, .cover, .cover img { border-radius: 12px !important; }
 .case-body .fig__frame { box-shadow: 0 1px 0 rgba(17,17,17,.04), 0 18px 40px -28px rgba(17,17,17,.35); }
@@ -4876,7 +4854,3 @@ ul.work li.work__item[data-id] { border-radius: 8px !important; }
   a:hover > svg, .btn:hover svg, .work__cta:hover i, .demo__link:hover, .launch:hover .launch__go { transition: transform .2s cubic-bezier(.23,1,.32,1); }
   .btn:hover svg, .work__cta:hover i { transform: translate(2px, -2px); }
 }
-/* 12 · buttons: a soft sheen sweeps across the primary on hover */
-.btn--accent { position: relative; overflow: hidden; }
-.btn--accent::before { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.22) 50%, transparent 70%); transform: translateX(-120%); transition: transform .6s ease; pointer-events: none; }
-@media (hover: hover) { .btn--accent:hover::before { transform: translateX(120%); } }
