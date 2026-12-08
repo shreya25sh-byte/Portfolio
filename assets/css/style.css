@@ -4840,31 +4840,43 @@ ul.work li.work__item[data-id] { border-radius: 8px !important; }
 /* ===== Modern touches (preview) — same fonts, colours and layout ===== */
 /* 1 · frosted glass bars */
 .nav.is-scrolled, .tabbar { background: rgba(248, 247, 243, .72) !important; -webkit-backdrop-filter: saturate(1.6) blur(18px) !important; backdrop-filter: saturate(1.6) blur(18px) !important; }
-/* 2 · section labels as live status pills */
-.section-head > .mono:first-child, .section-head > span.mono { width: auto !important; display: inline-flex !important; align-items: center; gap: 8px; padding: 6px 12px 6px 10px; border: 1px solid rgba(17,17,17,.14); border-radius: 999px; background: rgba(255,255,255,.6); }
-.section-head > .mono:first-child::before, .section-head > span.mono::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #ff3fa4; box-shadow: 0 0 0 3px rgba(255,63,164,.18); flex: none; }
-.section-head > .mono::after { content: none !important; }
-/* 3 · cards: soft depth, image eases in on hover, a light that follows the cursor */
-ul.work .work__item, .xcard { transition: transform .35s var(--ease-out, ease-out), box-shadow .35s var(--ease-out, ease-out) !important; }
-@media (hover: hover) and (pointer: fine) {
-  ul.work .work__item:hover .work__thumb img, .xcard:hover img { transform: scale(1.035) !important; }
-  .xcard:hover { transform: translateY(-3px) !important; }
-  ul.work .work__item::after, .xcard::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; z-index: 4;
-    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 63, 164, .08), transparent 60%); opacity: 0; transition: opacity .3s ease; }
-  ul.work .work__item:hover::after, .xcard:hover::after { opacity: 1; }
-}
-ul.work .work__thumb img, .xcard img { transition: transform .6s var(--ease-out, ease-out); }
-/* 4 · images unveil as they scroll in */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .case-body figure img, .case-body .fig__frame img, .cover img { animation: unveil linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
-  }
-}
-@keyframes unveil { from { clip-path: inset(12% 6% 12% 6% round 12px); opacity: .4; transform: scale(1.04); } to { clip-path: inset(0 0 0 0 round 0); opacity: 1; transform: none; } }
 /* 5 · gradient reading-progress bar */
 .progress, .scroll-progress, [class*="progress-bar"] { background: linear-gradient(90deg, #ff3fa4, #ff9ad1) !important; }
-@media (prefers-reduced-motion: reduce) { ul.work .work__thumb img, .xcard img, ul.work .work__item, .xcard { transition: none !important; } }
-section .wrap > .section-head > span.mono:first-child { padding: 6px 12px 6px 10px !important; gap: 8px !important; border: 1px solid rgba(17,17,17,.14) !important; border-radius: 999px !important; background: rgba(255,255,255,.65) !important; margin-bottom: 14px !important; }
-section .wrap > .section-head > span.mono:first-child::before { content: "" !important; display: block !important; width: 6px; height: 6px; border-radius: 50%; background: #ff3fa4; box-shadow: 0 0 0 3px rgba(255,63,164,.18); }
-@media (prefers-reduced-motion: no-preference) { section .wrap > .section-head > span.mono:first-child::before { animation: livePulse 2.4s ease-in-out infinite; } }
-@keyframes livePulse { 50% { box-shadow: 0 0 0 6px rgba(255,63,164,0); } }
+
+/* ===== Modern touches, round 2 (preview) ===== */
+/* 6 · smooth fade between pages (Chrome/Edge/Safari 18+) */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: vtOut .22s ease both; }
+::view-transition-new(root) { animation: vtIn .32s cubic-bezier(.23,1,.32,1) both; }
+@keyframes vtOut { to { opacity: 0; transform: translateY(-6px); } }
+@keyframes vtIn { from { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }
+/* 7 · quiet dot-grid behind the hero */
+.hero { background-image: radial-gradient(rgba(17,17,17,.09) 1px, transparent 1.2px); background-size: 22px 22px; background-position: center top;
+  -webkit-mask-image: none; }
+.hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 120px; background: linear-gradient(transparent, var(--bg, #eeede8)); pointer-events: none; z-index: 0; }
+/* 8 · "leave a mark." gets a hand-drawn underline that draws itself in */
+.hero__title .serif { position: relative; }
+.hero__title .serif::after { content: ""; position: absolute; left: 0; right: 4%; bottom: -.08em; height: .14em; border-radius: 99px;
+  background: linear-gradient(90deg, #ff3fa4, #ffb3db); transform-origin: left; transform: scaleX(0); animation: drawLine .9s .6s cubic-bezier(.23,1,.32,1) forwards; opacity: .55; }
+@keyframes drawLine { to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .hero__title .serif::after { animation: none; transform: none; } }
+/* 9 · About stats as a bento grid of soft tiles */
+.about-stats { border: 0 !important; background: none !important; gap: 10px !important; overflow: visible !important; }
+.about-stats > div { background: #fff !important; border: 1px solid rgba(17,17,17,.12) !important; border-radius: 14px !important; padding: 16px !important; flex-direction: column !important; align-items: flex-start !important; gap: 2px !important;
+  transition: transform .25s cubic-bezier(.23,1,.32,1), box-shadow .25s ease !important; }
+@media (hover: hover) { .about-stats > div:hover { transform: translateY(-3px) !important; box-shadow: 0 12px 24px -16px rgba(17,17,17,.35) !important; } }
+/* 10 · rounded, softly lifted images in case studies */
+.case-body .fig__frame, .case-body figure img, .cover, .cover img { border-radius: 12px !important; }
+.case-body .fig__frame { box-shadow: 0 1px 0 rgba(17,17,17,.04), 0 18px 40px -28px rgba(17,17,17,.35); }
+/* 11 · links: underline slides in, arrows nudge */
+.nav__links a:not([aria-current])::after { transform: scaleX(0); }
+@media (hover: hover) {
+  .nav__links a:hover::after { transform: scaleX(1) !important; }
+  a:hover > svg, .btn:hover svg, .work__cta:hover i, .demo__link:hover, .launch:hover .launch__go { transition: transform .2s cubic-bezier(.23,1,.32,1); }
+  .btn:hover svg, .work__cta:hover i { transform: translate(2px, -2px); }
+}
+/* 12 · buttons: a soft sheen sweeps across the primary on hover */
+.btn--accent { position: relative; overflow: hidden; }
+.btn--accent::before { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.22) 50%, transparent 70%); transform: translateX(-120%); transition: transform .6s ease; pointer-events: none; }
+@media (hover: hover) { .btn--accent:hover::before { transform: translateX(120%); } }
