@@ -2053,67 +2053,6 @@ $$(".tools").forEach((t) => {
 })();
 
 
-/* ⌘K quick-jump menu (Nielsen: flexibility & efficiency — an accelerator for experts, a visible button for everyone).
-   Opens instantly with no animation (keyboard-driven, used repeatedly). Arrow keys move, Enter opens, Esc closes. */
-(() => {
-  const base = document.getElementById("work") ? "" : "../";
-  const items = [
-    ["Case study", "MSES · demographic backgrounds & user experience", base + "work/idetc.html"],
-    ["Case study", "Innovation vs habit · what a moved button costs", base + "work/habit.html"],
-    ["Case study", "Totsecure · a child lock parents control", base + "work/totsecure.html"],
-    ["Case study", "DFAM · quieter products with 3D-printed lattices", base + "work/dfam.html"],
-    ["Case study", "Calidus · pharma stability chamber redesign", base + "work/calidus.html"],
-    ["Case study", "Godrej · finding the gaming chair customer", base + "work/godrej.html"],
-    ["Case study", "Behind this site", base + "work/portfolio.html"],
-    ["Go to", "Work", base + "index.html#work"], ["Go to", "About", base + "index.html#about"],
-    ["Go to", "Experience", base + "index.html#experience"], ["Go to", "Contact", base + "index.html#contact"],
-    ["Action", "Copy email", "copy"], ["Action", "Open résumé (PDF)", "resume"], ["Action", "Open LinkedIn", "linkedin"],
-  ];
-  const dlg = document.createElement("dialog"); dlg.className = "cmdk"; dlg.setAttribute("aria-label", "Quick jump");
-  dlg.innerHTML = `<div class="cmdk__in"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="text" id="cmdk-q" placeholder="Jump to a case study, section or action…" autocomplete="off" spellcheck="false" aria-controls="cmdk-list" aria-label="Search"><kbd>esc</kbd></div><ul id="cmdk-list" role="listbox"></ul><p class="cmdk__hint"><kbd>↑</kbd><kbd>↓</kbd> move · <kbd>↵</kbd> open</p>`;
-  document.body.appendChild(dlg);
-  const q = dlg.querySelector("input"), list = dlg.querySelector("ul");
-  let shown = [], cur = 0;
-  const render = () => {
-    const t = q.value.trim().toLowerCase();
-    shown = items.filter((i) => !t || (i[0] + " " + i[1]).toLowerCase().includes(t));
-    cur = Math.min(cur, Math.max(0, shown.length - 1));
-    list.innerHTML = shown.length ? shown.map((i, k) => `<li role="option" id="cmdk-${k}" aria-selected="${k === cur}"><span>${i[1]}</span><small>${i[0]}</small></li>`).join("") : `<li class="cmdk__empty">No match. Try “lock”, “survey” or “contact”.</li>`;
-    q.setAttribute("aria-activedescendant", shown.length ? "cmdk-" + cur : "");
-  };
-  const go = (i) => {
-    if (!i) return; dlg.close();
-    if (i[2] === "copy") { navigator.clipboard?.writeText(CONFIG.email).then(() => typeof toast === "function" && toast("Email copied")).catch(() => (location.href = "mailto:" + CONFIG.email)); return; }
-    if (i[2] === "resume") return window.open(base + CONFIG.resume, "_blank", "noopener");
-    if (i[2] === "linkedin") return window.open(CONFIG.linkedin, "_blank", "noopener");
-    location.href = i[2];
-  };
-  const open = () => { q.value = ""; cur = 0; render(); dlg.showModal(); q.focus(); };
-  q.addEventListener("input", () => { cur = 0; render(); });
-  q.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowDown") { e.preventDefault(); cur = (cur + 1) % Math.max(1, shown.length); render(); list.children[cur]?.scrollIntoView({ block: "nearest" }); }
-    if (e.key === "ArrowUp") { e.preventDefault(); cur = (cur - 1 + shown.length) % Math.max(1, shown.length); render(); list.children[cur]?.scrollIntoView({ block: "nearest" }); }
-    if (e.key === "Enter") { e.preventDefault(); go(shown[cur]); }
-  });
-  list.addEventListener("click", (e) => { const li = e.target.closest("li[role=option]"); if (li) go(shown[[...list.children].indexOf(li)]); });
-  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
-  addEventListener("keydown", (e) => {
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); dlg.open ? dlg.close() : open(); }
-    else if (e.key === "/" && !dlg.open && !/input|textarea/i.test(document.activeElement?.tagName || "")) { e.preventDefault(); open(); }
-  });
-  // a visible trigger: in the desktop nav and the phone top bar
-  const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
-  const btn = document.createElement("button"); btn.type = "button"; btn.className = "cmdk-btn"; btn.setAttribute("aria-label", "Quick jump");
-  btn.innerHTML = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Jump to…</span><kbd>${mac ? "⌘" : "Ctrl"} K</kbd>`;
-  btn.addEventListener("click", open);
-  const nav = document.querySelector(".nav"), status = nav && nav.querySelector(".status");
-  if (nav) {
-    const end = document.createElement("div"); end.className = "nav__end";
-    (status || nav.querySelector(".nav__toggle") || nav.lastElementChild).before(end);
-    end.appendChild(btn); if (status) end.appendChild(status);
-  }
-})();
-
 /* Phones: a chapter bar under the top bar in case studies (Nielsen: visibility of system status) */
 (() => {
   const chapters = [...document.querySelectorAll("section.chapter[id]")];
