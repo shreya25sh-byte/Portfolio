@@ -1325,7 +1325,7 @@ if (jenga) {
     const io3 = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io3.disconnect();
-      import(new URL("assets/js/jenga3d.min.js?v=20261208a", document.baseURI).href)
+      import(new URL("assets/js/jenga3d.min.js?v=20261208b", document.baseURI).href)
         .then((m) => m.default(jenga, {
           CORE, FLUFF, say,
           onScore: (n) => (scoreEl.textContent = n),
@@ -2050,4 +2050,12 @@ $$(".tools").forEach((t) => {
   const about = document.querySelector(".about__text");
   if (about) { const ps = [...about.querySelectorAll(":scope > p:not(.about__seek)")]; if (ps.length > 1) makeFold(about, ps[0], ps.slice(1), "More about me"); }
   document.querySelectorAll("details.xp[open]").forEach((d) => d.removeAttribute("open"));
+})();
+
+/* Modern touch: a soft light follows the cursor across cards (desktop only) */
+(() => {
+  if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  document.querySelectorAll("ul.work .work__item, .xcard").forEach((c) => c.addEventListener("pointermove", (e) => {
+    const r = c.getBoundingClientRect(); c.style.setProperty("--mx", `${e.clientX - r.left}px`); c.style.setProperty("--my", `${e.clientY - r.top}px`);
+  }));
 })();
