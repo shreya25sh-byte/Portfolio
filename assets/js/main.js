@@ -1325,7 +1325,7 @@ if (jenga) {
     const io3 = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io3.disconnect();
-      import(new URL("assets/js/jenga3d.min.js?v=20261208d", document.baseURI).href)
+      import(new URL("assets/js/jenga3d.min.js?v=20261208e", document.baseURI).href)
         .then((m) => m.default(jenga, {
           CORE, FLUFF, say,
           onScore: (n) => (scoreEl.textContent = n),
@@ -2058,7 +2058,7 @@ $$(".tools").forEach((t) => {
   const chapters = [...document.querySelectorAll("section.chapter[id]")];
   if (chapters.length < 3 || !matchMedia("(max-width: 600px)").matches) return;
   const toc = new Map([...document.querySelectorAll(".toc a[href^='#']")].map((a) => [a.getAttribute("href").slice(1), a.textContent.trim()]));
-  const bar = document.createElement("div"); bar.className = "chbar"; bar.setAttribute("aria-hidden", "true");
+  const bar = document.createElement("button"); bar.type = "button"; bar.className = "chbar"; bar.setAttribute("aria-haspopup", "dialog"); bar.setAttribute("aria-label", "Chapters");
   bar.innerHTML = `<span class="chbar__n"></span><span class="chbar__t"></span><span class="chbar__dots">${chapters.map((c) => `<i data-id="${c.id}"></i>`).join("")}</span>`;
   document.body.appendChild(bar);
   const n = bar.querySelector(".chbar__n"), t = bar.querySelector(".chbar__t"), dots = [...bar.querySelectorAll("i")];
@@ -2073,4 +2073,36 @@ $$(".tools").forEach((t) => {
     dots.forEach((d, i) => d.classList.toggle("is-done", i <= k));
   };
   addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true }); upd();
+  // tap the bar: a bottom sheet lists every chapter (current one marked); tap to jump
+  const sheet = document.createElement("dialog"); sheet.className = "chsheet"; sheet.setAttribute("aria-label", "Chapters");
+  sheet.innerHTML = `<div class="chsheet__grab" aria-hidden="true"></div><p class="chsheet__h">Chapters</p><ol>${chapters.map((c, i) => `<li><a href="#${c.id}"><span>${String(i + 1).padStart(2, "0")}</span>${toc.get(c.id) || c.id}</a></li>`).join("")}</ol>`;
+  document.body.appendChild(sheet);
+  bar.addEventListener("click", () => {
+    const curId = chapters.find((c, i) => dots[i] && dots[i].classList.contains("is-done") && !(dots[i + 1] && dots[i + 1].classList.contains("is-done")))?.id;
+    sheet.querySelectorAll("a").forEach((a) => a.toggleAttribute("aria-current", a.getAttribute("href") === "#" + curId));
+    sheet.showModal();
+  });
+  sheet.addEventListener("click", (e) => { if (e.target === sheet) sheet.close(); const a = e.target.closest("a"); if (a) { e.preventDefault(); sheet.close(); document.getElementById(a.getAttribute("href").slice(1))?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); } });
+  // swipe down on the sheet to close
+  let y0 = null; sheet.addEventListener("touchstart", (e) => (y0 = e.touches[0].clientY), { passive: true });
+  sheet.addEventListener("touchend", (e) => { if (y0 !== null && e.changedTouches[0].clientY - y0 > 60) sheet.close(); y0 = null; });
 })();
+
+/* Phones: bars step aside while you read (scroll down) and return the moment you scroll up */
+(() => {
+  if (!matchMedia("(max-width: 600px)").matches) return;
+  let last = scrollY, raf = 0;
+  addEventListener("scroll", () => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0; const y = scrollY, d = y - last;
+      if (Math.abs(d) > 6) { document.documentElement.classList.toggle("bars-away", d > 0 && y > 240); last = y; }
+    });
+  }, { passive: true });
+})();
+
+/* Images fade in once loaded (no pop-in) */
+document.querySelectorAll("img[loading=lazy]").forEach((im) => {
+  if (im.complete) return;
+  im.classList.add("img-wait"); im.addEventListener("load", () => im.classList.add("img-in"), { once: true }); im.addEventListener("error", () => im.classList.add("img-in"), { once: true });
+});
