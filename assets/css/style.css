@@ -4911,18 +4911,13 @@ img.img-wait.img-in { opacity: 1; }
 
 /* ==== PREVIEW: soft-tech layer on the zine ==== 
    Keeps paper, serif, ink, riso pink, yellow band and pink drop shadow.
-   Adds: soft pink/violet glow, glassy cards, pill tags, pink→violet accent. */
+   Adds: soft pink/violet glow, glassy cards, pill tags. */
 :root { --violet: #6d3fd6; --glow-p: rgba(255, 63, 164, .16); --glow-v: rgba(124, 92, 255, .14); --glass: rgba(255, 255, 255, .62); --glass-bd: rgba(17, 17, 17, .12); --soft-sh: 0 1px 0 rgba(255,255,255,.9) inset, 0 18px 40px -24px rgba(90, 50, 160, .35), 0 2px 6px -2px rgba(17,17,17,.08); }
 body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background: radial-gradient(60vw 50vh at 92% 4%, var(--glow-p), transparent 70%), radial-gradient(55vw 55vh at 0% 38%, var(--glow-v), transparent 70%), radial-gradient(50vw 40vh at 70% 100%, rgba(255, 63, 164, .08), transparent 70%); }
 body { background-color: var(--bg); }
 /* faint dot grid in the hero, like a canvas */
 .hero { background-image: radial-gradient(rgba(17,17,17,.09) 1px, transparent 1.2px); background-size: 22px 22px; -webkit-mask-image: none; }
-
-/* accent words: pink → violet */
-.hero__title .serif, .h2 .serif, .contact__big .serif { background: none !important; }
-.hero__title .serif .word, .hero__title .serif:not(:has(.word)), .roll i, .h2 .serif .word, .h2 .serif:not(:has(.word)), .contact__big .serif .word, .contact__big .serif:not(:has(.word)), .hero__hi span {
-  background: linear-gradient(95deg, #c4127a 10%, var(--violet) 95%) !important; -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; -webkit-text-fill-color: transparent; padding-right: .06em; }
 
 /* cards go glassy: soft border, rounded, lifted */
 ul.work li.work__item[data-id], .xcards .xcard, .about-stats, .insight, .tldr > div, .hero-card, .polaroid, .widget, .device-stage {
@@ -4948,8 +4943,6 @@ ul.work li.work__item[data-id] { overflow: hidden; }
 .nav .status { border-radius: 999px !important; background: rgba(255,255,255,.6) !important; border-color: rgba(17,17,17,.14) !important; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .nav.is-scrolled { background: rgba(238, 237, 232, .66) !important; -webkit-backdrop-filter: saturate(1.6) blur(18px) !important; backdrop-filter: saturate(1.6) blur(18px) !important; border-bottom-color: rgba(17,17,17,.1) !important; }
 
-/* reading progress + selection pick up the gradient */
-.progress { background: linear-gradient(90deg, #ff3fa4, var(--violet)) !important; }
 
 /* case pages: theme colour glows instead of pink */
 body.case::before { background: radial-gradient(60vw 50vh at 92% 4%, color-mix(in srgb, var(--c) 16%, transparent), transparent 70%), radial-gradient(55vw 55vh at 0% 40%, var(--glow-v), transparent 70%); }
@@ -4961,13 +4954,4 @@ body.case::before { background: radial-gradient(60vw 50vh at 92% 4%, color-mix(i
   .tabbar { border-radius: 20px; }
 }
 @media (prefers-reduced-motion: reduce) { .xcards .xcard { transition: none; } }
-/* split headings animate per letter, so background-clip can't span them: step the colour word by word instead */
-.split .serif .word, .split .serif .word * { background: none !important; -webkit-text-fill-color: currentColor !important; }
-.split .serif .word { color: #c4127a !important; }
-.split .serif .word:nth-of-type(2) { color: #a51f9c !important; }
-.split .serif .word:nth-of-type(n+3) { color: #8a2cbf !important; }
-.split .serif .word:only-of-type { color: #b0189a !important; }
-/* case studies keep their own theme colour for accent words */
-body.case .split .serif .word, body.case .case-hero__sub .serif { color: var(--c) !important; }
 body.case .tag, body.case .work__tags span { border-color: color-mix(in srgb, var(--c) 28%, transparent) !important; background: color-mix(in srgb, var(--c) 9%, transparent) !important; color: color-mix(in srgb, var(--c) 70%, #111) !important; }
-body.case .progress { background: linear-gradient(90deg, var(--c), color-mix(in srgb, var(--c) 55%, #ff3fa4)) !important; }
