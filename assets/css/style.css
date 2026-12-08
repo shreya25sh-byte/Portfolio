@@ -4948,3 +4948,9 @@ ul.work li.work__item[data-id] { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { .xcards .xcard { transition: none; } }
 body.case .tag, body.case .work__tags span { border-color: color-mix(in srgb, var(--c) 28%, transparent) !important; background: color-mix(in srgb, var(--c) 9%, transparent) !important; color: color-mix(in srgb, var(--c) 70%, #111) !important; }
+/* every button: soft hairline border + rounded corners + soft dark lift, like the cards */
+.btn, .demo-btn, .work__cta, .fold__btn, .tldr-fab, .stack-next, .jenga__rebuild, .ht__go, .ld__btn {
+  border: 1px solid rgba(17, 17, 17, .14) !important; border-radius: 12px !important;
+  box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 10px 22px -14px rgba(17, 17, 17, .35), 0 1px 3px rgba(17,17,17,.06) !important; }
+.btn--accent, .tldr-fab, .demo-btn { box-shadow: 3px 3px 0 #ff3fa4, 0 10px 22px -12px rgba(17, 17, 17, .45) !important; }
+.demo-btn { box-shadow: 0 10px 22px -12px rgba(17, 17, 17, .45) !important; }
