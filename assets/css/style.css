@@ -4912,7 +4912,7 @@ img.img-wait.img-in { opacity: 1; }
 /* ==== PREVIEW: soft-tech layer on the zine ==== 
    Keeps paper, serif, ink, riso pink, yellow band and pink drop shadow.
    Adds: soft dark shadows, glassy cards, pill tags. */
-:root { --violet: #6d3fd6; --glow-p: rgba(255, 63, 164, .16); --glow-v: rgba(124, 92, 255, .14); --glass: rgba(255, 255, 255, .62); --glass-bd: rgba(17, 17, 17, .12); --soft-sh: 0 1px 0 rgba(255,255,255,.9) inset, 0 18px 36px -22px rgba(17, 17, 17, .28), 0 2px 6px -2px rgba(17,17,17,.08); }
+:root { --glass: rgba(255, 255, 255, .62); --glass-bd: rgba(17, 17, 17, .12); --soft-sh: 0 1px 0 rgba(255,255,255,.9) inset, 0 18px 36px -22px rgba(17, 17, 17, .28), 0 2px 6px -2px rgba(17,17,17,.08); }
 body { background-color: var(--bg); }
 /* faint dot grid in the hero, like a canvas */
 .hero { background-image: radial-gradient(rgba(17,17,17,.09) 1px, transparent 1.2px); background-size: 22px 22px; -webkit-mask-image: none; }
@@ -4920,14 +4920,14 @@ body { background-color: var(--bg); }
 /* cards go glassy: soft border, rounded, lifted */
 ul.work li.work__item[data-id], .xcards .xcard, .about-stats, .insight, .tldr > div, .hero-card, .polaroid, .widget, .device-stage {
   border-color: var(--glass-bd) !important; border-radius: 18px !important; box-shadow: var(--soft-sh) !important; }
-ul.work li.work__item[data-id] { background: linear-gradient(180deg, #fff 0%, #fbf9fe 100%) !important; }
+ul.work li.work__item[data-id] { background: linear-gradient(180deg, #fff 0%, #faf9f6 100%) !important; }
 .xcards .xcard, .about-stats, .insight, .tldr > div { background: var(--glass) !important; -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); }
 ul.work li.work__item[data-id] { overflow: hidden; }
 .xcards .xcard { transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
 @media (hover: hover) { .xcards .xcard:hover { transform: translateY(-3px); box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 26px 48px -24px rgba(17, 17, 17, .34), 0 2px 6px -2px rgba(17,17,17,.08) !important; } }
 
 /* tags: soft pills with mono type */
-.tag, .work__tags span, .work__tags li { border-radius: 999px !important; border-color: rgba(109, 63, 214, .18) !important; background: rgba(124, 92, 255, .07) !important; color: #3a2a6b !important; }
+.tag, .work__tags span, .work__tags li { border-radius: 999px !important; border-color: rgba(17, 17, 17, .14) !important; background: rgba(17, 17, 17, .045) !important; color: #2f2d29 !important; }
 .xcard__tag { border-radius: 999px !important; border-color: rgba(17,17,17,.15) !important; }
 
 /* buttons: rounder, keep the soft pink drop shadow on the ink ones */
