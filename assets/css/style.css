@@ -4911,10 +4911,8 @@ img.img-wait.img-in { opacity: 1; }
 
 /* ==== PREVIEW: soft-tech layer on the zine ==== 
    Keeps paper, serif, ink, riso pink, yellow band and pink drop shadow.
-   Adds: soft pink/violet glow, glassy cards, pill tags. */
-:root { --violet: #6d3fd6; --glow-p: rgba(255, 63, 164, .16); --glow-v: rgba(124, 92, 255, .14); --glass: rgba(255, 255, 255, .62); --glass-bd: rgba(17, 17, 17, .12); --soft-sh: 0 1px 0 rgba(255,255,255,.9) inset, 0 18px 40px -24px rgba(90, 50, 160, .35), 0 2px 6px -2px rgba(17,17,17,.08); }
-body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(60vw 50vh at 92% 4%, var(--glow-p), transparent 70%), radial-gradient(55vw 55vh at 0% 38%, var(--glow-v), transparent 70%), radial-gradient(50vw 40vh at 70% 100%, rgba(255, 63, 164, .08), transparent 70%); }
+   Adds: soft dark shadows, glassy cards, pill tags. */
+:root { --violet: #6d3fd6; --glow-p: rgba(255, 63, 164, .16); --glow-v: rgba(124, 92, 255, .14); --glass: rgba(255, 255, 255, .62); --glass-bd: rgba(17, 17, 17, .12); --soft-sh: 0 1px 0 rgba(255,255,255,.9) inset, 0 18px 36px -22px rgba(17, 17, 17, .28), 0 2px 6px -2px rgba(17,17,17,.08); }
 body { background-color: var(--bg); }
 /* faint dot grid in the hero, like a canvas */
 .hero { background-image: radial-gradient(rgba(17,17,17,.09) 1px, transparent 1.2px); background-size: 22px 22px; -webkit-mask-image: none; }
@@ -4926,7 +4924,7 @@ ul.work li.work__item[data-id] { background: linear-gradient(180deg, #fff 0%, #f
 .xcards .xcard, .about-stats, .insight, .tldr > div { background: var(--glass) !important; -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); }
 ul.work li.work__item[data-id] { overflow: hidden; }
 .xcards .xcard { transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
-@media (hover: hover) { .xcards .xcard:hover { transform: translateY(-3px); box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 26px 50px -26px rgba(196, 18, 122, .45), 0 2px 6px -2px rgba(17,17,17,.08) !important; } }
+@media (hover: hover) { .xcards .xcard:hover { transform: translateY(-3px); box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 26px 48px -24px rgba(17, 17, 17, .34), 0 2px 6px -2px rgba(17,17,17,.08) !important; } }
 
 /* tags: soft pills with mono type */
 .tag, .work__tags span, .work__tags li { border-radius: 999px !important; border-color: rgba(109, 63, 214, .18) !important; background: rgba(124, 92, 255, .07) !important; color: #3a2a6b !important; }
@@ -4935,21 +4933,18 @@ ul.work li.work__item[data-id] { overflow: hidden; }
 /* buttons: rounder, keep the soft pink drop shadow on the ink ones */
 .btn, .demo-btn, .work__cta, .tldr-fab { border-radius: 12px !important; }
 .btn:not(.btn--accent):not(.demo-btn) { background: rgba(255,255,255,.7) !important; }
-.btn--accent, .tldr-fab { box-shadow: 3px 3px 0 #ff3fa4, 0 12px 28px -14px rgba(124, 92, 255, .7) !important; }
+.btn--accent, .tldr-fab { box-shadow: 3px 3px 0 #ff3fa4, 0 12px 24px -14px rgba(17, 17, 17, .45) !important; }
 .work__cta { background: rgba(255,255,255,.7) !important; border-color: rgba(17,17,17,.18) !important; }
-.demo-btn { box-shadow: 0 10px 24px -14px rgba(124, 92, 255, .8) !important; }
+.demo-btn { box-shadow: 0 10px 22px -12px rgba(17, 17, 17, .5) !important; }
 
 /* nav status chip: glass pill with a live dot */
 .nav .status { border-radius: 999px !important; background: rgba(255,255,255,.6) !important; border-color: rgba(17,17,17,.14) !important; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .nav.is-scrolled { background: rgba(238, 237, 232, .66) !important; -webkit-backdrop-filter: saturate(1.6) blur(18px) !important; backdrop-filter: saturate(1.6) blur(18px) !important; border-bottom-color: rgba(17,17,17,.1) !important; }
 
 
-/* case pages: theme colour glows instead of pink */
-body.case::before { background: radial-gradient(60vw 50vh at 92% 4%, color-mix(in srgb, var(--c) 16%, transparent), transparent 70%), radial-gradient(55vw 55vh at 0% 40%, var(--glow-v), transparent 70%); }
 .case figure img, .case .fig__frame { border-radius: 14px; }
 
 @media (max-width: 600px) {
-  body::before { background: radial-gradient(90vw 40vh at 100% 0%, var(--glow-p), transparent 70%), radial-gradient(90vw 50vh at 0% 45%, var(--glow-v), transparent 70%); }
   ul.work li.work__item[data-id], .xcards .xcard { border-radius: 16px !important; }
   .tabbar { border-radius: 20px; }
 }
