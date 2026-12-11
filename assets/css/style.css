@@ -5090,3 +5090,5 @@ html.f-corm { --f-disp: "Cormorant Garamond", "Times New Roman", serif; }
 html.f-corm :is(.hero__title, .h2, .case-hero h1, .case-hero__sub, .chapter h2, .contact__big, .work__title, .footer__name, .next__title, .xcard__name) { letter-spacing: -.01em !important; font-weight: 500 !important; line-height: 1 !important; }
 html.f-instr { --f-disp: "Instrument Serif", "Times New Roman", serif; }
 html.f-instr :is(.hero__title, .h2, .case-hero h1, .case-hero__sub, .chapter h2, .contact__big, .work__title, .footer__name, .next__title, .xcard__name) { letter-spacing: -.015em !important; font-weight: 400 !important; }
+html.f-corm :is(.hero__title, .h2, .case-hero h1, .case-hero__sub, .chapter h2, .contact__big, .work__title, .footer__name, .next__title, .xcard__name, .roles .role, .hero__hi, .impact__num, .xcard__stat b) { font-weight: 700 !important; }
+html.f-corm :is(.serif, .serif *, .roll i) { font-weight: 700 !important; }
