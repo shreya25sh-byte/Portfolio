@@ -5202,3 +5202,17 @@ body:not(.case) #contact:not(#_) { background: linear-gradient(170deg, rgba(248,
 }
 @media (prefers-reduced-motion: reduce) { .nav__links a::after { transition: none !important; } }
 @media (min-width: 901px) { body.case .nav__links li:first-child a:not(#_):not(#__) { color: #111 !important; } body.case .nav__links li:first-child a:not(#_):not(#__)::after { transform: translateY(-50%) scaleY(1) !important; } }
+
+/* Admit-one ticket: slight tilt + a gentle float, straightens on hover */
+@keyframes ticketFloat { 0%, 100% { rotate: -4deg; translate: 0 0; } 50% { rotate: -2.5deg; translate: 0 -8px; } }
+.ticket:not(#_):not(#__) { rotate: -4deg; animation: ticketFloat 5s ease-in-out infinite; transform-origin: 50% 60%; filter: drop-shadow(0 18px 22px rgba(17,17,17,.14)); }
+.ticket:not(#_):not(#__):hover { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .ticket:not(#_):not(#__) { animation: none; } }
+
+/* labels: filleted rectangles (same family as the buttons), not pills */
+:is(.chapter > .mono, .chx__head > .mono, .tag, .work__tags span, .work__tags li, .work__pill, .xcard__tag, .finding__tag, .win-badge, .redesign-tag, .persona__tag.mono):not(#_):not(#__) { border-radius: 8px !important; }
+
+/* chapter titles: calmer size, wider measure so they take 1–2 lines */
+section.chapter > h2:not(#_):not(#__), section.chapter h2.split:not(#_):not(#__) { font-size: clamp(26px, 2.3vw, 34px) !important; line-height: 1.12 !important; letter-spacing: -.02em !important; max-width: 26ch !important; }
+section.chapter h2.split *:not(#_) { font-size: inherit !important; }
+@media (max-width: 600px) { section.chapter > h2:not(#_):not(#__), section.chapter h2.split:not(#_):not(#__) { font-size: 24px !important; max-width: none !important; } }
