@@ -5128,7 +5128,7 @@ body.case .tag, body.case .work__tags span { border-color: color-mix(in srgb, va
 #experience:not(#_) { background: linear-gradient(180deg, #f8f7f3 0%, #fdeef4 100%) !important; }
 #contact:not(#_) { background: linear-gradient(170deg, #f8f7f3 0%, #fbeef2 60%, #f9e3eb 100%) !important; }
 /* hero: a soft riso wash behind the print stack */
-.hero:not(#_) { background: radial-gradient(55% 65% at calc(82% - var(--blob-x, 0%)) calc(52% + var(--blob-y, 0px)), rgba(255, 190, 216, .7), transparent 70%) !important; }
+.hero:not(#_) { background: none !important; }
 /* case studies: the hero carries a gentle wash of the project's colour */
 .case-hero:not(#_) { background: linear-gradient(180deg, color-mix(in srgb, var(--c, #ff3fa4) 9%, #eeede8) 0%, #eeede8 85%) !important; }
 .about__note { margin: 0 0 14px; font-size: 17px; line-height: 1.6; color: var(--body-ink, #2f2d29); max-width: 60ch; }
@@ -5178,3 +5178,10 @@ body.case .tag, body.case .work__tags span { border-color: color-mix(in srgb, va
 @media (max-width: 600px) { .case-hero .meta p:not(.h-4):not(#_) { font-size: 16px !important; line-height: 1.45 !important; } }
 /* HMI unit labels: not below 11px */
 .gauge__val sup { font-size: 11px !important; }
+
+/* Home: a soft pink blob that travels down through the sections as you scroll */
+.page-blob { position: fixed; z-index: 1; left: 0; top: 0; width: min(70vmax, 900px); aspect-ratio: 1; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 170, 205, .55), rgba(255, 190, 216, .25) 55%, transparent 100%);
+  mix-blend-mode: multiply; transform: translate3d(var(--bx, 55vw), var(--by, 5vh), 0) translate(-50%, -50%); will-change: transform; transition: transform .25s linear; }
+@media (max-width: 600px) { .page-blob { width: 120vw; } }
+@media (prefers-reduced-motion: reduce) { .page-blob { transition: none; } }

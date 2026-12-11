@@ -1325,7 +1325,7 @@ if (jenga) {
     const io3 = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io3.disconnect();
-      import(new URL("assets/js/jenga3d.min.js?v=20261212h", document.baseURI).href)
+      import(new URL("assets/js/jenga3d.min.js?v=20261212i", document.baseURI).href)
         .then((m) => m.default(jenga, {
           CORE, FLUFF, say,
           onScore: (n) => (scoreEl.textContent = n),
@@ -2125,12 +2125,21 @@ document.querySelectorAll("img[loading=lazy]").forEach((im) => {
   if (src && dst) dst.textContent = src.dataset.count;
 })();
 
-/* Home hero: the pink wash drifts down slowly as you scroll */
+/* Home: the pink blob travels down through the sections, swaying side to side */
 (() => {
-  const hero = document.querySelector(".hero");
-  if (!hero || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!document.querySelector(".hero") || document.body.classList.contains("case")) return;
+  const blob = document.createElement("div"); blob.className = "page-blob"; blob.setAttribute("aria-hidden", "true");
+  document.body.append(blob);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { blob.style.setProperty("--bx", "70vw"); blob.style.setProperty("--by", "45vh"); return; }
   let raf = 0;
-  const upd = () => { raf = 0; const h = hero.offsetHeight || innerHeight; const t = Math.min(Math.max(scrollY / h, 0), 1); hero.style.setProperty("--blob-y", (t * h * 0.55).toFixed(1) + "px"); hero.style.setProperty("--blob-x", (t * 40).toFixed(1) + "%"); };
+  const upd = () => {
+    raf = 0;
+    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    const t = Math.min(Math.max(scrollY / max, 0), 1);
+    const y = 20 + t * 70;                       // vh: from upper screen toward the bottom
+    const x = 50 + Math.sin(t * Math.PI * 5) * 28; // vw: sways across sections
+    blob.style.setProperty("--bx", x.toFixed(1) + "vw"); blob.style.setProperty("--by", y.toFixed(1) + "vh");
+  };
   addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
-  upd();
+  addEventListener("resize", upd); upd();
 })();
