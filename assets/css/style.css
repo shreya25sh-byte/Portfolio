@@ -5289,3 +5289,20 @@ section.chapter h2.split *:not(#_) { font-size: inherit !important; }
 .ht .ht__verdict.is-done:not(#_) { box-shadow: 6px 6px 0 var(--hp) !important; }
 .ht .ht__verdict.is-done > b:not(#_) { color: #c9b8ff !important; }
 .ht .ht__steps li.is-now:not(#_)::before { background: var(--hp) !important; border-color: var(--hp) !important; color: #fff !important; }
+
+/* ==== Stamp feel (matches the spinning stamp + ticket) ==== */
+/* small yellow labels: perforated postage-stamp edge + a thin inner rule */
+:is(.work__pill, .xcard__tag, .win-badge):not(#_):not(#__) { position: relative; z-index: 0; background: none !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; padding: 7px 12px !important; }
+:is(.work__pill, .xcard__tag, .win-badge):not(#_):not(#__)::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #fbe788; padding: 2.5px;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, radial-gradient(2.5px at 2.5px 2.5px, #0000 97%, #000) -2.5px -2.5px / 5px 5px round;
+          mask: linear-gradient(#000 0 0) content-box, radial-gradient(2.5px at 2.5px 2.5px, #0000 97%, #000) -2.5px -2.5px / 5px 5px round;
+  filter: drop-shadow(0 1px 0 rgba(17,17,17,.18)); }
+:is(.work__pill, .xcard__tag, .win-badge):not(#_):not(#__)::after { content: ""; position: absolute; inset: 4px; z-index: -1; border: 1px solid rgba(17,17,17,.55); border-radius: 1px; pointer-events: none; }
+
+/* roles band: perforated top/bottom edges, inner rules, dashed separators */
+.roles:not(#_):not(#__) { border: 0 !important; background: #fbe788 !important; padding: 7px 0 !important;
+  -webkit-mask: radial-gradient(circle 4px at 50% 0, #0000 97%, #000) top / 12px 51% repeat-x, radial-gradient(circle 4px at 50% 100%, #0000 97%, #000) bottom / 12px 51% repeat-x;
+          mask: radial-gradient(circle 4px at 50% 0, #0000 97%, #000) top / 12px 51% repeat-x, radial-gradient(circle 4px at 50% 100%, #0000 97%, #000) bottom / 12px 51% repeat-x; }
+.roles .roles__row:not(#_):not(#__) { border-top: 1px solid #111 !important; border-bottom: 1px solid #111 !important; }
+.roles .role:not(#_):not(#__) { border: 0 !important; }
+.roles .role + .role:not(#_):not(#__) { border-left: 1.5px dashed rgba(17,17,17,.55) !important; }
