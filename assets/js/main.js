@@ -1325,7 +1325,7 @@ if (jenga) {
     const io3 = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io3.disconnect();
-      import(new URL("assets/js/jenga3d.min.js?v=20261212g", document.baseURI).href)
+      import(new URL("assets/js/jenga3d.min.js?v=20261212h", document.baseURI).href)
         .then((m) => m.default(jenga, {
           CORE, FLUFF, say,
           onScore: (n) => (scoreEl.textContent = n),
@@ -2130,7 +2130,7 @@ document.querySelectorAll("img[loading=lazy]").forEach((im) => {
   const hero = document.querySelector(".hero");
   if (!hero || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   let raf = 0;
-  const upd = () => { raf = 0; const y = Math.min(scrollY, innerHeight * 1.2); hero.style.setProperty("--blob-y", (y * 0.45).toFixed(1) + "px"); };
+  const upd = () => { raf = 0; const h = hero.offsetHeight || innerHeight; const t = Math.min(Math.max(scrollY / h, 0), 1); hero.style.setProperty("--blob-y", (t * h * 0.55).toFixed(1) + "px"); hero.style.setProperty("--blob-x", (t * 40).toFixed(1) + "%"); };
   addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
   upd();
 })();
