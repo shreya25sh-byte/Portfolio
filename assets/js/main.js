@@ -1325,7 +1325,7 @@ if (jenga) {
     const io3 = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io3.disconnect();
-      import(new URL("assets/js/jenga3d.min.js?v=20261212y", document.baseURI).href)
+      import(new URL("assets/js/jenga3d.min.js?v=20261213a", document.baseURI).href)
         .then((m) => m.default(jenga, {
           CORE, FLUFF, say,
           onScore: (n) => (scoreEl.textContent = n),
@@ -1363,12 +1363,12 @@ function initHabitTest(ht) {
     msg: P('<path d="M4 5.5h16v11H9l-5 4z"/>'),
   };
   const POSTS = [
-    ["maya.makes", "Laser-cut lamp, v3 🌙", "linear-gradient(160deg,#a99bff,#ff8fcb 55%,#ffb14d)"],
-    ["lab.notes", "Makerspace at 2am", "linear-gradient(200deg,#1f5fd6,#0b8a78)"],
-    ["ari.prints", "Lattice test #6 printed!", "linear-gradient(140deg,#ffd166,#ff3fa4)"],
-    ["dev.dan", "New desk setup", "linear-gradient(170deg,#0b8a78,#9ee6c9)"],
-    ["priya.draws", "Sketchbook, week 12", "linear-gradient(150deg,#7048e8,#1f5fd6 70%)"],
-    ["sam.climbs", "Sunday send", "linear-gradient(190deg,#ff8f5a,#7048e8)"],
+    ["maya.makes", "Laser-cut lamp, v3 🌙", "linear-gradient(160deg,#5b34e0,#9d7dff 55%,#d9ccff)"],
+    ["lab.notes", "Makerspace at 2am", "linear-gradient(200deg,#3b1fa8,#7048e8)"],
+    ["ari.prints", "Lattice test #6 printed!", "linear-gradient(140deg,#c9b8ff,#7048e8)"],
+    ["dev.dan", "New desk setup", "linear-gradient(170deg,#4a2bc0,#b9a6ff)"],
+    ["priya.draws", "Sketchbook, week 12", "linear-gradient(150deg,#7048e8,#3b1fa8 70%)"],
+    ["sam.climbs", "Sunday send", "linear-gradient(190deg,#a98bff,#5b34e0)"],
   ];
   const STORIES = ["you", "maya", "lab", "ari", "dan"];
   // Round 2 puts the heart somewhere a real redesign might, one spot per post
