@@ -5267,3 +5267,9 @@ section.chapter h2.split *:not(#_) { font-size: inherit !important; }
 .mini-ticket:not(#_) .mt__main small { font: 500 10px/1 var(--f-mono); letter-spacing: .08em; color: #4a4740; }
 .mini-ticket:not(#_) .mt__stub { width: 66px; margin: 0; padding: 0; border-left: 1.5px dashed rgba(17,17,17,.4); writing-mode: horizontal-tb; font: 600 11px/1.2 var(--f-mono); letter-spacing: .06em; text-align: center; }
 @media (max-width: 820px) { .mini-ticket:not(#_) { width: 196px !important; height: 72px !important; --notch: calc(100% - 58px); } .mini-ticket:not(#_) .mt__stub { width: 58px; font-size: 10px; } .mini-ticket:not(#_) .mt__main b { font-size: 14px; } .mini-ticket:not(#_) .mt__main small { font-size: 9px; } }
+
+/* spinning badge as a postage stamp in the ticket's language: perforated edge, inner rules, ink type */
+.spin-badge:not(#_) { background: none !important; border: 0 !important; box-shadow: none !important; filter: drop-shadow(0 10px 14px rgba(17,17,17,.2)); width: 124px; height: 124px; }
+.spin-badge:not(#_) text { font: 600 8.4px var(--f-mono); letter-spacing: .18em; fill: #111; }
+.spin-badge:not(#_) > span { position: relative; font-size: 24px; }
+@media (max-width: 820px) { .spin-badge:not(#_) { width: 96px; height: 96px; } .spin-badge:not(#_) > span { font-size: 19px; } }

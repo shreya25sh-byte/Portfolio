@@ -1325,7 +1325,7 @@ if (jenga) {
     const io3 = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io3.disconnect();
-      import(new URL("assets/js/jenga3d.min.js?v=20261212w", document.baseURI).href)
+      import(new URL("assets/js/jenga3d.min.js?v=20261212y", document.baseURI).href)
         .then((m) => m.default(jenga, {
           CORE, FLUFF, say,
           onScore: (n) => (scoreEl.textContent = n),
@@ -1863,7 +1863,7 @@ $$("[data-href]").forEach((el) => {
 
 /* Contact ticket: tear off the stub to open a "Coffee chat?" email */
 (() => {
-  const tk = $(".ticket");
+  const tk = $(".ticket:not(.ticket--mini)");
   if (!tk) return;
   const stub = $(".ticket__stub", tk);
   const go = () => {
