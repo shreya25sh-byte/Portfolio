@@ -1325,7 +1325,7 @@ if (jenga) {
     const io3 = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io3.disconnect();
-      import(new URL("assets/js/jenga3d.min.js?v=20261211b", document.baseURI).href)
+      import(new URL("assets/js/jenga3d.min.js?v=20261211d", document.baseURI).href)
         .then((m) => m.default(jenga, {
           CORE, FLUFF, say,
           onScore: (n) => (scoreEl.textContent = n),
@@ -2106,3 +2106,44 @@ document.querySelectorAll("img[loading=lazy]").forEach((im) => {
   if (im.complete) return;
   im.classList.add("img-wait"); im.addEventListener("load", () => im.classList.add("img-in"), { once: true }); im.addEventListener("error", () => im.classList.add("img-in"), { once: true });
 });
+
+/* Case studies v3: each chapter = numbered sticky head + wide body; pill subnav; next project as an image card.
+   Runs last so the read-more folds above are already in place. */
+(() => {
+  if (!document.body.classList.contains("case")) return;
+  const chs = [...document.querySelectorAll("section.chapter")];
+  if (!chs.length) return;
+  chs.forEach((ch, i) => {
+    const h2 = ch.querySelector(":scope > h2"); if (!h2) return;
+    const lab = ch.querySelector(":scope > .mono");
+    const head = document.createElement("header"); head.className = "chx__head";
+    const n = document.createElement("span"); n.className = "chx__n"; n.setAttribute("aria-hidden", "true"); n.textContent = String(i + 1).padStart(2, "0");
+    head.append(n); if (lab) head.append(lab); head.append(h2);
+    const body = document.createElement("div"); body.className = "chx__body";
+    while (ch.firstChild) body.append(ch.firstChild);
+    ch.append(head, body); ch.classList.add("chx");
+  });
+  document.documentElement.classList.add("cs-v3");
+  // pill subnav (desktop): built from the page's own chapter list
+  const toc = document.querySelector(".toc");
+  if (toc) {
+    const nav = document.createElement("nav"); nav.className = "subnav"; nav.setAttribute("aria-label", "Chapters");
+    const links = [...toc.querySelectorAll("a[href^='#']")];
+    nav.innerHTML = links.map((a, i) => `<a href="${a.getAttribute("href")}"><i>${String(i + 1).padStart(2, "0")}</i>${a.textContent.trim()}</a>`).join("");
+    document.querySelector(".case-body")?.before(nav);
+    const map = new Map([...nav.querySelectorAll("a")].map((a) => [a.getAttribute("href").slice(1), a]));
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; map.forEach((a) => a.classList.remove("is-on")); const a = map.get(e.target.id); if (a) { a.classList.add("is-on"); a.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" }); } }), { rootMargin: "-35% 0px -60% 0px" });
+    map.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+    const hero = document.querySelector(".case-hero");
+    if (hero) new IntersectionObserver(([e]) => nav.classList.toggle("is-stuck", !e.isIntersecting), { rootMargin: "-80px 0px 0px 0px" }).observe(hero);
+  }
+  // next project: image card
+  const next = document.querySelector("a.next");
+  const covers = { idetc: "idetc-wide.webp", habit: "habit-cover.webp", totsecure: "totsecure-cover.webp", dfam: "dfam-rig.webp", calidus: "calidus-intro.webp", godrej: "godrej-cover.webp" };
+  const slug = next && [...next.classList].find((c) => c.startsWith("next--"))?.slice(6);
+  if (next && covers[slug]) {
+    const fig = document.createElement("span"); fig.className = "next__img";
+    const img = new Image(); img.src = `../assets/img/${covers[slug]}`; img.alt = ""; img.loading = "lazy"; img.decoding = "async";
+    fig.append(img); next.querySelector(".wrap")?.append(fig); next.classList.add("next--card");
+  }
+})();
