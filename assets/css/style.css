@@ -5216,3 +5216,11 @@ body:not(.case) #contact:not(#_) { background: linear-gradient(170deg, rgba(248,
 section.chapter > h2:not(#_):not(#__), section.chapter h2.split:not(#_):not(#__) { font-size: clamp(26px, 2.3vw, 34px) !important; line-height: 1.12 !important; letter-spacing: -.02em !important; max-width: 26ch !important; }
 section.chapter h2.split *:not(#_) { font-size: inherit !important; }
 @media (max-width: 600px) { section.chapter > h2:not(#_):not(#__), section.chapter h2.split:not(#_):not(#__) { font-size: 24px !important; max-width: none !important; } }
+/* nav: current section gets a pink underline instead of the side bar */
+@media (min-width: 901px) {
+  .nav__links a:not(#_):not(#__) { padding: 8px 12px !important; }
+  .nav__links a:not(#_):not(#__)::after { left: 12px !important; right: 12px !important; top: auto !important; bottom: 2px !important; width: auto !important; height: 2px !important; border-radius: 2px; transform: scaleX(0) !important; transform-origin: left center !important; }
+  .nav__links a[aria-current]:not(#_):not(#__)::after, body.case .nav__links li:first-child a:not(#_):not(#__)::after { transform: scaleX(1) !important; }
+  .nav__links a:not(#_):not(#__):hover::after { transform: scaleX(1) !important; opacity: .45; }
+  .nav__links a[aria-current]:not(#_):not(#__):hover::after { opacity: 1; }
+}
