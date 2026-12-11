@@ -5335,3 +5335,8 @@ section.chapter h2.split *:not(#_) { font-size: inherit !important; }
 .roles .role .rn { white-space: nowrap; }
 @media (max-width: 600px) { .roles .role:not(#_):not(#__) { padding: 10px 6px !important; } .roles .role .rn { white-space: normal; } }
 .roles .roles__row:not(#_):not(#__) { max-width: none !important; padding-left: 0 !important; padding-right: 0 !important; width: 100% !important; }
+/* roles band: ticket-stub detail, a small serial number on each stub */
+.roles .roles__row { counter-reset: role; }
+.roles .role:not(#_):not(#__) { counter-increment: role; gap: 12px; }
+.roles .role:not(#_):not(#__)::before { content: "No. " counter(role, decimal-leading-zero); flex: none; font: 500 10.5px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: rgba(17,17,17,.6); padding: 5px 7px; border: 1px solid rgba(17,17,17,.4); border-radius: 4px; }
+@media (max-width: 700px) { .roles .role:not(#_):not(#__)::before { display: none; } }

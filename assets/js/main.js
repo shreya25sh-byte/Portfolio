@@ -1221,10 +1221,10 @@ if (jenga) {
     ["", "Clear goals", "No goal, no direction.", "Totsecure: 12 measurable requirements with target values.", "Clear goals give every design decision a direction."],
   ];
   const FLUFF = [
-    ["", "Fake readings", "Made-up data holds nothing up."], ["", "Ignore biases", "Blind spots aren't a method."],
+    ["", "Make up data", "Made-up data holds nothing up."], ["", "Ignore your bias", "Blind spots aren't a method."],
     ["", "Cherry-pick data", "Picking the quotes that agree isn't evidence."], ["", "Survey friends", "Polite answers, zero signal."],
-    ["", "Skip the pilot", "Didn't test the test."], ["", "Copy the competitor", "Their users aren't your users."],
-    ["", "Loudest opinion", "Volume isn't validity."], ["", "Stereotypes", "Fiction isn't research."],
+    ["", "Skip the test run", "Didn't test the test."], ["", "Copy the competitor", "Their users aren't your users."],
+    ["", "Go with the loudest", "Volume isn't validity."], ["", "Design for stereotypes", "Fiction isn't research."],
   ];
   $("#jg-total").textContent = FLUFF.length;
   let ry = 32, dead = false, score = 0, drag = null, moved = false;
@@ -1325,7 +1325,7 @@ if (jenga) {
     const io3 = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io3.disconnect();
-      import(new URL("assets/js/jenga3d.min.js?v=20261213f", document.baseURI).href)
+      import(new URL("assets/js/jenga3d.min.js?v=20261213h", document.baseURI).href)
         .then((m) => m.default(jenga, {
           CORE, FLUFF, say,
           onScore: (n) => (scoreEl.textContent = n),
