@@ -5298,3 +5298,9 @@ ul.work .work__item:hover .work__cta:not(#_):not(#__) { background: #fff !import
   .demo .lockdemo .ld__device:not(#_) { order: -1; }
   .demo .lockdemo .tapp:not(#_) { zoom: .78; align-self: center; }
 }
+
+/* rating scale (MSES): true circles, 44px so they stay easy to tap */
+.likert__scale button.likert__scale-x, .likert__scale button:not(#_):not(#__) { width: 44px !important; height: 44px !important; min-width: 44px !important; min-height: 44px !important; aspect-ratio: 1; padding: 0 !important; border-radius: 50% !important; flex: none !important; display: grid; place-items: center; }
+.likert__scale:not(#_) { display: flex; flex-wrap: wrap; gap: 8px !important; }
+.dq__s:not(#_) { display: flex !important; flex-wrap: wrap; gap: 8px !important; }
+.dq__s button:not(#_):not(#__) { width: 44px !important; height: 44px !important; min-width: 44px !important; min-height: 44px !important; aspect-ratio: 1; padding: 0 !important; border-radius: 50% !important; flex: none !important; display: grid; place-items: center; }
