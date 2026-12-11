@@ -1325,7 +1325,7 @@ if (jenga) {
     const io3 = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io3.disconnect();
-      import(new URL("assets/js/jenga3d.min.js?v=20261211d", document.baseURI).href)
+      import(new URL("assets/js/jenga3d.min.js?v=20261211f", document.baseURI).href)
         .then((m) => m.default(jenga, {
           CORE, FLUFF, say,
           onScore: (n) => (scoreEl.textContent = n),
@@ -2146,4 +2146,22 @@ document.querySelectorAll("img[loading=lazy]").forEach((im) => {
     const img = new Image(); img.src = `../assets/img/${covers[slug]}`; img.alt = ""; img.loading = "lazy"; img.decoding = "async";
     fig.append(img); next.querySelector(".wrap")?.append(fig); next.classList.add("next--card");
   }
+})();
+
+/* Case intro: the headline number becomes a riso sticker on the cover print */
+(() => {
+  const cover = document.querySelector(".case-hero .cover"), hero = document.querySelector(".case-hero .impact__hero");
+  if (!cover || !hero || document.body.classList.contains("case--godrej")) return;
+  const num = hero.querySelector(".impact__num"), lab = hero.querySelector(".impact__label"), kick = hero.querySelector(".impact__kicker");
+  if (!num) return;
+  const st = document.createElement("div"); st.className = "cx-sticker"; st.setAttribute("aria-hidden", "true");
+  st.innerHTML = `<span class="mono">${kick ? kick.textContent : ""}</span><b></b><small></small>`;
+  st.querySelector("b").append(...[...num.cloneNode(true).childNodes]);
+  st.querySelector("small").textContent = lab ? lab.textContent : "";
+  cover.append(st); document.querySelector(".case-hero").classList.add("has-sticker");
+  // keep the sticker's number in step with the count-up
+  const src = num.querySelector("[data-count]"), dst = st.querySelector("[data-count]");
+  if (dst && src) dst.textContent = src.dataset.count;
+  if (src && dst) new MutationObserver(() => { dst.textContent = src.textContent; }).observe(src, { childList: true, characterData: true, subtree: true });
+  if (src && dst) dst.textContent = src.dataset.count;
 })();
