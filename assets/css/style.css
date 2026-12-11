@@ -5124,13 +5124,14 @@ body.case .tag, body.case .work__tags span { border-color: color-mix(in srgb, va
 #about .about-stats b:not(#_):not(#__) { font-family: var(--f-sans) !important; font-weight: 600 !important; letter-spacing: -.03em !important; }
 @media (max-width: 600px) { .about__facts > div { grid-template-columns: 1fr; gap: 4px; padding: 12px 0; } .about__facts dd { font-size: 16px; } }
 
-/* ==== Riso gradients at a few places (preview): pink · yellow · peach, no violet ==== */
-#about:not(#_) { background: linear-gradient(170deg, #fbe2ee 0%, #fdeae6 45%, #fff3d6 100%) !important; }
-.roles:not(#_) { background: linear-gradient(90deg, #ffe14d 0%, #ffd27a 40%, #ffc4dc 100%) !important; }
+/* ==== Pink gradients at a few places (preview): no yellow, no violet ==== */
+#about:not(#_) { background: linear-gradient(170deg, #fbe2ee 0%, #fdf0f4 55%, #f8f7f3 100%) !important; }
 #work:not(#_) { background: linear-gradient(180deg, #fdecf3 0%, #f8f7f3 34%, #f8f7f3 100%) !important; }
-#experience:not(#_) { background: linear-gradient(180deg, #f8f7f3 0%, #fff6dc 100%) !important; }
-#contact:not(#_) { background: linear-gradient(160deg, #fff1c7 0%, #ffd9e8 55%, #ffc1dc 100%) !important; }
+#experience:not(#_) { background: linear-gradient(180deg, #f8f7f3 0%, #fdeef4 100%) !important; }
+#contact:not(#_) { background: linear-gradient(160deg, #fdeef4 0%, #ffd9e8 55%, #ffc1dc 100%) !important; }
 /* hero: a soft riso wash behind the print stack */
-.hero:not(#_) { background: radial-gradient(60% 70% at 82% 52%, rgba(255, 196, 220, .55), transparent 70%), radial-gradient(40% 50% at 70% 85%, rgba(255, 225, 77, .28), transparent 70%) !important; }
+.hero:not(#_) { background: radial-gradient(60% 70% at 82% 52%, rgba(255, 196, 220, .55), transparent 70%) !important; }
 /* case studies: the hero carries a gentle wash of the project's colour */
 .case-hero:not(#_) { background: linear-gradient(180deg, color-mix(in srgb, var(--c, #ff3fa4) 9%, #eeede8) 0%, #eeede8 85%) !important; }
+.about__note { margin: 0 0 14px; font-size: 17px; line-height: 1.6; color: var(--body-ink, #2f2d29); max-width: 60ch; }
+.about__note + .about__facts { margin-top: 22px; }
