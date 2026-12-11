@@ -5077,24 +5077,16 @@ body.case .tag, body.case .work__tags span { border-color: color-mix(in srgb, va
 
 /* ==== Font comparison (preview only): Original serif · Plus Jakarta Sans · Times New Roman ==== */
 :root { --f-disp: "PP Editorial New", ui-serif, Georgia, serif; --f-serif: var(--f-disp) !important; }
-html.f-jak { --f-disp: "Plus Jakarta Sans", "Geist", ui-sans-serif, system-ui, sans-serif; }
 html.f-times { --f-disp: "Times New Roman", Times, "Liberation Serif", "Nimbus Roman", serif; }
-html.f-jak body *:not(#_) { font-synthesis: none; }
-html.f-jak :is(.serif, .serif *, em.serif, i.serif, .roll i, .hero__hi, .hero__hi span) { font-style: normal !important; }
-html.f-jak .serif { font-weight: 700 !important; letter-spacing: -.03em !important; }
-html.f-jak :is(.hero__title, .h2, .case-hero h1, .case-hero__sub, .chapter h2, .contact__big, .work__title, .footer__name, .next__title, .xcard__name, .about h2, .section-head h2) { font-weight: 600 !important; letter-spacing: -.035em !important; }
-html.f-jak .hero__title { line-height: .98 !important; }
-html.f-jak :is(.chapter h2, .case-hero__sub) { line-height: 1.02 !important; }
-html.f-jak :is(.xcard__stat b, .xcard__stat > :first-child, .roles .role, .impact__num, .about-stats b, .about-stats strong, .rq__n, .big-stat b, .chart__num) { font-weight: 600 !important; letter-spacing: -.03em !important; }
-html.f-jak :is(.hero__hi, .hero__hi span) { font-weight: 500 !important; }
 html.f-times :is(.hero__title, .h2, .case-hero h1, .case-hero__sub, .chapter h2, .contact__big, .work__title, .footer__name, .next__title, .xcard__name) { letter-spacing: -.02em !important; font-weight: 400 !important; }
 .fontsw { position: fixed; z-index: 400; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); display: flex; gap: 4px; padding: 5px; border-radius: 999px; background: #111; box-shadow: 0 12px 28px -12px rgba(0,0,0,.6); font: 500 13px/1 "Geist", sans-serif; }
 .fontsw span { color: #aaa; padding: 0 8px 0 10px; align-self: center; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
 .fontsw button { height: 34px; padding: 0 12px; border-radius: 999px; border: 0; background: none; color: #f4f2ec; cursor: pointer; font: inherit; }
 .fontsw button[aria-pressed="true"] { background: #ffe14d; color: #111; }
 @media (max-width: 600px) { .fontsw { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); right: 8px; } .fontsw span { display: none; } }
-html.f-cinzel { --f-disp: "Cinzel", "Times New Roman", serif; }
-html.f-cinzel body *:not(#_) { font-synthesis: none; }
-html.f-cinzel :is(.serif, .serif *, .roll i, .hero__hi, .hero__hi span) { font-style: normal !important; }
-html.f-cinzel :is(.hero__title, .h2, .case-hero h1, .case-hero__sub, .chapter h2, .contact__big, .work__title, .footer__name, .next__title, .xcard__name) { letter-spacing: 0 !important; font-weight: 400 !important; line-height: 1.08 !important; }
-html.f-cinzel .serif { font-weight: 600 !important; }
+html.f-bodoni { --f-disp: "Bodoni Moda", "Times New Roman", serif; }
+html.f-bodoni :is(.hero__title, .h2, .case-hero h1, .case-hero__sub, .chapter h2, .contact__big, .work__title, .footer__name, .next__title, .xcard__name) { letter-spacing: -.02em !important; font-weight: 500 !important; }
+html.f-corm { --f-disp: "Cormorant Garamond", "Times New Roman", serif; }
+html.f-corm :is(.hero__title, .h2, .case-hero h1, .case-hero__sub, .chapter h2, .contact__big, .work__title, .footer__name, .next__title, .xcard__name) { letter-spacing: -.01em !important; font-weight: 500 !important; line-height: 1 !important; }
+html.f-instr { --f-disp: "Instrument Serif", "Times New Roman", serif; }
+html.f-instr :is(.hero__title, .h2, .case-hero h1, .case-hero__sub, .chapter h2, .contact__big, .work__title, .footer__name, .next__title, .xcard__name) { letter-spacing: -.015em !important; font-weight: 400 !important; }
