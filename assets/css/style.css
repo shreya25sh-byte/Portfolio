@@ -5314,3 +5314,13 @@ section.chapter h2.split *:not(#_) { font-size: inherit !important; }
 .jg-how strong { color: #fff; font-weight: 600; }
 .lab-lede b { color: #ffd84d; font-weight: 600; }
 @media (max-width: 700px) { .jg-how { grid-template-columns: 1fr; } }
+
+/* print marks now frame the photo stack */
+.hero-stack { position: relative; }
+.stack-marks { position: absolute; inset: -8% -6% 4% -10%; pointer-events: none; z-index: 0; }
+.stack-marks .cm { position: absolute; width: 22px; height: 22px; }
+.stack-marks .cm::before, .stack-marks .cm::after { content: ""; position: absolute; background: #111; }
+.stack-marks .cm::before { width: 22px; height: 1px; top: 0; } .stack-marks .cm::after { width: 1px; height: 22px; left: 0; }
+.stack-marks .cm--tl { left: 0; top: 0; } .stack-marks .cm--tr { right: 0; top: 0; transform: scaleX(-1); } .stack-marks .cm--bl { left: 0; bottom: 0; transform: scaleY(-1); } .stack-marks .cm--br { right: 0; bottom: 0; transform: scale(-1); }
+.stack-marks .reg { position: absolute; right: -30px; top: -30px; width: 18px; height: 18px; fill: none; stroke: #111; stroke-width: 1; }
+@media (max-width: 820px) { .stack-marks { inset: -4% -2% 2% -2%; } .stack-marks .reg { display: none; } }
