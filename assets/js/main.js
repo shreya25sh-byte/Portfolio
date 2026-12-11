@@ -1325,7 +1325,7 @@ if (jenga) {
     const io3 = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io3.disconnect();
-      import(new URL("assets/js/jenga3d.min.js?v=20261211p", document.baseURI).href)
+      import(new URL("assets/js/jenga3d.min.js?v=20261211r", document.baseURI).href)
         .then((m) => m.default(jenga, {
           CORE, FLUFF, say,
           onScore: (n) => (scoreEl.textContent = n),
@@ -2127,7 +2127,7 @@ document.querySelectorAll("img[loading=lazy]").forEach((im) => {
 
 /* PREVIEW ONLY: font comparison switch (Original serif · Plus Jakarta Sans · Times New Roman) */
 (() => {
-  const opts = [["orig", "Original"], ["times", "Times"], ["bodoni", "Bodoni"], ["corm", "Cormorant"], ["instr", "Instrument"]];
+  const opts = [["orig", "Original"], ["times", "Times"], ["bodoni", "Bodoni"], ["corm", "Cormorant"], ["play", "Playfair"], ["fraun", "Fraunces"], ["dms", "DM Serif"], ["gloock", "Gloock"]];
   let cur = "orig"; try { cur = localStorage.getItem("sh-font") || "orig"; } catch (e) {}
   if (!opts.some(([k]) => k === cur)) cur = "orig";
   const set = (k) => { opts.forEach(([o]) => document.documentElement.classList.toggle("f-" + o, o === k)); bar.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.f === k))); try { localStorage.setItem("sh-font", k); } catch (e) {} };
