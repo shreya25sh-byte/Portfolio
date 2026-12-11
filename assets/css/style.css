@@ -5135,3 +5135,11 @@ body.case .tag, body.case .work__tags span { border-color: color-mix(in srgb, va
 .case-hero:not(#_) { background: linear-gradient(180deg, color-mix(in srgb, var(--c, #ff3fa4) 9%, #eeede8) 0%, #eeede8 85%) !important; }
 .about__note { margin: 0 0 14px; font-size: 17px; line-height: 1.6; color: var(--body-ink, #2f2d29); max-width: 60ch; }
 .about__note + .about__facts { margin-top: 22px; }
+
+/* By the numbers: button-style chips */
+.case-hero .impact__stats:not(#_):not(#__) { display: flex !important; flex-wrap: wrap; gap: 10px; align-content: flex-start; }
+.case-hero .impact__stats:not(#_):not(#__)::before { flex: 0 0 100%; border-bottom: 0 !important; padding-bottom: 2px !important; }
+.case-hero .impact__stats > div:not(#_):not(#__) { display: inline-flex !important; align-items: center; gap: 10px; padding: 10px 16px 10px 14px !important; border: 1px solid var(--edge, rgba(17,17,17,.14)) !important; border-radius: 12px !important; background: rgba(255,255,255,.78) !important; box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 10px 22px -14px rgba(17,17,17,.35), 0 1px 3px rgba(17,17,17,.06) !important; grid-template-columns: none !important; }
+.case-hero .impact__stats b:not(#_):not(#__) { font-size: 22px !important; color: var(--c, #111) !important; }
+.case-hero .impact__stats span:not(#_):not(#__) { font-size: 14px !important; }
+@media (max-width: 600px) { .case-hero .impact__stats > div:not(#_):not(#__) { flex-direction: row !important; text-align: left !important; justify-content: flex-start !important; width: auto !important; min-width: 0 !important; padding: 9px 14px 9px 12px !important; } .case-hero .impact__stats b:not(#_):not(#__) { font-size: 20px !important; margin: 0 !important; } .case-hero .impact__stats:not(#_):not(#__) { gap: 8px; } }
