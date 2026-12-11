@@ -1,5 +1,3 @@
-@font-face { font-family: "PP Editorial New"; src: url("../fonts/PPEditorialNew-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "PP Editorial New"; src: url("../fonts/PPEditorialNew-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
 /* ==========================================================================
    Shreya Hirpathak — UX Research Portfolio
    ========================================================================== */
@@ -27,7 +25,7 @@
   --godrej: #ff8a3d;
 
   --f-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --f-serif: "PP Editorial New", ui-serif, Georgia, serif;
+  --f-serif: "Plus Jakarta Sans", ui-serif, Georgia, serif;
   --f-mono: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --gutter: clamp(16px, 4vw, 56px);
@@ -1235,7 +1233,7 @@ body::before, body::after {
   --calidus: #0b8a78;
   --dfam: #d9362b;
   --radius: 6px;
-  --f-display: "PP Editorial New", ui-serif, Georgia, serif;
+  --f-display: "Plus Jakarta Sans", ui-serif, Georgia, serif;
   color-scheme: light;
 }
 body { background: var(--bg); }
@@ -5073,3 +5071,16 @@ body.case .tag, body.case .work__tags span { border-color: color-mix(in srgb, va
 .case-hero .impact__stats b:not(#_):not(#__) { font-family: var(--f-sans) !important; font-weight: 600 !important; font-size: 28px !important; letter-spacing: -.03em !important; font-variant-numeric: tabular-nums; }
 .case-hero .impact__stats b sup, .case-hero .impact__stats b i { font-style: normal !important; font-size: .55em; }
 .case-hero .mgrid a.method b:not(#_):not(#__) { font-family: var(--f-sans) !important; font-weight: 500 !important; font-size: 17px !important; letter-spacing: -.01em; }
+
+/* ==== No serif anywhere (preview): Plus Jakarta Sans as the display face ==== */
+:root { --f-serif: "Plus Jakarta Sans", "Geist", ui-sans-serif, system-ui, sans-serif !important; }
+html body *:not(#_) { font-synthesis: none; }
+/* the old italic accent phrases: no italics, emphasis by weight + colour */
+.serif, .serif *, em.serif, i.serif, .roll i, .hero__hi, .hero__hi span { font-style: normal !important; }
+.serif { font-weight: 700 !important; letter-spacing: -.03em !important; }
+/* display headings: confident weight, slightly looser tracking than the serif needed */
+.hero__title, .h2, .case-hero h1, .case-hero__sub, .chapter h2, .contact__big, .work__title, .footer__name, .next__title, .xcard__name, .about h2, .section-head h2 { font-family: var(--f-serif) !important; font-weight: 600 !important; letter-spacing: -.035em !important; }
+.hero__title { line-height: .98 !important; }
+.chapter h2, .case-hero__sub { line-height: 1.02 !important; }
+.xcard__stat b, .xcard__stat > :first-child, .roles .role, .impact__num, .about-stats b, .about-stats strong, .rq__n, .big-stat b, .chart__num { font-weight: 600 !important; letter-spacing: -.03em !important; }
+.hero__hi, .hero__hi span { font-weight: 500 !important; }
