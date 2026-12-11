@@ -1241,7 +1241,7 @@ if (jenga) {
   const showOver = (proof) => {
     const c = CORE.find((x) => x[3] === proof);
     $("#jg-over-k").textContent = c ? `You pulled ${c[1]}` : "The tower fell";
-    $("#jg-over-lesson").textContent = c ? c[4] : "Every research step holds the design up.";
+    $("#jg-over-lesson").textContent = c ? c[4] : "That was a real step. Real steps hold the design up.";
     $("#jg-over-proof").innerHTML = proof ? `<span class="jg-tag mono">Where I learned it</span><span>${proof}</span>` : "";
     clearTimeout(overT); overT = setTimeout(() => { over.hidden = false; requestAnimationFrame(() => over.classList.add("is-on")); }, 1500);
   };
@@ -1287,7 +1287,7 @@ if (jenga) {
       score++; scoreEl.textContent = score;
       say(`<b>${b.dataset.name}</b> pulled. ${b.dataset.why}`);
       const r = b.getBoundingClientRect(); burst(r.left + r.width / 2, r.top, 5);
-      if (score === FLUFF.length) { dead = true; jenga.classList.add("is-won"); say("<b>You caught every shortcut.</b> Everything left is load-bearing."); confetti(50); }
+      if (score === FLUFF.length) { dead = true; jenga.classList.add("is-won"); say("<b>All 8 bad habits are out.</b> Everything left is a real step holding the design up."); confetti(50); }
       return;
     }
     dead = true;
@@ -1325,7 +1325,7 @@ if (jenga) {
     const io3 = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io3.disconnect();
-      import(new URL("assets/js/jenga3d.min.js?v=20261213b", document.baseURI).href)
+      import(new URL("assets/js/jenga3d.min.js?v=20261213c", document.baseURI).href)
         .then((m) => m.default(jenga, {
           CORE, FLUFF, say,
           onScore: (n) => (scoreEl.textContent = n),

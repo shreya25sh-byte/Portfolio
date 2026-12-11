@@ -14,8 +14,8 @@ export default async function initJenga3D(root, { CORE, FLUFF, say, onScore, onE
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const touchOnly = matchMedia("(hover: none)").matches;
   const HINT = touchOnly
-    ? '<span class="mono">Drag a block out along its length · tap twice to pull · drag the table to spin</span>'
-    : '<span class="mono">Drag a block out along its length · or click it · drag the table to spin</span>';
+    ? '<span class="mono">Tap a block to read it · tap again to pull · drag empty space to spin</span>'
+    : '<span class="mono">Hover to read a block · drag or click to pull · drag empty space to spin</span>';
 
   // ---------- renderer / scene ----------
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -285,7 +285,7 @@ export default async function initJenga3D(root, { CORE, FLUFF, say, onScore, onE
     return new THREE.Vector2((c.x - a.x) * r.width / 2, -(c.y - a.y) * r.height / 2);   // pixels per world unit along the axis
   };
   const grab = (b, e, auto) => {
-    // one hand, one block: wait until the shortcut you just pulled has been set down on top
+    // one hand, one block: wait until the bad habit you just pulled has been set down on top
     if (blocks.some((o) => o.carry)) return false;
     audio(); ac && ac.state === "suspended" && ac.resume();
     const axis = axisOf(b), sd = screenDir(b, axis);
@@ -305,7 +305,7 @@ export default async function initJenga3D(root, { CORE, FLUFF, say, onScore, onE
   const release = () => {
     if (!held) return;
     const b = held.b;
-    if (b.rb && !b.out && !b.carry) { b.rb.setBodyType(RAPIER.RigidBodyType.Dynamic, true); b.rb.setLinvel({ x: 0, y: 0, z: 0 }, true); b.col.setFrictionCombineRule(RAPIER.CoefficientCombineRule.Average); b.col.setFriction(0.52); if (b.core && !dead && b.warned) say(`<b>Phew.</b> ${b.name} stays: it's load-bearing.`); }
+    if (b.rb && !b.out && !b.carry) { b.rb.setBodyType(RAPIER.RigidBodyType.Dynamic, true); b.rb.setLinvel({ x: 0, y: 0, z: 0 }, true); b.col.setFrictionCombineRule(RAPIER.CoefficientCombineRule.Average); b.col.setFriction(0.52); if (b.core && !dead && b.warned) say(`<b>Phew.</b> ${b.name} is a real step, so it stays.`); }
     held = null; cv.style.cursor = hovered ? "grab" : "default";
     if (scrape) scrape.gain.setTargetAtTime(0, ac.currentTime, 0.05);
   };
@@ -365,7 +365,7 @@ export default async function initJenga3D(root, { CORE, FLUFF, say, onScore, onE
     // shortcut is out: lift it, carry it over the tower and set it down on top, as real Jenga's rules ask
     b.out = true; held = null; if (scrape) scrape.gain.setTargetAtTime(0, ac.currentTime, 0.05);
     score++; onScore(score);
-    say(`<b>${b.name}</b> pulled. ${b.why}`);
+    say(`<b>Bad habit pulled: ${b.name}.</b> ${b.why}`);
     // stack shortcuts in fresh layers of three on top, each layer crossing the one below
     const baseLi = Math.max(...blocks.map((o) => o.li)), layerI = Math.floor(topCount / 3), bi = [1, 0, 2][topCount % 3];
     const s = slot(baseLi + 1 + layerI, bi);
@@ -397,7 +397,7 @@ export default async function initJenga3D(root, { CORE, FLUFF, say, onScore, onE
     };
     if (score === FLUFF.length) {
       won = true; root.classList.add("is-won");
-      setTimeout(() => { say("<b>You caught every shortcut.</b> Everything left is load-bearing."); onEnd(true); }, reduced ? 0 : 1300);
+      setTimeout(() => { say("<b>All 8 bad habits are out.</b> Everything left is a real step holding the design up."); onEnd(true); }, reduced ? 0 : 1300);
     }
   };
 
@@ -424,7 +424,7 @@ export default async function initJenga3D(root, { CORE, FLUFF, say, onScore, onE
     if (!b.core && frac > 0.92) return extract(b);
     if (b.core) {
       if (frac > 0.2) {
-        if (!b.warned) { b.warned = true; say(`<b>${b.name}</b> is load-bearing. ${b.proof}`); creak(); shake = Math.max(shake, 0.012); }
+        if (!b.warned) { b.warned = true; say(`<b>Careful: ${b.name} is a real step.</b> ${b.proof}`); creak(); shake = Math.max(shake, 0.012); }
         // the section above starts to sway the further you go
         if (!reduced && Math.random() < 0.06) { creak(); above(b).forEach((o) => { const m = o.rb.mass(); o.rb.wakeUp(); o.rb.applyTorqueImpulse({ x: (Math.random() - 0.5) * m * 0.05 * frac, y: 0, z: (Math.random() - 0.5) * m * 0.05 * frac }, true); }); }
       }
