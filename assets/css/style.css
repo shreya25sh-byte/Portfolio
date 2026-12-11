@@ -5277,24 +5277,3 @@ section.chapter h2.split *:not(#_) { font-size: inherit !important; }
           mask: linear-gradient(#000 0 0) content-box, radial-gradient(4px at 4px 4px, #0000 97%, #000) -4px -4px / 8px 8px round; }
 .cx-sticker:not(#_)::after { content: ""; position: absolute; inset: 8px; z-index: -1; border: 1px solid rgba(17,17,17,.6); pointer-events: none; }
 
-/* ==== Roles: three separate postage stamps in a row ==== */
-.roles:not(#_):not(#__) { background: none !important; border: 0 !important; box-shadow: none !important; padding: clamp(20px, 3vw, 36px) 0 !important; overflow: visible !important; }
-.roles .roles__row:not(#_):not(#__) { display: flex !important; justify-content: center; align-items: center; flex-wrap: wrap; gap: clamp(14px, 3vw, 40px) !important; border: 0 !important; background: none !important; }
-.roles .role:not(#_):not(#__) { position: relative; isolation: isolate; border: 0 !important; background: none !important; padding: 20px 30px !important; min-width: 0; flex: 0 1 auto; filter: drop-shadow(0 10px 14px rgba(17,17,17,.16)); transition: rotate .35s cubic-bezier(.2,.8,.2,1), translate .35s cubic-bezier(.2,.8,.2,1); }
-.roles .role:not(#_):not(#__)::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #fbe788; padding: 4px;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, radial-gradient(4px at 4px 4px, #0000 97%, #000) -4px -4px / 8px 8px round;
-          mask: linear-gradient(#000 0 0) content-box, radial-gradient(4px at 4px 4px, #0000 97%, #000) -4px -4px / 8px 8px round; }
-.roles .role:not(#_):not(#__)::after { content: ""; position: absolute; inset: 8px; z-index: -1; border: 1px solid rgba(17,17,17,.6); pointer-events: none; }
-.roles .role:nth-child(1):not(#_):not(#__) { rotate: -2.5deg; }
-.roles .role:nth-child(2):not(#_):not(#__) { rotate: 1.5deg; translate: 0 -4px; }
-.roles .role:nth-child(3):not(#_):not(#__) { rotate: -1deg; }
-@media (hover: hover) { .roles .role:not(#_):not(#__):hover { rotate: 0deg; translate: 0 -4px; } }
-.roles .role .rn { white-space: nowrap; }
-@media (max-width: 600px) {
-  .roles .roles__row:not(#_):not(#__) { gap: 10px !important; flex-wrap: nowrap; }
-  .roles .role:not(#_):not(#__) { padding: 12px 12px !important; }
-  .roles .role:not(#_):not(#__)::before { padding: 3px; -webkit-mask: linear-gradient(#000 0 0) content-box, radial-gradient(3px at 3px 3px, #0000 97%, #000) -3px -3px / 6px 6px round; mask: linear-gradient(#000 0 0) content-box, radial-gradient(3px at 3px 3px, #0000 97%, #000) -3px -3px / 6px 6px round; }
-  .roles .role:not(#_):not(#__)::after { inset: 6px; }
-  .roles .role .rn { white-space: normal; text-align: center; }
-}
-@media (prefers-reduced-motion: reduce) { .roles .role:not(#_):not(#__) { transition: none; } }
