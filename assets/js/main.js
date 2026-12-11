@@ -1325,7 +1325,7 @@ if (jenga) {
     const io3 = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io3.disconnect();
-      import(new URL("assets/js/jenga3d.min.js?v=20261211r", document.baseURI).href)
+      import(new URL("assets/js/jenga3d.min.js?v=20261211s", document.baseURI).href)
         .then((m) => m.default(jenga, {
           CORE, FLUFF, say,
           onScore: (n) => (scoreEl.textContent = n),
@@ -2123,16 +2123,4 @@ document.querySelectorAll("img[loading=lazy]").forEach((im) => {
   if (dst && src) dst.textContent = src.dataset.count;
   if (src && dst) new MutationObserver(() => { dst.textContent = src.textContent; }).observe(src, { childList: true, characterData: true, subtree: true });
   if (src && dst) dst.textContent = src.dataset.count;
-})();
-
-/* PREVIEW ONLY: font comparison switch (Original serif · Plus Jakarta Sans · Times New Roman) */
-(() => {
-  const opts = [["orig", "Original"], ["times", "Times"], ["bodoni", "Bodoni"], ["corm", "Cormorant"], ["play", "Playfair"], ["fraun", "Fraunces"], ["dms", "DM Serif"], ["gloock", "Gloock"]];
-  let cur = "orig"; try { cur = localStorage.getItem("sh-font") || "orig"; } catch (e) {}
-  if (!opts.some(([k]) => k === cur)) cur = "orig";
-  const set = (k) => { opts.forEach(([o]) => document.documentElement.classList.toggle("f-" + o, o === k)); bar.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.f === k))); try { localStorage.setItem("sh-font", k); } catch (e) {} };
-  const bar = document.createElement("div"); bar.className = "fontsw"; bar.setAttribute("role", "group"); bar.setAttribute("aria-label", "Compare fonts");
-  bar.innerHTML = `<span>Font</span>` + opts.map(([k, l]) => `<button type="button" data-f="${k}">${l}</button>`).join("");
-  bar.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) set(b.dataset.f); });
-  document.body.append(bar); set(cur);
 })();

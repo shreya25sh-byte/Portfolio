@@ -5075,21 +5075,7 @@ body.case .tag, body.case .work__tags span { border-color: color-mix(in srgb, va
 .case-hero .mgrid a.method b:not(#_):not(#__) { font-family: var(--f-sans) !important; font-weight: 500 !important; font-size: 17px !important; letter-spacing: -.01em; }
 
 
-/* ==== Font comparison (preview only): Original serif · Plus Jakarta Sans · Times New Roman ==== */
 :root { --f-disp: "PP Editorial New", ui-serif, Georgia, serif; --f-serif: var(--f-disp) !important; }
-html.f-times { --f-disp: "Times New Roman", Times, "Liberation Serif", "Nimbus Roman", serif; }
-html.f-times :is(.hero__title, .h2, .case-hero h1, .case-hero__sub, .chapter h2, .contact__big, .work__title, .footer__name, .next__title, .xcard__name) { letter-spacing: -.02em !important; font-weight: 400 !important; }
-.fontsw { position: fixed; z-index: 400; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); display: flex; gap: 4px; padding: 5px; border-radius: 999px; background: #111; box-shadow: 0 12px 28px -12px rgba(0,0,0,.6); font: 500 13px/1 "Geist", sans-serif; }
-.fontsw span { color: #aaa; padding: 0 8px 0 10px; align-self: center; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
-.fontsw button { height: 34px; padding: 0 12px; border-radius: 999px; border: 0; background: none; color: #f4f2ec; cursor: pointer; font: inherit; }
-.fontsw button[aria-pressed="true"] { background: #ffe14d; color: #111; }
-@media (max-width: 600px) { .fontsw { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); right: 8px; } .fontsw span { display: none; } }
-html.f-bodoni { --f-disp: "Bodoni Moda", "Times New Roman", serif; }
-html.f-bodoni :is(.hero__title, .h2, .case-hero h1, .case-hero__sub, .chapter h2, .contact__big, .work__title, .footer__name, .next__title, .xcard__name) { letter-spacing: -.02em !important; font-weight: 500 !important; }
-html.f-corm { --f-disp: "Cormorant Garamond", "Times New Roman", serif; }
-html.f-corm :is(.hero__title, .h2, .case-hero h1, .case-hero__sub, .chapter h2, .contact__big, .work__title, .footer__name, .next__title, .xcard__name) { letter-spacing: -.01em !important; font-weight: 500 !important; line-height: 1 !important; }
-html.f-corm :is(.hero__title, .h2, .case-hero h1, .case-hero__sub, .chapter h2, .contact__big, .work__title, .footer__name, .next__title, .xcard__name, .roles .role, .hero__hi, .impact__num, .xcard__stat b) { font-weight: 700 !important; }
-html.f-corm :is(.serif, .serif *, .roll i) { font-weight: 700 !important; }
 
 /* ==== Home hero: graphic-design placements (preview) ==== */
 .hero { position: relative; }
@@ -5109,8 +5095,6 @@ html.f-corm :is(.serif, .serif *, .roll i) { font-weight: 700 !important; }
 @media (min-width: 821px) {
   .hero__title .line:nth-child(2) { padding-left: 1.1em; }
   .hero__title .line:nth-child(3) { padding-left: 2.2em; position: relative; }
-  .hero__title .line:nth-child(3)::after { content: ""; position: absolute; left: 2.1em; right: -.1em; bottom: -.12em; height: .28em; pointer-events: none;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 24' preserveAspectRatio='none'%3E%3Cpath d='M3 15c40-9 90-12 150-9s100 6 144-2' fill='none' stroke='%23ff3fa4' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% 100%; }
 }
 /* spinning badge over the prints */
 .spin-badge { position: absolute !important; z-index: 5 !important; right: clamp(260px, 30vw, 420px); top: 170px; width: 112px; height: 112px; border-radius: 50%; background: #ffe14d; border: 1px solid #111; display: grid; place-items: center; color: #111; text-decoration: none; box-shadow: 0 14px 28px -16px rgba(17,17,17,.55); transform: rotate(-8deg); transition: transform .4s cubic-bezier(.2,.8,.2,1); }
@@ -5127,16 +5111,5 @@ html.f-corm :is(.serif, .serif *, .roll i) { font-weight: 700 !important; }
   .spin-badge { width: 84px; height: 84px; right: 12px; top: auto; bottom: 120px; }
   .spin-badge text { font-size: 9.2px; } .spin-badge > span { font-size: 20px; }
 }
-html.f-play { --f-disp: "Playfair Display", "Times New Roman", serif; }
-html.f-play :is(.hero__title, .h2, .case-hero h1, .case-hero__sub, .chapter h2, .contact__big, .work__title, .footer__name, .next__title, .xcard__name) { font-weight: 600 !important; letter-spacing: -.02em !important; }
-html.f-fraun { --f-disp: "Fraunces", "Times New Roman", serif; }
-html.f-fraun :is(.hero__title, .h2, .case-hero h1, .case-hero__sub, .chapter h2, .contact__big, .work__title, .footer__name, .next__title, .xcard__name) { font-weight: 500 !important; letter-spacing: -.03em !important; font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144; }
-html.f-dms { --f-disp: "DM Serif Display", "Times New Roman", serif; }
-html.f-dms :is(.hero__title, .h2, .case-hero h1, .case-hero__sub, .chapter h2, .contact__big, .work__title, .footer__name, .next__title, .xcard__name) { font-weight: 400 !important; letter-spacing: -.02em !important; }
-html.f-gloock { --f-disp: "Gloock", "Times New Roman", serif; }
-html.f-gloock :is(.hero__title, .h2, .case-hero h1, .case-hero__sub, .chapter h2, .contact__big, .work__title, .footer__name, .next__title, .xcard__name) { font-weight: 400 !important; letter-spacing: -.02em !important; }
-html.f-gloock :is(.serif, .roll i) { font-style: normal !important; }
-@media (min-width: 601px) { .fontsw { max-width: calc(100vw - 260px); overflow-x: auto; scrollbar-width: none; } }
-@media (max-width: 600px) { .fontsw { left: 8px; overflow-x: auto; scrollbar-width: none; } .fontsw button { flex: none; } }
 @media (min-width: 821px) { .hero__title .line:nth-child(3) { display: inline-block !important; } }
 @media (max-width: 820px) { .printmarks .cbar { display: none; } }
