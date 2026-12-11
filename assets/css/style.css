@@ -5180,8 +5180,12 @@ body.case .tag, body.case .work__tags span { border-color: color-mix(in srgb, va
 .gauge__val sup { font-size: 11px !important; }
 
 /* Home: a soft pink blob that travels down through the sections as you scroll */
-.page-blob { position: fixed; z-index: 1; left: 0; top: 0; width: min(70vmax, 900px); aspect-ratio: 1; border-radius: 50%; pointer-events: none;
-  background: radial-gradient(closest-side, rgba(255, 170, 205, .55), rgba(255, 190, 216, .25) 55%, transparent 100%);
-  mix-blend-mode: multiply; transform: translate3d(var(--bx, 55vw), var(--by, 5vh), 0) translate(-50%, -50%); will-change: transform; transition: transform .25s linear; }
+.page-blob { position: fixed; z-index: -1; left: 0; top: 0; width: min(70vmax, 900px); aspect-ratio: 1; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 175, 208, .32), rgba(255, 195, 220, .14) 55%, transparent 100%); transform: translate3d(var(--bx, 55vw), var(--by, 5vh), 0) translate(-50%, -50%); will-change: transform; transition: transform .25s linear; }
 @media (max-width: 600px) { .page-blob { width: 120vw; } }
 @media (prefers-reduced-motion: reduce) { .page-blob { transition: none; } }
+/* let the background blob show through the home sections (keeps their tints, now see-through) */
+body:not(.case) { background-color: #eeede8; }
+body:not(.case) :is(#work, #experience):not(#_) { background: transparent !important; }
+body:not(.case) #about:not(#_) { background: linear-gradient(170deg, rgba(251,226,238,.75) 0%, rgba(253,240,244,.55) 55%, rgba(248,247,243,.3) 100%) !important; }
+body:not(.case) #contact:not(#_) { background: linear-gradient(170deg, rgba(248,247,243,0) 0%, rgba(251,238,242,.55) 60%, rgba(249,227,235,.75) 100%) !important; }
