@@ -5064,3 +5064,12 @@ body.case .tag, body.case .work__tags span { border-color: color-mix(in srgb, va
 .case-hero .mgrid a.method:not(#_):not(#__)::before { color: var(--muted) !important; background: none !important; }
 .case-hero .mgrid a.method:not(#_):not(#__)::before { content: counter(m, decimal-leading-zero) !important; }
 @media (min-width: 801px) { .case-hero .mgrid a.method:not(#_):not(#__)::after { grid-column: 4 !important; grid-row: 1 !important; justify-self: stretch !important; width: auto !important; min-width: 24px; align-self: center !important; margin: 0 4px !important; border-bottom: 1.5px dotted rgba(17,17,17,.4) !important; } }
+
+/* new intro bits in Geist, not the serif */
+.case-hero__hook:not(#_) { font-family: var(--f-sans) !important; font-weight: 500; font-size: clamp(18px, 1.5vw, 21px) !important; line-height: 1.4 !important; letter-spacing: -.01em; max-width: 44ch; align-items: baseline; }
+.case-hero__hook > .mono:not(#_)::before { font-family: var(--f-mono) !important; font-style: normal !important; font-size: 12px !important; letter-spacing: .1em; content: "Q" !important; display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 999px; background: var(--c, #c4127a); color: #fff; line-height: 1 !important; transform: translateY(2px); }
+.cx-sticker b:not(#_) { font-family: var(--f-sans) !important; font-weight: 600 !important; font-size: 44px !important; letter-spacing: -.04em !important; }
+.cx-sticker b i:not(#_), .cx-sticker b sup:not(#_) { font-style: normal !important; font-size: .5em; }
+.case-hero .impact__stats b:not(#_):not(#__) { font-family: var(--f-sans) !important; font-weight: 600 !important; font-size: 28px !important; letter-spacing: -.03em !important; font-variant-numeric: tabular-nums; }
+.case-hero .impact__stats b sup, .case-hero .impact__stats b i { font-style: normal !important; font-size: .55em; }
+.case-hero .mgrid a.method b:not(#_):not(#__) { font-family: var(--f-sans) !important; font-weight: 500 !important; font-size: 17px !important; letter-spacing: -.01em; }
