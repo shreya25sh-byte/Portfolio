@@ -1325,7 +1325,7 @@ if (jenga) {
     const io3 = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io3.disconnect();
-      import(new URL("assets/js/jenga3d.min.js?v=20261212c", document.baseURI).href)
+      import(new URL("assets/js/jenga3d.min.js?v=20261212e", document.baseURI).href)
         .then((m) => m.default(jenga, {
           CORE, FLUFF, say,
           onScore: (n) => (scoreEl.textContent = n),
@@ -2123,4 +2123,14 @@ document.querySelectorAll("img[loading=lazy]").forEach((im) => {
   if (dst && src) dst.textContent = src.dataset.count;
   if (src && dst) new MutationObserver(() => { dst.textContent = src.textContent; }).observe(src, { childList: true, characterData: true, subtree: true });
   if (src && dst) dst.textContent = src.dataset.count;
+})();
+
+/* Home hero: the pink wash drifts down slowly as you scroll */
+(() => {
+  const hero = document.querySelector(".hero");
+  if (!hero || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let raf = 0;
+  const upd = () => { raf = 0; const y = Math.min(scrollY, innerHeight * 1.2); hero.style.setProperty("--blob-y", (y * 0.45).toFixed(1) + "px"); };
+  addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
+  upd();
 })();

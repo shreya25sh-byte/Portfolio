@@ -5093,8 +5093,7 @@ body.case .tag, body.case .work__tags span { border-color: color-mix(in srgb, va
 .hero .wrap > :not(.printmarks) { position: relative; z-index: 1; }
 /* staggered headline, set like a poster */
 @media (min-width: 821px) {
-  .hero__title .line:nth-child(2) { padding-left: 1.1em; }
-  .hero__title .line:nth-child(3) { padding-left: 2.2em; position: relative; }
+
 }
 /* spinning badge over the prints */
 .spin-badge { position: absolute !important; z-index: 5 !important; right: clamp(260px, 30vw, 420px); top: 170px; width: 112px; height: 112px; border-radius: 50%; background: #ffe14d; border: 1px solid #111; display: grid; place-items: center; color: #111; text-decoration: none; box-shadow: 0 14px 28px -16px rgba(17,17,17,.55); transform: rotate(-8deg); transition: transform .4s cubic-bezier(.2,.8,.2,1); }
@@ -5111,7 +5110,6 @@ body.case .tag, body.case .work__tags span { border-color: color-mix(in srgb, va
   .spin-badge { width: 84px; height: 84px; right: 12px; top: auto; bottom: 120px; }
   .spin-badge text { font-size: 9.2px; } .spin-badge > span { font-size: 20px; }
 }
-@media (min-width: 821px) { .hero__title .line:nth-child(3) { display: inline-block !important; } }
 @media (max-width: 820px) { .printmarks .cbar { display: none; } }
 
 /* ==== About: crisp fact sheet (preview) ==== */
@@ -5130,7 +5128,7 @@ body.case .tag, body.case .work__tags span { border-color: color-mix(in srgb, va
 #experience:not(#_) { background: linear-gradient(180deg, #f8f7f3 0%, #fdeef4 100%) !important; }
 #contact:not(#_) { background: linear-gradient(170deg, #f8f7f3 0%, #fbeef2 60%, #f9e3eb 100%) !important; }
 /* hero: a soft riso wash behind the print stack */
-.hero:not(#_) { background: radial-gradient(60% 70% at 82% 52%, rgba(255, 196, 220, .55), transparent 70%) !important; }
+.hero:not(#_) { background: radial-gradient(60% 70% at 82% calc(52% + var(--blob-y, 0px)), rgba(255, 196, 220, .55), transparent 70%) !important; }
 /* case studies: the hero carries a gentle wash of the project's colour */
 .case-hero:not(#_) { background: linear-gradient(180deg, color-mix(in srgb, var(--c, #ff3fa4) 9%, #eeede8) 0%, #eeede8 85%) !important; }
 .about__note { margin: 0 0 14px; font-size: 17px; line-height: 1.6; color: var(--body-ink, #2f2d29); max-width: 60ch; }
@@ -5171,3 +5169,12 @@ body.case .tag, body.case .work__tags span { border-color: color-mix(in srgb, va
 .case-hero .impact__stats:not(#_):not(#__) { grid-auto-flow: row !important; }
 @media (max-width: 600px) { .case-hero .impact__stats b:not(#_):not(#__) { font-family: var(--f-sans) !important; } .case-hero .impact__stats > div:not(#_):not(#__) { width: auto !important; } }
 @media (max-width: 600px) { .case-hero .impact__stats > div:not(#_):not(#__) { grid-template-columns: max-content minmax(0,1fr) !important; column-gap: 14px !important; } .case-hero .impact__stats b:not(#_):not(#__) { font-size: 24px !important; min-width: 56px; } }
+
+/* ==== Rules pass (audit fixes) ==== */
+/* small theme-coloured labels: darker so they pass 4.5:1 on paper */
+.case :is(.h-4.mono, .tldr .h-4, .impact__kicker, .finding__tag, .insight > .mono) { color: color-mix(in srgb, var(--c, #c4127a) 72%, #000) !important; }
+.persona__tag { color: #3d3b36 !important; }
+/* phone: running text never below 16px */
+@media (max-width: 600px) { .case-hero .meta p:not(.h-4):not(#_) { font-size: 16px !important; line-height: 1.45 !important; } }
+/* HMI unit labels: not below 11px */
+.gauge__val sup { font-size: 11px !important; }
