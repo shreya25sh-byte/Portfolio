@@ -5126,7 +5126,7 @@ body.case .tag, body.case .work__tags span { border-color: color-mix(in srgb, va
 
 /* ==== Pink gradients at a few places (preview): no yellow, no violet ==== */
 #about:not(#_) { background: linear-gradient(170deg, #fbe2ee 0%, #fdf0f4 55%, #f8f7f3 100%) !important; }
-#work:not(#_) { background: linear-gradient(180deg, #fdecf3 0%, #f8f7f3 34%, #f8f7f3 100%) !important; }
+
 #experience:not(#_) { background: linear-gradient(180deg, #f8f7f3 0%, #fdeef4 100%) !important; }
 #contact:not(#_) { background: linear-gradient(170deg, #f8f7f3 0%, #fbeef2 60%, #f9e3eb 100%) !important; }
 /* hero: a soft riso wash behind the print stack */
