@@ -5304,3 +5304,16 @@ ul.work .work__item:hover .work__cta:not(#_):not(#__) { background: #fff !import
 .likert__scale:not(#_) { display: flex; flex-wrap: wrap; gap: 8px !important; }
 .dq__s:not(#_) { display: flex !important; flex-wrap: wrap; gap: 8px !important; }
 .dq__s button:not(#_):not(#__) { width: 44px !important; height: 44px !important; min-width: 44px !important; min-height: 44px !important; aspect-ratio: 1; padding: 0 !important; border-radius: 50% !important; flex: none !important; display: grid; place-items: center; }
+
+/* ==== A second colour in About + Experience: riso-yellow accents ==== */
+/* About: stats tinted yellow, "Looking for" row highlighted, the "why research" line marked */
+#about .about-stats:not(#_):not(#__) { background: #fdf3c4 !important; border-color: rgba(17,17,17,.2) !important; }
+#about .about-stats > div:not(#_) { border-color: rgba(17,17,17,.14) !important; }
+.about__facts .about__seek:not(#_) { background: #fbe788; margin: 0 -14px; padding-left: 14px !important; padding-right: 14px !important; border-radius: 10px; border-bottom-color: transparent !important; }
+.about__facts .about__seek dt { color: #4a4434 !important; }
+.about__why:not(#_) { background: linear-gradient(transparent 55%, #fbe788 55%, #fbe788 92%, transparent 92%); padding: 0 2px; }
+#about .stack-next:not(#_):not(#__) { background: #fbe788 !important; border-color: rgba(17,17,17,.25) !important; }
+/* Experience: the active tab, the current-role dot and the skill tags pick up the yellow */
+.xp-tabs button[aria-selected="true"]:not(#_):not(#__), .xp-tabs button.is-on:not(#_):not(#__) { background: #fbe788 !important; color: #111 !important; box-shadow: inset 0 0 0 1px rgba(17,17,17,.25) !important; }
+#experience .xp[open] .xp__plus:not(#_):not(#__) { background: #fbe788 !important; color: #111 !important; border-color: rgba(17,17,17,.3) !important; }
+#experience .xp .tag:not(#_):not(#__), #experience .xp__body li.tag:not(#_):not(#__) { background: #fdf3c4 !important; border-color: rgba(17,17,17,.16) !important; color: #2f2d29 !important; }
