@@ -1326,7 +1326,7 @@ if (jenga) {
     const io3 = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io3.disconnect();
-      import(new URL("assets/js/jenga3d.min.js?v=20261214k", document.baseURI).href)
+      import(new URL("assets/js/jenga3d.min.js?v=20261214l", document.baseURI).href)
         .then((m) => m.default(jenga, {
           CORE, FLUFF, say,
           onScore: (n) => (scoreEl.textContent = n),
@@ -2176,7 +2176,8 @@ $$(".tools").forEach((t) => {
 
 /* Images fade in once loaded (no pop-in) */
 document.querySelectorAll("img[loading=lazy]").forEach((im) => {
-  if (im.complete) return;
+  // skip images whose visibility the page controls itself (stacked states like the Totsecure renders)
+  if (im.complete || im.closest(".ld__imgs") || getComputedStyle(im).opacity === "0") return;
   im.classList.add("img-wait"); im.addEventListener("load", () => im.classList.add("img-in"), { once: true }); im.addEventListener("error", () => im.classList.add("img-in"), { once: true });
 });
 
