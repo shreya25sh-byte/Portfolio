@@ -642,6 +642,7 @@ function initLockDemo(lockdemo) {
     hint.textContent = l ? "Press and hold to unlock" : "Press and hold to lock";
     btn.setAttribute("aria-label", `${hint.textContent} the knife drawer`);
     if (!quiet) addLog(l ? "locked · hook engaged over the pin" : "unlocked · hook released, an adult can open");
+    if (!quiet && !l) confetti(60);
   };
   const start = (e) => {
     e.preventDefault(); t0 = performance.now();
@@ -788,7 +789,7 @@ const confetti = (n = 70) => {
     const c = document.createElement("i");
     c.className = "confetti";
     c.style.background = cols[i % cols.length];
-    document.body.appendChild(c);
+    (document.querySelector("dialog[open]") || document.body).appendChild(c);
     const x = Math.random() * innerWidth, drift = (Math.random() - 0.5) * 200, rot = Math.random() * 720;
     c.animate(
       [
@@ -1325,7 +1326,7 @@ if (jenga) {
     const io3 = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io3.disconnect();
-      import(new URL("assets/js/jenga3d.min.js?v=20261214g", document.baseURI).href)
+      import(new URL("assets/js/jenga3d.min.js?v=20261214h", document.baseURI).href)
         .then((m) => m.default(jenga, {
           CORE, FLUFF, say,
           onScore: (n) => (scoreEl.textContent = n),
@@ -1435,7 +1436,7 @@ function initHabitTest(ht) {
       $("#ht-msg").innerHTML = ratio >= 2 ? "Your thumb had to <b>think</b> again. That extra time is the cognitive load this study sets out to measure."
         : ratio >= 1.05 ? `You lost <b>${Math.round((ratio - 1) * 100)}%</b> of your speed to a redesign. Imagine that across every app update.`
         : "Impressive, but real redesigns move whole flows, not one icon. That's what the study measures.";
-      if (ratio >= 2) confetti(30);
+      confetti(60);
       stage.textContent = "Done · see your result"; btn.textContent = "Try again"; btn.disabled = false;
       hint.textContent = "Every spot was sensible. Your thumb still had to search.";
       overlay.innerHTML = '<em class="ht__big-heart" aria-hidden="true">✓</em><b>Done</b><span>See your result →</span><button type="button" class="ht__go" data-ht-go>Try again</button>'; overlay.classList.add("is-on");
@@ -1590,6 +1591,7 @@ if (demo) {
           if (Object.keys(ans).length < Q.length) return;
           const avg = Object.values(ans).reduce((x, y) => x + y) / Q.length, low = Object.entries(ans).sort((a, c) => a[1] - c[1])[0][0];
           const out = $(".demo__out", body); out.hidden = false;
+          if (!out.dataset.won) { out.dataset.won = "1"; confetti(60); }
           out.innerHTML = `<b>${avg.toFixed(1)} / 6</b><span>Your least certain area: <strong>${low}</strong>. My thesis found confidence like this varies with students' backgrounds, so the fix is in how makerspaces welcome people, not just more machines.</span>`;
         })));
       },
@@ -1669,7 +1671,7 @@ if (demo) {
             show();
             d.addEventListener("click", (e) => {
               const b = e.target.closest("button,a"); if (!b || b !== cur) return;
-              step++; if (step >= STEPS.length) { point(null); return; }
+              step++; if (step >= STEPS.length) { point(null); setTimeout(() => confetti(70), 300); return; }
               setTimeout(show, 450);
             }, true);
             w.addEventListener("resize", place);
