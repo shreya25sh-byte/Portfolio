@@ -1,0 +1,562 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "App.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Kleeno app · full prototype",
+      "is_interactive": true,
+      "page": "prototype"
+    },
+    "S01-Home.dc.html": {
+      "x": 0,
+      "y": 1240,
+      "w": 390,
+      "h": 844,
+      "title": "Simple home · robots need help",
+      "is_interactive": true,
+      "page": "canvas"
+    },
+    "S02-HomeHindi.dc.html": {
+      "x": 1410,
+      "y": 1240,
+      "w": 390,
+      "h": 844,
+      "title": "Home · Hindi",
+      "is_interactive": true,
+      "page": "canvas"
+    },
+    "S03-Robots.dc.html": {
+      "x": 0,
+      "y": 2480,
+      "w": 390,
+      "h": 844,
+      "title": "Robots list",
+      "is_interactive": true,
+      "page": "canvas"
+    },
+    "S04-RobotProfile.dc.html": {
+      "x": 470,
+      "y": 2480,
+      "w": 390,
+      "h": 844,
+      "title": "Robot profile · Sparky",
+      "is_interactive": true,
+      "page": "canvas"
+    },
+    "S05-RobotQR.dc.html": {
+      "x": 1410,
+      "y": 2480,
+      "w": 390,
+      "h": 844,
+      "title": "Robot QR code",
+      "is_interactive": true,
+      "page": "canvas"
+    },
+    "S06-FaultBlocked.dc.html": {
+      "x": 1880,
+      "y": 2480,
+      "w": 390,
+      "h": 844,
+      "title": "Error · something in the way",
+      "is_interactive": true,
+      "page": "canvas"
+    },
+    "S07-FaultBin.dc.html": {
+      "x": 3290,
+      "y": 2480,
+      "w": 390,
+      "h": 844,
+      "title": "Error · dust bin full",
+      "is_interactive": true,
+      "page": "canvas"
+    },
+    "S08-DayView.dc.html": {
+      "x": 0,
+      "y": 3720,
+      "w": 390,
+      "h": 844,
+      "title": "Scheduling · today",
+      "is_interactive": true,
+      "page": "canvas"
+    },
+    "S09-Map.dc.html": {
+      "x": 940,
+      "y": 3720,
+      "w": 390,
+      "h": 844,
+      "title": "Floor map · main floor",
+      "is_interactive": true,
+      "page": "canvas"
+    },
+    "S10-StepRobot.dc.html": {
+      "x": 1880,
+      "y": 3720,
+      "w": 390,
+      "h": 844,
+      "title": "New schedule 1/4 · robot",
+      "is_interactive": true,
+      "page": "canvas"
+    },
+    "S11-StepArea.dc.html": {
+      "x": 2350,
+      "y": 3720,
+      "w": 390,
+      "h": 844,
+      "title": "New schedule 2/4 · area and start",
+      "is_interactive": true,
+      "page": "canvas"
+    },
+    "S12-StepTime.dc.html": {
+      "x": 2820,
+      "y": 3720,
+      "w": 390,
+      "h": 844,
+      "title": "New schedule 3/4 · time, days, mode",
+      "is_interactive": true,
+      "page": "canvas"
+    },
+    "S13-StepReview.dc.html": {
+      "x": 3290,
+      "y": 3720,
+      "w": 390,
+      "h": 844,
+      "title": "New schedule 4/4 · review",
+      "is_interactive": true,
+      "page": "canvas"
+    },
+    "S14-Login.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Company sign-in",
+      "is_interactive": true,
+      "page": "canvas"
+    },
+    "S15-Manager.dc.html": {
+      "x": 470,
+      "y": 4960,
+      "w": 390,
+      "h": 844,
+      "title": "Dashboard · overview",
+      "is_interactive": true,
+      "page": "canvas"
+    },
+    "S16-Setup1.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Setup 1/4 · company and site",
+      "is_interactive": true,
+      "page": "canvas"
+    },
+    "S17-Setup2.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Setup 2/4 · floors",
+      "is_interactive": true,
+      "page": "canvas"
+    },
+    "S18-Setup3.dc.html": {
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Setup 3/4 · robots",
+      "is_interactive": true,
+      "page": "canvas"
+    },
+    "S19-Setup4.dc.html": {
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Setup 4/4 · crew and alerts",
+      "is_interactive": true,
+      "page": "canvas"
+    },
+    "S21-FaultClaimed.dc.html": {
+      "x": 2350,
+      "y": 2480,
+      "w": 390,
+      "h": 844,
+      "title": "Error · someone is on it",
+      "is_interactive": true,
+      "page": "canvas"
+    },
+    "S22-ScheduleSheet.dc.html": {
+      "x": 470,
+      "y": 3720,
+      "w": 390,
+      "h": 844,
+      "title": "Pause, skip, edit or delete",
+      "is_interactive": true,
+      "page": "canvas"
+    },
+    "S23-MapGround.dc.html": {
+      "x": 1410,
+      "y": 3720,
+      "w": 390,
+      "h": 844,
+      "title": "Floor map · ground floor",
+      "is_interactive": true,
+      "page": "canvas"
+    },
+    "S24-EditSchedule.dc.html": {
+      "x": 3760,
+      "y": 3720,
+      "w": 390,
+      "h": 844,
+      "title": "Edit an existing schedule",
+      "is_interactive": true,
+      "page": "canvas"
+    },
+    "S27-Handover.dc.html": {
+      "x": 1880,
+      "y": 1240,
+      "w": 390,
+      "h": 844,
+      "title": "Night shift handover",
+      "is_interactive": true,
+      "page": "canvas"
+    },
+    "S28-Spill.dc.html": {
+      "x": 2350,
+      "y": 1240,
+      "w": 390,
+      "h": 844,
+      "title": "Report a spill",
+      "is_interactive": true,
+      "page": "canvas"
+    },
+    "S29-LiveMap.dc.html": {
+      "x": 2820,
+      "y": 1240,
+      "w": 390,
+      "h": 844,
+      "title": "Live map · robot on its way",
+      "is_interactive": true,
+      "page": "canvas"
+    },
+    "S30-Offline.dc.html": {
+      "x": 3290,
+      "y": 1240,
+      "w": 390,
+      "h": 844,
+      "title": "No signal · changes queued",
+      "is_interactive": true,
+      "page": "canvas"
+    },
+    "S25-Profile.dc.html": {
+      "x": 3760,
+      "y": 1240,
+      "w": 390,
+      "h": 844,
+      "title": "Profile · crew",
+      "is_interactive": true,
+      "page": "canvas"
+    },
+    "S41-Glove.dc.html": {
+      "x": 4230,
+      "y": 1240,
+      "w": 390,
+      "h": 844,
+      "title": "Glove mode",
+      "is_interactive": true,
+      "page": "canvas"
+    },
+    "S31-FaultVideo.dc.html": {
+      "x": 2820,
+      "y": 2480,
+      "w": 390,
+      "h": 844,
+      "title": "How-to video and photo proof",
+      "is_interactive": true,
+      "page": "canvas"
+    },
+    "S40-AreaBlock.dc.html": {
+      "x": 4230,
+      "y": 3720,
+      "w": 390,
+      "h": 844,
+      "title": "No-clean times (manager)",
+      "is_interactive": true,
+      "page": "canvas"
+    },
+    "S44-TimeBlocked.dc.html": {
+      "x": 4700,
+      "y": 3720,
+      "w": 390,
+      "h": 844,
+      "title": "Blocked hours in the time grid",
+      "is_interactive": true,
+      "page": "canvas"
+    },
+    "S26-ProfileManager.dc.html": {
+      "x": 0,
+      "y": 4960,
+      "w": 390,
+      "h": 844,
+      "title": "Profile · manager",
+      "is_interactive": true,
+      "page": "canvas"
+    },
+    "S32-Supplies.dc.html": {
+      "x": 1410,
+      "y": 4960,
+      "w": 390,
+      "h": 844,
+      "title": "Dashboard · supplies",
+      "is_interactive": true,
+      "page": "canvas"
+    },
+    "S33-Reorder.dc.html": {
+      "x": 1880,
+      "y": 4960,
+      "w": 390,
+      "h": 844,
+      "title": "Reorder sheet",
+      "is_interactive": true,
+      "page": "canvas"
+    },
+    "S34-Service.dc.html": {
+      "x": 2350,
+      "y": 4960,
+      "w": 390,
+      "h": 844,
+      "title": "Dashboard · service and warranty",
+      "is_interactive": true,
+      "page": "canvas"
+    },
+    "S42-BookVisit.dc.html": {
+      "x": 2820,
+      "y": 4960,
+      "w": 390,
+      "h": 844,
+      "title": "Book a service visit",
+      "is_interactive": true,
+      "page": "canvas"
+    },
+    "S35-Team.dc.html": {
+      "x": 3290,
+      "y": 4960,
+      "w": 390,
+      "h": 844,
+      "title": "Dashboard · team, roles, log",
+      "is_interactive": true,
+      "page": "canvas"
+    },
+    "S37-EngJobs.dc.html": {
+      "x": 0,
+      "y": 6200,
+      "w": 390,
+      "h": 844,
+      "title": "Engineer · jobs",
+      "is_interactive": true,
+      "page": "canvas"
+    },
+    "S38-EngJob.dc.html": {
+      "x": 470,
+      "y": 6200,
+      "w": 390,
+      "h": 844,
+      "title": "Engineer · job in progress",
+      "is_interactive": true,
+      "page": "canvas"
+    },
+    "S39-EngFleet.dc.html": {
+      "x": 940,
+      "y": 6200,
+      "w": 390,
+      "h": 844,
+      "title": "Engineer · fleet diagnostics",
+      "is_interactive": true,
+      "page": "canvas"
+    },
+    "S43-EngVisits.dc.html": {
+      "x": 1410,
+      "y": 6200,
+      "w": 390,
+      "h": 844,
+      "title": "Engineer · service visits",
+      "is_interactive": true,
+      "page": "canvas"
+    },
+    "S45-HomeAllGood.dc.html": {
+      "x": 470,
+      "y": 1240,
+      "w": 390,
+      "h": 844,
+      "title": "Simple home · all robots fine",
+      "is_interactive": true,
+      "page": "canvas"
+    },
+    "S46-HomeDetailed.dc.html": {
+      "x": 940,
+      "y": 1240,
+      "w": 390,
+      "h": 844,
+      "title": "Home · simple mode off",
+      "is_interactive": true,
+      "page": "canvas"
+    },
+    "S47-RobotMore.dc.html": {
+      "x": 940,
+      "y": 2480,
+      "w": 390,
+      "h": 844,
+      "title": "Robot profile · more details",
+      "is_interactive": true,
+      "page": "canvas"
+    },
+    "S48-Reports.dc.html": {
+      "x": 940,
+      "y": 4960,
+      "w": 390,
+      "h": 844,
+      "title": "Dashboard · reports",
+      "is_interactive": true,
+      "page": "canvas"
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-02T10:45:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "focused",
+    "file": "App.dc.html"
+  },
+  "noteOrder": [
+    "sec0",
+    "sec1",
+    "sec2",
+    "sec3",
+    "sec4",
+    "sec5"
+  ],
+  "notes": {
+    "sec0": {
+      "kind": "title1",
+      "text": "Sign in and first-time setup",
+      "w": 240,
+      "maxW": 2300,
+      "x": 0,
+      "y": -150,
+      "page": "canvas"
+    },
+    "sec1": {
+      "kind": "title1",
+      "text": "Crew on shift",
+      "w": 240,
+      "maxW": 2300,
+      "x": 0,
+      "y": 1090,
+      "page": "canvas"
+    },
+    "sec2": {
+      "kind": "title1",
+      "text": "Robots and when something goes wrong",
+      "w": 240,
+      "maxW": 2300,
+      "x": 0,
+      "y": 2330,
+      "page": "canvas"
+    },
+    "sec3": {
+      "kind": "title1",
+      "text": "Scheduling",
+      "w": 240,
+      "maxW": 2300,
+      "x": 0,
+      "y": 3570,
+      "page": "canvas"
+    },
+    "sec4": {
+      "kind": "title1",
+      "text": "Manager",
+      "w": 240,
+      "maxW": 2300,
+      "x": 0,
+      "y": 4810,
+      "page": "canvas"
+    },
+    "sec5": {
+      "kind": "title1",
+      "text": "Kleeno engineer",
+      "w": 240,
+      "maxW": 2300,
+      "x": 0,
+      "y": 6050,
+      "page": "canvas"
+    }
+  },
+  "order": [
+    "App.dc.html",
+    "S01-Home.dc.html",
+    "S02-HomeHindi.dc.html",
+    "S03-Robots.dc.html",
+    "S04-RobotProfile.dc.html",
+    "S05-RobotQR.dc.html",
+    "S06-FaultBlocked.dc.html",
+    "S07-FaultBin.dc.html",
+    "S08-DayView.dc.html",
+    "S09-Map.dc.html",
+    "S10-StepRobot.dc.html",
+    "S11-StepArea.dc.html",
+    "S12-StepTime.dc.html",
+    "S13-StepReview.dc.html",
+    "S14-Login.dc.html",
+    "S15-Manager.dc.html",
+    "S16-Setup1.dc.html",
+    "S17-Setup2.dc.html",
+    "S18-Setup3.dc.html",
+    "S19-Setup4.dc.html",
+    "S21-FaultClaimed.dc.html",
+    "S22-ScheduleSheet.dc.html",
+    "S23-MapGround.dc.html",
+    "S24-EditSchedule.dc.html",
+    "S27-Handover.dc.html",
+    "S28-Spill.dc.html",
+    "S29-LiveMap.dc.html",
+    "S30-Offline.dc.html",
+    "S25-Profile.dc.html",
+    "S41-Glove.dc.html",
+    "S31-FaultVideo.dc.html",
+    "S40-AreaBlock.dc.html",
+    "S44-TimeBlocked.dc.html",
+    "S26-ProfileManager.dc.html",
+    "S32-Supplies.dc.html",
+    "S33-Reorder.dc.html",
+    "S34-Service.dc.html",
+    "S42-BookVisit.dc.html",
+    "S35-Team.dc.html",
+    "S37-EngJobs.dc.html",
+    "S38-EngJob.dc.html",
+    "S39-EngFleet.dc.html",
+    "S43-EngVisits.dc.html",
+    "S45-HomeAllGood.dc.html",
+    "S46-HomeDetailed.dc.html",
+    "S47-RobotMore.dc.html",
+    "S48-Reports.dc.html"
+  ],
+  "pages": [
+    {
+      "id": "prototype",
+      "name": "Prototype"
+    },
+    {
+      "id": "canvas",
+      "name": "Canvas"
+    }
+  ],
+  "title": "Kleeno · robot cleaning app"
+}
