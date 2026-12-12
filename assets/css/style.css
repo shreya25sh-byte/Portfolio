@@ -5375,3 +5375,8 @@ ul.work .work__item:hover .work__cta:not(#_):not(#__) { background: #fff !import
 .demo .kd { overflow: hidden; }
 .kd__phone { flex: none; }
 .work__item[data-id="totsecure"] .work__thumb img:not(#_):not(#__) { object-position: 22% 50% !important; }
+
+/* hero prints: keep the whole stack inside the viewport on laptop widths (it poked ~36px off the right edge at 1280) */
+@media (min-width: 901px) and (max-width: 1499px) { .hero .hero-stack:not(#_) { margin-right: 28px; } }
+@media (min-width: 901px) and (max-width: 1179px) { .hero .hero-stack:not(#_) { margin-right: 48px; } }
+@media (min-width: 901px) and (max-width: 1000px) { .hero .hero-stack:not(#_) { margin-right: 66px; } }
