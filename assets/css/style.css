@@ -5372,3 +5372,5 @@ ul.work .work__item:hover .work__cta:not(#_):not(#__) { background: #fff !import
 }
 .kd__why { margin: 14px 0 0; font-size: 15px; color: var(--muted, #55534d); }
 @media (max-width: 600px) { .kd__try ol { display: grid; gap: 4px; font-size: 14px; margin-top: 4px; } .kd__why { display: none; } }
+.demo .kd { overflow: hidden; }
+.kd__phone { flex: none; }

@@ -1325,7 +1325,7 @@ if (jenga) {
     const io3 = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io3.disconnect();
-      import(new URL("assets/js/jenga3d.min.js?v=20261214d", document.baseURI).href)
+      import(new URL("assets/js/jenga3d.min.js?v=20261214g", document.baseURI).href)
         .then((m) => m.default(jenga, {
           CORE, FLUFF, say,
           onScore: (n) => (scoreEl.textContent = n),
@@ -1609,23 +1609,40 @@ if (demo) {
       },
     },
     kleeno: {
-      kicker: "Kleeno", title: "Dusty's dust bin is full. Fix it.", href: "work/kleeno.html", note: "The real prototype from my design canvas, with demo data", wide: true,
+      kicker: "Kleeno", title: "Water spill in the cafeteria. Send a robot.", href: "work/kleeno.html", note: "The real prototype from my design canvas, with demo data", wide: true,
       render() {
         body.innerHTML = `<div class="kd">
-          <div class="kd__phone"><iframe src="assets/kleeno/app.html" title="Kleeno crew app prototype: Dusty's dust bin is full" loading="eager"></iframe></div>
-          <div class="kd__try"><p class="demo__lede">One real task from the crew app. You're on shift:</p>
-            <ol><li>Tap <b>I'm on it</b>, so nobody else gets alerted</li><li>Follow the 3 steps (ticking them is optional)</li><li>Tap <b>Done · start Dusty again</b></li></ol>
-            <p class="kd__why">That's the whole loop from the case study: spot it, fix it, earn it.</p></div>
+          <div class="kd__phone"><iframe src="assets/kleeno/app.html" title="Kleeno crew app prototype: report a spill" loading="eager"></iframe></div>
+          <div class="kd__try"><p class="demo__lede">One real task from the crew app. You're on shift and someone spilled water:</p>
+            <ol><li>Tap <b>Spill</b></li><li>Pick <b>Cafeteria</b> (water spill is already picked)</li><li>Tap <b>Send Sparky</b>, the robot that's free</li><li>When it's done, tap <b>Cleaned</b></li></ol>
+            <p class="kd__why">One report, and the right robot is on its way, with no calls or searching.</p></div>
         </div>`;
-        // inside the real app: a yellow pointer on "I'm on it", then on "Done"; the 3 steps are optional
-        const fr = $(".kd__phone iframe", body);
+        // size the phone to the room the demo has, so it never needs scrolling
+        const phone = $(".kd__phone", body), fr = $(".kd__phone iframe", body), tryBox = $(".kd__try", body);
+        const sizeKd = () => {
+          if (!phone.isConnected) { removeEventListener("resize", sizeKd); return; }
+          body.style.zoom = "";
+          const cs = getComputedStyle(body), padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+          const stacked = matchMedia("(max-width: 600px)").matches;
+          const frame = stacked ? 16 : 18;   // phone bezel, top + bottom
+          let room = body.clientHeight - padY - frame - 4;
+          tryBox.hidden = false;
+          if (stacked) { room -= tryBox.offsetHeight + 14; if (room / 844 < 0.5) { tryBox.hidden = true; room += tryBox.offsetHeight + 14; room = body.clientHeight - padY - frame - 4; } }
+          const sc = Math.max(0.28, Math.min(0.7282, room / 844));
+          phone.style.width = (390 * sc) + "px"; phone.style.height = (844 * sc) + "px";
+          fr.style.transform = `scale(${sc})`;
+        };
+        requestAnimationFrame(() => requestAnimationFrame(sizeKd));
+        addEventListener("resize", sizeKd);
+        // inside the real app: a yellow pointer walks through each tap of the spill task
         fr.addEventListener("load", () => {
           let tries = 0;
           const run = () => {
             const d = fr.contentDocument, w = fr.contentWindow; if (!d) return;
-            const pick = (re) => [...d.querySelectorAll("button")].find((x) => re.test(x.textContent) && x.offsetParent);
-            const on = pick(/I.m on it/);
-            if (!on) { if (++tries < 40) setTimeout(run, 150); return; }
+            const pick = (re) => [...d.querySelectorAll("button,a")].find((x) => x.offsetParent && (re.test((x.textContent || "").trim()) || re.test(x.getAttribute("aria-label") || "")));
+            const STEPS = [[/^Report a spill$/, "Tap Spill"], [/^Cafeteria$/, "Pick Cafeteria"], [/^Send Sparky/, "Tap Send Sparky"], [/^Cleaned$/, "Tap Cleaned when it's done"]];
+            const first = pick(STEPS[0][0]);
+            if (!first) { if (++tries < 40) setTimeout(run, 150); return; }
             const st = d.createElement("style");
             st.textContent = "@keyframes kdPulse{0%{box-shadow:0 0 0 0 rgba(255,214,0,.9)}70%{box-shadow:0 0 0 16px rgba(255,214,0,0)}100%{box-shadow:0 0 0 0 rgba(255,214,0,0)}}@keyframes kdBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}[data-kd-hint]{animation:kdPulse 1.3s ease-out infinite!important;outline:4px solid #ffd600!important;outline-offset:3px}.kd-tip{position:absolute;z-index:99;pointer-events:none;background:#ffe14d;color:#111;font:800 20px/1.1 Epilogue,system-ui,sans-serif;padding:11px 16px;border-radius:12px;border:2px solid #111;box-shadow:0 8px 20px rgba(0,0,0,.25);white-space:nowrap;animation:kdBob 1.1s ease-in-out infinite}.kd-tip::after{content:'';position:absolute;left:var(--ax,50%);top:100%;margin-left:-8px;border:9px solid transparent;border-top-color:#111}@media (prefers-reduced-motion: reduce){[data-kd-hint],.kd-tip{animation:none!important}}";
             d.head.appendChild(st);
@@ -1647,11 +1664,13 @@ if (demo) {
               if (sc) { sc.scrollTop += btn.getBoundingClientRect().top - sc.getBoundingClientRect().top - sc.clientHeight * 0.5; sc.addEventListener("scroll", place, { passive: true }); }
               requestAnimationFrame(place);
             };
-            point(on, "Tap “I’m on it”");
+            let step = 0;
+            const show = (n = 0) => { const el = STEPS[step] && pick(STEPS[step][0]); if (el) point(el, STEPS[step][1]); else if (n < 20) setTimeout(() => show(n + 1), 150); };
+            show();
             d.addEventListener("click", (e) => {
-              const b = e.target.closest("button");
-              if (b && b === on) setTimeout(() => point(pick(/Done/), "Now tap Done"), 350);
-              else if (b && /Done/.test(b.textContent)) point(null);
+              const b = e.target.closest("button,a"); if (!b || b !== cur) return;
+              step++; if (step >= STEPS.length) { point(null); return; }
+              setTimeout(show, 450);
             }, true);
             w.addEventListener("resize", place);
             setInterval(place, 400);
@@ -1711,7 +1730,7 @@ if (demo) {
   // phones: shrink the demo content so the whole card sits inside the screen, no scrolling
   const fit = () => {
     body.style.zoom = "";
-    if (!matchMedia("(max-width: 600px)").matches) return;
+    if (!matchMedia("(max-width: 600px)").matches || body.querySelector(".kd")) return;
     requestAnimationFrame(() => {
       const top = body.getBoundingClientRect().top, pad = parseFloat(getComputedStyle(body).paddingBottom) || 0;
       let bottom = 0; body.querySelectorAll("*").forEach((el) => { const r = el.getBoundingClientRect(); if (r.height && r.bottom > bottom) bottom = r.bottom; });

@@ -1654,7 +1654,7 @@ class Component extends DCLogic {
       ]
     };
     try { const saved = JSON.parse(localStorage.getItem('kl-prefs') || '{}'); ['lang', 'big', 'contrast', 'homeTab', 'glove'].forEach(k => { if (saved[k] !== undefined) this.state[k] = saved[k]; }); } catch (e) {}
-    Object.assign(this.state, { lang: 'en', screen: 'fault', robotSel: 'dusty', signedIn: true, email: 'crew@acme.in' });
+    Object.assign(this.state, { lang: 'en', screen: 'hub', signedIn: true, email: 'crew@acme.in', faults: { dusty: 'bin' } });
     try { const sv = JSON.parse(localStorage.getItem('kl-prefs') || '{}'); if (sv.easy !== undefined) this.state.easy = sv.easy; } catch (e) {}
   }
   renderVals() {
