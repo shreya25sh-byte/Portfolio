@@ -1325,7 +1325,7 @@ if (jenga) {
     const io3 = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io3.disconnect();
-      import(new URL("assets/js/jenga3d.min.js?v=20261213z", document.baseURI).href)
+      import(new URL("assets/js/jenga3d.min.js?v=20261214d", document.baseURI).href)
         .then((m) => m.default(jenga, {
           CORE, FLUFF, say,
           onScore: (n) => (scoreEl.textContent = n),
@@ -1614,9 +1614,50 @@ if (demo) {
         body.innerHTML = `<div class="kd">
           <div class="kd__phone"><iframe src="assets/kleeno/app.html" title="Kleeno crew app prototype: Dusty's dust bin is full" loading="eager"></iframe></div>
           <div class="kd__try"><p class="demo__lede">One real task from the crew app. You're on shift:</p>
-            <ol><li>Tap <b>I'm on it</b>, so nobody else gets alerted</li><li>Tick off the <b>3 steps</b> as you go</li><li>Tap <b>Done · start Dusty again</b></li></ol>
+            <ol><li>Tap <b>I'm on it</b>, so nobody else gets alerted</li><li>Follow the 3 steps (ticking them is optional)</li><li>Tap <b>Done · start Dusty again</b></li></ol>
             <p class="kd__why">That's the whole loop from the case study: spot it, fix it, earn it.</p></div>
         </div>`;
+        // inside the real app: a yellow pointer on "I'm on it", then on "Done"; the 3 steps are optional
+        const fr = $(".kd__phone iframe", body);
+        fr.addEventListener("load", () => {
+          let tries = 0;
+          const run = () => {
+            const d = fr.contentDocument, w = fr.contentWindow; if (!d) return;
+            const pick = (re) => [...d.querySelectorAll("button")].find((x) => re.test(x.textContent) && x.offsetParent);
+            const on = pick(/I.m on it/);
+            if (!on) { if (++tries < 40) setTimeout(run, 150); return; }
+            const st = d.createElement("style");
+            st.textContent = "@keyframes kdPulse{0%{box-shadow:0 0 0 0 rgba(255,214,0,.9)}70%{box-shadow:0 0 0 16px rgba(255,214,0,0)}100%{box-shadow:0 0 0 0 rgba(255,214,0,0)}}@keyframes kdBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}[data-kd-hint]{animation:kdPulse 1.3s ease-out infinite!important;outline:4px solid #ffd600!important;outline-offset:3px}.kd-tip{position:absolute;z-index:99;pointer-events:none;background:#ffe14d;color:#111;font:800 20px/1.1 Epilogue,system-ui,sans-serif;padding:11px 16px;border-radius:12px;border:2px solid #111;box-shadow:0 8px 20px rgba(0,0,0,.25);white-space:nowrap;animation:kdBob 1.1s ease-in-out infinite}.kd-tip::after{content:'';position:absolute;left:var(--ax,50%);top:100%;margin-left:-8px;border:9px solid transparent;border-top-color:#111}@media (prefers-reduced-motion: reduce){[data-kd-hint],.kd-tip{animation:none!important}}";
+            d.head.appendChild(st);
+            const tip = d.createElement("div"); tip.className = "kd-tip"; d.body.appendChild(tip);
+            let cur = null;
+            const place = () => {
+              if (!cur || !cur.isConnected) return;
+              const r = cur.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
+              const left = Math.max(8, Math.min(w.innerWidth - tw - 8, r.left + r.width / 2 - tw / 2));
+              tip.style.left = left + "px"; tip.style.top = (r.top - th - 12) + "px";
+              tip.style.setProperty("--ax", (r.left + r.width / 2 - left) + "px");
+            };
+            const point = (btn, label) => {
+              if (cur) cur.removeAttribute("data-kd-hint");
+              cur = btn; if (!btn) { tip.remove(); return; }
+              btn.setAttribute("data-kd-hint", ""); tip.textContent = label;
+              let sc = btn.parentElement;   // scroll only the app's own list, never the page around the demo
+              while (sc && !(sc.scrollHeight > sc.clientHeight + 4 && /auto|scroll/.test(w.getComputedStyle(sc).overflowY))) sc = sc.parentElement;
+              if (sc) { sc.scrollTop += btn.getBoundingClientRect().top - sc.getBoundingClientRect().top - sc.clientHeight * 0.5; sc.addEventListener("scroll", place, { passive: true }); }
+              requestAnimationFrame(place);
+            };
+            point(on, "Tap “I’m on it”");
+            d.addEventListener("click", (e) => {
+              const b = e.target.closest("button");
+              if (b && b === on) setTimeout(() => point(pick(/Done/), "Now tap Done"), 350);
+              else if (b && /Done/.test(b.textContent)) point(null);
+            }, true);
+            w.addEventListener("resize", place);
+            setInterval(place, 400);
+          };
+          setTimeout(run, 400);
+        }, { once: true });
       },
     },
     dfam: {
