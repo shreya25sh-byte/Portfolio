@@ -1325,7 +1325,7 @@ if (jenga) {
     const io3 = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io3.disconnect();
-      import(new URL("assets/js/jenga3d.min.js?v=20261213x", document.baseURI).href)
+      import(new URL("assets/js/jenga3d.min.js?v=20261213z", document.baseURI).href)
         .then((m) => m.default(jenga, {
           CORE, FLUFF, say,
           onScore: (n) => (scoreEl.textContent = n),
@@ -1606,6 +1606,17 @@ if (demo) {
       render() {
         body.innerHTML = $("#tpl-lock").innerHTML;
         initLockDemo($("#lockdemo", body));
+      },
+    },
+    kleeno: {
+      kicker: "Kleeno", title: "Dusty's dust bin is full. Fix it.", href: "work/kleeno.html", note: "The real prototype from my design canvas, with demo data", wide: true,
+      render() {
+        body.innerHTML = `<div class="kd">
+          <div class="kd__phone"><iframe src="assets/kleeno/app.html" title="Kleeno crew app prototype: Dusty's dust bin is full" loading="eager"></iframe></div>
+          <div class="kd__try"><p class="demo__lede">One real task from the crew app. You're on shift:</p>
+            <ol><li>Tap <b>I'm on it</b>, so nobody else gets alerted</li><li>Tick off the <b>3 steps</b> as you go</li><li>Tap <b>Done · start Dusty again</b></li></ol>
+            <p class="kd__why">That's the whole loop from the case study: spot it, fix it, earn it.</p></div>
+        </div>`;
       },
     },
     dfam: {

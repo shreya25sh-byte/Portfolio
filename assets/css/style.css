@@ -5357,3 +5357,18 @@ ul.work .work__item:hover .work__cta:not(#_):not(#__) { background: #fff !import
   .kl-loop li:nth-child(2)::after { display: none; }
 }
 @media (max-width: 760px) { .case--kleeno .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; } .case--kleeno .table-scroll .datatable { min-width: 620px; } }
+/* Kleeno quick demo: the real prototype in a phone frame */
+.demo[data-c="kleeno"] { --dc: var(--kleeno); }
+.kd { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 28px; align-items: center; }
+.kd__phone { width: 284px; height: 615px; border-radius: 38px; padding: 9px; background: #0b1430; box-shadow: 0 30px 60px rgba(17,17,17,.25); box-sizing: content-box; overflow: hidden; }
+.kd__phone iframe { display: block; width: 390px; height: 844px; border: 0; border-radius: 30px; transform: scale(.7282); transform-origin: 0 0; background: #fff; }
+.kd__try ol { margin: 10px 0 0; padding-left: 20px; display: grid; gap: 10px; font-size: 16px; line-height: 1.45; }
+.kd__try b { color: var(--kleeno); }
+@media (max-width: 600px) {
+  .kd { grid-template-columns: 1fr; justify-items: center; gap: 14px; }
+  .kd__try { order: -1; } .kd__try ol { display: none; }
+  .kd__phone { width: 280px; height: 606px; border-radius: 34px; padding: 8px; }
+  .kd__phone iframe { transform: scale(.718); border-radius: 26px; }
+}
+.kd__why { margin: 14px 0 0; font-size: 15px; color: var(--muted, #55534d); }
+@media (max-width: 600px) { .kd__try ol { display: grid; gap: 4px; font-size: 14px; margin-top: 4px; } .kd__why { display: none; } }
