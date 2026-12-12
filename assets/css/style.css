@@ -5374,3 +5374,4 @@ ul.work .work__item:hover .work__cta:not(#_):not(#__) { background: #fff !import
 @media (max-width: 600px) { .kd__try ol { display: grid; gap: 4px; font-size: 14px; margin-top: 4px; } .kd__why { display: none; } }
 .demo .kd { overflow: hidden; }
 .kd__phone { flex: none; }
+.work__item[data-id="totsecure"] .work__thumb img:not(#_):not(#__) { object-position: 22% 50% !important; }
