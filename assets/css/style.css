@@ -5333,3 +5333,27 @@ ul.work .work__item:hover .work__cta:not(#_):not(#__) { background: #fff !import
   .cx-sticker:not(#_):not(#__) { width: auto !important; min-width: 0 !important; padding: 10px 14px 11px !important; bottom: -14px !important; }
   .cx-sticker small:not(#_):not(#__) { display: none !important; }
 }
+
+
+/* ==== Kleeno case study ==== */
+:root { --kleeno: #1c3579; }
+.case--kleeno { --c: var(--kleeno); }
+.next--kleeno { --nc: var(--kleeno); }
+.work__item[data-id="kleeno"]:not(#_) { --c: var(--kleeno); }
+.kl-phones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.kl-phones--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 760px; }
+.kl-phones img { display: block; width: 100%; height: auto; border-radius: 22px; background: #fff; box-shadow: 0 18px 40px rgba(17,17,17,.14), 0 0 0 1px rgba(17,17,17,.08); }
+.kl-loop { list-style: none; margin: 8px 0 28px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; counter-reset: none; }
+.kl-loop li { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 18px 18px 20px; border-radius: 18px; background: #fff; border: 1px solid rgba(17,17,17,.12); box-shadow: 0 10px 24px rgba(17,17,17,.06); }
+.kl-loop li .mono { color: var(--c); font-size: 13px; }
+.kl-loop li b { font-family: var(--f-serif, serif); font-weight: 400; font-size: 30px; line-height: 1.05; }
+.kl-loop li small { font-size: 16px; color: var(--muted, #55534d); }
+.kl-loop li:not(:last-child)::after { content: "→"; position: absolute; right: -11px; top: 50%; transform: translateY(-50%); z-index: 1; width: 22px; height: 22px; border-radius: 50%; background: var(--c); color: #fff; font-size: 13px; display: grid; place-items: center; }
+@media (max-width: 760px) {
+  .kl-phones { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .kl-phones--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .kl-phones img { border-radius: 14px; }
+  .kl-loop { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kl-loop li:nth-child(2)::after { display: none; }
+}
+@media (max-width: 760px) { .case--kleeno .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; } .case--kleeno .table-scroll .datatable { min-width: 620px; } }

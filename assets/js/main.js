@@ -233,7 +233,7 @@ const QUESTIONS = [
   "why do technicians dread the HMI screen?",
   "what makes a parent trust a lock they can't see?",
   "who feels like they belong in a makerspace?",
-  "can a lattice make a room quieter?",
+  "how do you get a crew to care about a robot?",
   "why don't people who game own gaming chairs?",
   "what would you do if this button didn't exist?",
   "what happened the last time that went wrong?",
@@ -1325,7 +1325,7 @@ if (jenga) {
     const io3 = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io3.disconnect();
-      import(new URL("assets/js/jenga3d.min.js?v=20261213v", document.baseURI).href)
+      import(new URL("assets/js/jenga3d.min.js?v=20261213x", document.baseURI).href)
         .then((m) => m.default(jenga, {
           CORE, FLUFF, say,
           onScore: (n) => (scoreEl.textContent = n),

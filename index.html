@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" href="assets/fonts/PPEditorialNew-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.min.css?v=20261213v">
+  <link rel="stylesheet" href="assets/css/style.min.css?v=20261213x">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -74,8 +74,8 @@
 
         <!-- Hero visual: a loose stack of case-study prints; fans out on hover -->
         <div class="hero-stack" role="group" aria-label="Selected case studies"><span class="stack-marks" aria-hidden="true"><i class="cm cm--tl"></i><i class="cm cm--tr"></i><i class="cm cm--bl"></i><i class="cm cm--br"></i><svg class="reg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/><path d="M12 1v22M1 12h22"/><circle cx="12" cy="12" r="2.6"/></svg></span><div class="hero-stack__tilt">
-          <a class="hero-card" data-slot="0" href="work/dfam.html"><img src="assets/img/dfam-cover.webp" alt="" width="1600" height="1000"><span>DFAM<b>04</b></span></a>
-          <a class="hero-card" data-slot="1" href="work/totsecure.html"><img src="assets/img/totsecure-cover.webp" alt="" width="1600" height="1000"><span>Totsecure<b>03</b></span></a>
+          <a class="hero-card" data-slot="0" href="work/totsecure.html"><img src="assets/img/totsecure-cover.webp" alt="" width="1600" height="1000"><span>Totsecure<b>04</b></span></a>
+          <a class="hero-card" data-slot="1" href="work/kleeno.html"><img src="assets/img/kleeno-cover.webp" alt="" width="1600" height="1000"><span>Kleeno<b>03</b></span></a>
           <a class="hero-card" data-slot="2" href="work/habit.html"><img src="assets/img/habit-cover.webp" alt="" width="1600" height="1000"><span>Innovation vs habit<b>02</b></span></a>
           <a class="hero-card" data-slot="3" href="work/idetc.html"><img src="assets/img/idetc-podium.webp" fetchpriority="high" alt="Shreya presenting her research at ASME IDETC-CIE, Anaheim" width="940" height="705"><span>MSES · ASME IDETC<b>01</b></span></a>
           </div><span class="hero-stack__hint" aria-hidden="true">Drag or toss a print · double-click to tidy</span><a class="hero__award" href="work/idetc.html"><b>★ 2nd place Best Paper</b><span>ASME IDETC-CIE 2026</span></a></div>
@@ -129,6 +129,17 @@
             <ul class="work__tags mono"><li>Research proposal</li><li>Comparative experiment</li><li>NASA-TLX</li><li>Task timing</li></ul>
             <span class="work__cta mono" aria-hidden="true">Read case study <i>↗</i></span>
           </li>
+          <li class="work__item" data-id="kleeno" data-tags="interface research" data-img="assets/img/kleeno-cover.webp">
+            <a class="work__link" href="work/kleeno.html" data-cursor="Read">
+              <span class="work__thumb"><img src="assets/img/kleeno-cover.webp" alt="" loading="lazy"><span class="work__pill mono">UX / UI design</span></span>
+              <span class="work__title">Making robot care feel like a team game</span>
+            </a>
+            <div class="work__meta"><span class="work__name">Kleeno</span><span class="work__kind">App design</span></div>
+            <p class="work__desc">46 screens, 3 roles, English and Hindi</p>
+            <p class="work__about">A design challenge I reworked under my own brand: a crew app for cleaning robots that turns robot care into shared quests.</p>
+            <ul class="work__tags mono"><li>Gamification</li><li>System flows</li><li>Inclusive design</li><li>Prototype</li></ul>
+            <span class="work__cta mono" aria-hidden="true">Read case study <i>↗</i></span>
+          </li>
           <li class="work__item" data-id="totsecure" data-tags="interface hardware research" data-img="assets/img/totsecure-cover.webp">
             <a class="work__link" href="work/totsecure.html" data-cursor="Read">
               <span class="work__thumb"><img src="assets/img/totsecure-cover.webp" alt="" loading="lazy"><span class="work__pill mono">Smart product design</span></span>
@@ -138,17 +149,6 @@
             <p class="work__desc">From injury data to a working prototype</p>
             <p class="work__about">A project from my M.S. at Penn State: a smart child lock designed around the parents who use it, taken from research to a working ESP32 prototype.</p>
             <ul class="work__tags mono"><li>Secondary research</li><li>Persona</li><li>Prototyping</li></ul>
-            <span class="work__cta mono" aria-hidden="true">Read case study <i>↗</i></span>
-          </li>
-          <li class="work__item" data-id="dfam" data-tags="research hardware" data-img="assets/img/dfam-cover.webp">
-            <a class="work__link" href="work/dfam.html" data-cursor="Read">
-              <span class="work__thumb"><img src="assets/img/dfam-cover.webp" alt="" loading="lazy"><span class="work__pill mono">Product research</span></span>
-              <span class="work__title">Making products quieter with 3D-printed lattices</span>
-            </a>
-            <div class="work__meta"><span class="work__name">DFAM</span><button type="button" class="demo-btn" data-demo="dfam" aria-haspopup="dialog"><span class="demo-btn__play" aria-hidden="true">▶</span>Quick demo <small>20s</small></button><span class="work__kind">3D printing</span></div>
-            <p class="work__desc">6 lattices tested, the best 11.4 dB quieter</p>
-            <p class="work__about">A graduate research project at Penn State, testing which 3D-printed lattice structures cut transmitted sound the most.</p>
-            <ul class="work__tags mono"><li>Research project</li><li>Experiment design</li><li>3D printing</li><li>Quantitative analysis</li></ul>
             <span class="work__cta mono" aria-hidden="true">Read case study <i>↗</i></span>
           </li>
         </ul>
@@ -433,6 +433,6 @@
     </div>
   </div>
 
-  <script src="assets/js/main.min.js?v=20261213v"></script>
+  <script src="assets/js/main.min.js?v=20261213x"></script>
 </body>
 </html>

@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kleeno · Shreya Hirpathak</title>
+  <link rel="canonical" href="https://shreya25sh-byte.github.io/Portfolio/work/kleeno.html">
+  <meta name="description" content="Kleeno: a crew app for cleaning robots, redesigned so looking after the robots feels like a team game. Gamification, three roles, English and Hindi.">
+  <meta name="theme-color" content="#eeede8">
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="../assets/fonts/PPEditorialNew-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.min.css?v=20261213x">
+</head>
+<body class="case case--kleeno">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a href="../index.html" class="logo" aria-label="Shreya Hirpathak, home"><span class="logo__mark"><img src="../assets/img/logo-ink.svg" alt="" width="40" height="40"></span><span>Shreya Hirpathak</span></a>
+    <nav aria-label="Primary">
+      <ul class="nav__links" id="nav-links">
+        <li><a href="../index.html#work">Work</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a href="../index.html#contact" class="status"><span class="status__dot"></span>Open to UX Research roles</a>
+    <button class="nav__toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><i></i><i></i></button>
+  </header>
+
+  <main id="main">
+    <section class="case-hero">
+      <div class="wrap">
+        <div class="crumbs mono"><a href="../index.html#work">Work</a><span>/</span><span>03</span></div>
+        <div class="cx-intro"><h1 class="split">Kleeno</h1>
+        <p class="case-hero__sub split">Making robot care feel like <span class="serif">a team game</span></p></div>
+        <p class="case-hero__hook reveal"><span class="mono">The question</span>How do you get a cleaning crew to look after robots that feel like someone else's machine?</p>
+        <div class="meta reveal">
+          <div><p class="h-4 mono">Role</p><p>UX &amp; UI design: system flows, gamification, 46 screens</p></div>
+          <div><p class="h-4 mono">Timeline</p><p>December 2026</p></div>
+          <div><p class="h-4 mono">Context</p><p>Design challenge · self-directed redesign</p></div>
+        </div>
+        <div class="impact reveal">
+          <div class="impact__hero">
+            <span class="mono impact__kicker">The scope</span>
+            <div class="impact__num"><span data-count="46">0</span></div>
+            <p class="impact__label">screens and states designed, as one clickable prototype</p>
+            <p class="impact__note">Prototype with demo data · not yet tested with crews</p>
+          </div>
+          <div class="impact__side">
+            <div class="impact__stats"><div><b>10</b><span>game mechanics, each tied to a real robot-care job</span></div><div><b>3</b><span>roles: crew, site manager, engineer</span></div><div><b>2</b><span>languages: English and Hindi</span></div></div>
+            <div class="impact__methods">
+              <span class="mono">Process · 6 · tap to jump</span>
+              <div class="mgrid"><a class="method" href="#brief"><small>Discover</small><b>Brief breakdown</b><span>What the crews weren't doing</span></a><a class="method" href="#users"><small>Define</small><b>Role mapping</b><span>Crew, manager, engineer</span></a><a class="method" href="#principles"><small>Define</small><b>Design principles</b><span>8 rules for every screen</span></a><a class="method" href="#game"><small>Ideate</small><b>Gamification</b><span>A loop and 10 mechanics</span></a><a class="method" href="#system"><small>Design</small><b>System flows</b><span>How work moves between roles</span></a><a class="method" href="#inclusion"><small>Design</small><b>Inclusive design</b><span>Hindi, read-aloud, glove mode</span></a></div>
+            </div>
+          </div>
+        </div>
+        <div class="cover fig__frame">
+          <img src="../assets/img/kleeno-cover.webp" alt="Three Kleeno app screens: a robot profile, the crew home with robots that need help and a 21-day streak, and a floor map" width="1600" height="1000">
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap case-body">
+      <aside class="toc" aria-label="On this page">
+        <ol>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#brief">The brief</a></li>
+          <li><a href="#users">Users</a></li>
+          <li><a href="#principles">Principles</a></li>
+          <li><a href="#game">Gamification</a></li>
+          <li><a href="#system">System flow</a></li>
+          <li><a href="#flows">Key flows</a></li>
+          <li><a href="#inclusion">Inclusion</a></li>
+          <li><a href="#next">What's next</a></li>
+        </ol>
+      </aside>
+
+      <div>
+        <section class="chapter" id="overview">
+          <span class="mono">Overview</span>
+          <h2 class="split">The robots were doing the cleaning. Nobody was looking after the robots.</h2>
+          <div class="prose reveal">
+            <p>This started as a design challenge from a company that makes cleaning robots for offices and warehouses. I chose not to take the role, so I reworked the project under my own brand, <strong>Kleeno</strong>, and it isn't tied to them or their product.</p>
+            <p>The result is a crew app that turns robot care into shared quests, plus a dashboard for site managers and a job app for service engineers. All of it is one clickable prototype, in English and Hindi.</p>
+          </div>
+        </section>
+
+        <section class="chapter" id="brief">
+          <span class="mono">The brief</span>
+          <h2 class="split">Make looking after the robots feel like a team game.</h2>
+          <div class="prose reveal">
+            <p>The company's main ask was <strong>gamification</strong>. Cleaning crews were treating the robots as someone else's machine, and three things kept happening:</p>
+          </div>
+          <div class="insights">
+            <div class="insight reveal"><span class="mono">01</span><h3 class="h-4">Low batteries went unnoticed.</h3><p>Robots ran flat mid-shift and scheduled runs were skipped.</p></div>
+            <div class="insight reveal"><span class="mono">02</span><h3 class="h-4">Worn brushes weren't replaced.</h3><p>Parts wore out until the robot cleaned badly or stopped.</p></div>
+            <div class="insight reveal"><span class="mono">03</span><h3 class="h-4">Overdue areas stayed dirty.</h3><p>Nobody could see which areas had gone uncleaned the longest.</p></div>
+            <div class="insight reveal"><span class="mono">My reframe</span><h3 class="h-4">Turn each job into a quest the whole crew shares.</h3><p>Caring for the robots becomes visible and rewarded, instead of invisible extra work.</p></div>
+          </div>
+        </section>
+
+        <section class="chapter" id="users">
+          <span class="mono">Users</span>
+          <h2 class="split">Three people, three very different days.</h2>
+          <div class="insights">
+            <div class="insight reveal"><span class="mono">Cleaning crew</span><h3 class="h-4">On a phone mid-shift, sometimes in gloves.</h3><p>Many prefer Hindi and don't read much. They need to know which robot needs help, right now, in one tap.</p></div>
+            <div class="insight reveal"><span class="mono">Site manager</span><h3 class="h-4">Responsible for every site at once.</h3><p>Needs site health, missed runs, supplies, service and a report they can send to their client.</p></div>
+            <div class="insight reveal"><span class="mono">Service engineer</span><h3 class="h-4">Visits sites to fix robots.</h3><p>Needs a job list, diagnostics, parts used and photo proof of the fix.</p></div>
+          </div>
+        </section>
+
+        <section class="chapter" id="principles">
+          <span class="mono">Design principles</span>
+          <h2 class="split">Eight rules, applied on every screen.</h2>
+          <div class="insights">
+            <div class="insight reveal"><span class="mono">Team over individual</span><h3 class="h-4">Nobody is ranked against a colleague.</h3><p>Streaks and quests belong to the whole crew.</p></div>
+            <div class="insight reveal"><span class="mono">Rewards follow real work</span><h3 class="h-4">Every quest is an actual task.</h3><p>Dock a low robot, clean an overdue area, replace a worn part.</p></div>
+            <div class="insight reveal"><span class="mono">One focal point</span><h3 class="h-4">What needs attention comes first and largest.</h3><p>Everything else waits its turn.</p></div>
+            <div class="insight reveal"><span class="mono">Progressive disclosure</span><h3 class="h-4">Extra detail sits behind "More details".</h3><p>The first screen stays simple.</p></div>
+            <div class="insight reveal"><span class="mono">Words, not numbers</span><h3 class="h-4">"Battery empty", not "2%".</h3><p>Each word comes with a level bar.</p></div>
+            <div class="insight reveal"><span class="mono">Inclusive by default</span><h3 class="h-4">Built in from the start.</h3><p>Hindi, read-aloud, glove mode, large text, high contrast and 44 pt touch targets.</p></div>
+            <div class="insight reveal"><span class="mono">Calm and consistent</span><h3 class="h-4">One type family, one icon style.</h3><p>Midnight blue, so alerts in red and amber stand out.</p></div>
+            <div class="insight reveal"><span class="mono">Short motion</span><h3 class="h-4">150–250 ms, and only when it helps.</h3><p>Switched off when the phone asks for reduced motion.</p></div>
+          </div>
+        </section>
+
+        <section class="chapter" id="game">
+          <span class="mono">Gamification</span>
+          <h2 class="split">Spot it, fix it, earn it, keep the streak.</h2>
+          <ol class="kl-loop reveal">
+            <li><span class="mono">01</span><b>Spot</b><small>An alert or a quest</small></li>
+            <li><span class="mono">02</span><b>Act</b><small>Dock, fix or book a clean</small></li>
+            <li><span class="mono">03</span><b>Reward</b><small>Points, a badge, confetti</small></li>
+            <li><span class="mono">04</span><b>Progress</b><small>The streak and crew level grow</small></li>
+          </ol>
+          <div class="prose reveal">
+            <p>The loop is built for shift work. <strong>Close goals motivate</strong>: "9 more days to the 30-day medal" stays in view. <strong>Unfinished sets pull people back</strong>: a quest bar at 1 of 4 nudges the crew to finish. And there are <strong>no losers</strong>: points are earned together, never ranked person by person. Rewards always come <em>after</em> the work, never as a gate before it.</p>
+          </div>
+          <figure class="fig reveal">
+            <div class="kl-phones">
+              <img src="../assets/img/kleeno-home.webp" alt="Crew home: two robots need help, a 21-day team streak and today's team tasks" loading="lazy" width="780" height="1688">
+              <img src="../assets/img/kleeno-robots.webp" alt="Robots list with levels, hearts to adopt a robot and plain-word statuses" loading="lazy" width="780" height="1688">
+              <img src="../assets/img/kleeno-robot.webp" alt="Robot profile for Sparky: a 'needs rest' mood, levels in words and fixes that earn points" loading="lazy" width="780" height="1688">
+              <img src="../assets/img/kleeno-map.webp" alt="Floor map where areas look foggier the longer they go uncleaned" loading="lazy" width="780" height="1688">
+            </div>
+            <figcaption><span class="mono">Fig. 1</span>Team streak and quests on Home · robot levels and hearts · robot moods · "dirt fog" on the map</figcaption>
+          </figure>
+          <h3 class="reveal">Ten mechanics, each tied to a real job</h3>
+          <figure class="fig reveal">
+            <div class="table-scroll datatable-wrap">
+              <table class="datatable">
+                <thead><tr><th scope="col">Mechanic</th><th scope="col">What the crew sees</th><th scope="col">Behaviour it encourages</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Crew streak</th><td>"21 clean days in a row · 9 more days to the 30-day medal" on Home</td><td>No skipped runs</td></tr>
+                  <tr><th scope="row">Team tasks + points</th><td>Four daily quests, like "Clean the HR room +50". One tap opens the fix.</td><td>Doing the jobs that keep robots healthy</td></tr>
+                  <tr><th scope="row">Crew level</th><td>"Team level 7" with a progress bar, filled by quest points</td><td>Long-term engagement</td></tr>
+                  <tr><th scope="row">Badges</th><td>Perfect week, Rescuer, Fog buster, Caretaker, 100 runs. Locked badges say how to earn them.</td><td>Trying every kind of care task</td></tr>
+                  <tr><th scope="row">Celebrations</th><td>Confetti and a vibration when all quests are done</td><td>A memorable high point</td></tr>
+                  <tr><th scope="row">Robot levels</th><td>Rookie to Master in seven ranks, earned through runs and part swaps</td><td>Regular runs and timely maintenance</td></tr>
+                  <tr><th scope="row">Adopt a robot</th><td>Tap the heart to make a robot "Yours" and get its alerts</td><td>Ownership of one machine</td></tr>
+                  <tr><th scope="row">Robot moods</th><td>Happy, tired (worn part), sleepy (low battery), asleep (offline)</td><td>Noticing problems at a glance</td></tr>
+                  <tr><th scope="row">Robot of the week</th><td>A star for the most reliable robot</td><td>Celebrating reliability, not ranking people</td></tr>
+                  <tr><th scope="row">Dirt fog</th><td>Areas look foggier on the map the longer they go uncleaned. Booking a clean clears it.</td><td>Spotting neglected areas</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </figure>
+        </section>
+
+        <section class="chapter" id="system">
+          <span class="mono">System flow</span>
+          <h2 class="split">One sign-in, routed by role.</h2>
+          <figure class="fig reveal">
+            <div class="table-scroll datatable-wrap">
+              <table class="datatable">
+                <thead><tr><th scope="col">Role</th><th scope="col">Lands on</th><th scope="col">What they get</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Crew</th><td>Home</td><td>Help cards, streak and quests · robots and fault fixes · scheduling with a live map · shift handover and spill reports</td></tr>
+                  <tr><th scope="row">Site manager</th><td>Dashboard</td><td>Site health and what needs attention · reports for clients · supplies and reordering · service visits · team roles and activity log · no-clean times</td></tr>
+                  <tr><th scope="row">Engineer</th><td>Service jobs</td><td>Accept a job, log parts, add a photo and mark it fixed · fleet diagnostics · visits booked by managers</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <figcaption><span class="mono">Fig. 2</span>A new company first runs a 4-step setup: site, floors, robots, then crew and alerts</figcaption>
+          </figure>
+          <h3 class="reveal">When a robot gets stuck</h3>
+          <div class="insights">
+            <div class="insight reveal"><span class="mono">Crew</span><h3 class="h-4">"Sparky needs help."</h3><p>Fix it in 3 steps with a picture and a short video, then tap "I'm on it". The alert clears and the crew earns points.</p></div>
+            <div class="insight reveal"><span class="mono">Manager</span><h3 class="h-4">Only alerted if nobody responds.</h3><p>No answer in 8 minutes alerts the manager; after 28 minutes the next shift lead is called.</p></div>
+            <div class="insight reveal"><span class="mono">Engineer</span><h3 class="h-4">Called in when the crew can't fix it.</h3><p>"Call support" opens a job. Marking it fixed, with a photo, clears the crew's alert.</p></div>
+          </div>
+          <div class="prose reveal">
+            <p>The key design decision: tapping <strong>"I'm on it" stops the escalation</strong>, so managers are only interrupted when nobody has picked a problem up.</p>
+          </div>
+        </section>
+
+        <section class="chapter" id="flows">
+          <span class="mono">Key flows</span>
+          <h2 class="split">Fixing a robot, and booking a clean.</h2>
+          <figure class="fig reveal">
+            <div class="kl-phones">
+              <img src="../assets/img/kleeno-home.webp" alt="Step 1: Home shows which robots need help" loading="lazy" width="780" height="1688">
+              <img src="../assets/img/kleeno-fault.webp" alt="Step 2: what's wrong with Sparky, shown with a picture and a clip" loading="lazy" width="780" height="1688">
+              <img src="../assets/img/kleeno-faultvideo.webp" alt="Step 3: a how-to video and three steps to tick off" loading="lazy" width="780" height="1688">
+              <img src="../assets/img/kleeno-engjob.webp" alt="Step 4: if needed, an engineer job with parts and photo proof" loading="lazy" width="780" height="1688">
+            </div>
+            <figcaption><span class="mono">Fig. 3</span>Fixing a robot: who needs help → what's wrong → follow the video → engineer job if needed</figcaption>
+          </figure>
+          <figure class="fig reveal">
+            <div class="kl-phones">
+              <img src="../assets/img/kleeno-step1.webp" alt="New schedule step 1: pick a robot, with its battery warning" loading="lazy" width="780" height="1688">
+              <img src="../assets/img/kleeno-step2.webp" alt="New schedule step 2: pick the area on the floor map and a start point" loading="lazy" width="780" height="1688">
+              <img src="../assets/img/kleeno-step3.webp" alt="New schedule step 3: pick a free time slot, repeat days and cleaning mode" loading="lazy" width="780" height="1688">
+              <img src="../assets/img/kleeno-step4.webp" alt="New schedule step 4: check and save, with a battery warning before saving" loading="lazy" width="780" height="1688">
+            </div>
+            <figcaption><span class="mono">Fig. 4</span>Booking a clean in 4 steps: robot, area, time, review. Busy slots and blocked hours are hidden, problems show before Save, and saving can be undone.</figcaption>
+          </figure>
+          <div class="insights">
+            <div class="insight reveal"><span class="mono">Report a spill</span><h3 class="h-4">Pick where and what.</h3><p>A free robot is sent and shown on the live map; if none is free, a person is flagged.</p></div>
+            <div class="insight reveal"><span class="mono">Shift handover</span><h3 class="h-4">The night lead leaves a note.</h3><p>The day crew sees an unread dot until they mark it read.</p></div>
+            <div class="insight reveal"><span class="mono">No signal</span><h3 class="h-4">Changes wait on the phone.</h3><p>They sync when signal returns, with a banner saying how many are waiting.</p></div>
+          </div>
+          <figure class="fig reveal">
+            <div class="kl-phones">
+              <img src="../assets/img/kleeno-spill.webp" alt="Report a spill: pick the floor, area and type of mess" loading="lazy" width="780" height="1688">
+              <img src="../assets/img/kleeno-handover.webp" alt="Night shift handover note with an unread dot" loading="lazy" width="780" height="1688">
+              <img src="../assets/img/kleeno-offline.webp" alt="No signal banner: two changes saved on the phone" loading="lazy" width="780" height="1688">
+              <img src="../assets/img/kleeno-manager.webp" alt="Manager dashboard: site health across three sites" loading="lazy" width="780" height="1688">
+            </div>
+            <figcaption><span class="mono">Fig. 5</span>Spill report · shift handover · offline queue · the manager's site overview</figcaption>
+          </figure>
+        </section>
+
+        <section class="chapter" id="inclusion">
+          <span class="mono">Inclusion</span>
+          <h2 class="split">Usable by every worker on the crew.</h2>
+          <figure class="fig reveal">
+            <div class="kl-phones kl-phones--3">
+              <img src="../assets/img/kleeno-hindi.webp" alt="Crew home fully in Hindi" loading="lazy" width="780" height="1688">
+              <img src="../assets/img/kleeno-glove.webp" alt="Glove mode: bigger buttons and large text" loading="lazy" width="780" height="1688">
+              <img src="../assets/img/kleeno-allgood.webp" alt="Simple home when every robot is working: nothing to do right now" loading="lazy" width="780" height="1688">
+            </div>
+            <figcaption><span class="mono">Fig. 6</span>Every screen in Hindi · glove mode · the calm "all good" state</figcaption>
+          </figure>
+          <figure class="fig reveal">
+            <div class="table-scroll datatable-wrap">
+              <table class="datatable">
+                <thead><tr><th scope="col">Feature</th><th scope="col">What it does</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Simple mode</th><td>On by default for crew: big status cards, one big action, picture tiles. Can be switched off in Profile.</td></tr>
+                  <tr><th scope="row">Words, not percentages</th><td>Full, Half, Low or Empty with a level bar; parts read Good, Worn or Change.</td></tr>
+                  <tr><th scope="row">Listen</th><td>Reads the screen aloud in Hindi or English.</td></tr>
+                  <tr><th scope="row">Hindi</th><td>Every screen, including robot names. Only emails, serial numbers and job codes stay in Latin letters.</td></tr>
+                  <tr><th scope="row">Glove mode</th><td>Bigger buttons, large text, high contrast and 44 pt minimum targets.</td></tr>
+                  <tr><th scope="row">Not colour alone</th><td>Every status has an icon and a word as well as a colour.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </figure>
+        </section>
+
+        <section class="chapter" id="next">
+          <span class="mono">What's next</span>
+          <h2 class="split">From prototype to pilot.</h2>
+          <div class="prose reveal">
+            <p>This is a prototype with demo data, and it hasn't been tested with crews yet. If it went to a pilot, these are the questions I'd measure:</p>
+          </div>
+          <figure class="fig reveal">
+            <div class="table-scroll datatable-wrap">
+              <table class="datatable">
+                <thead><tr><th scope="col">Measure</th><th scope="col">The question it answers</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Quests completed per day</th><td>Do crews act on quests?</td></tr>
+                  <tr><th scope="row">Streak length</th><td>Are runs still being skipped?</td></tr>
+                  <tr><th scope="row">Alert to "I'm on it"</th><td>Do stuck robots get help faster?</td></tr>
+                  <tr><th scope="row">Low robots docked in time</th><td>Do moods and the Rescuer badge work?</td></tr>
+                  <tr><th scope="row">Parts replaced before failure</th><td>Do robot levels drive maintenance?</td></tr>
+                  <tr><th scope="row">Missed runs per week</th><td>The result the client cares about</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </figure>
+          <div class="prose reveal">
+            <p><strong>Usability-test with crews in Hindi</strong>, including in gloves. <strong>Test read-aloud on real phones</strong>, since some Android phones don't have a Hindi voice. And watch for the risk in any gamified tool: that points start to feel like surveillance rather than a team win.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <a class="next next--totsecure" href="totsecure.html" data-cursor="Next">
+      <div class="wrap"><span class="mono">Next case study · 04</span><br><span class="next__title">Totsecure →</span></div>
+    </a>
+  </main>
+
+  <script src="../assets/js/main.min.js?v=20261213x"></script>
+</body>
+</html>
