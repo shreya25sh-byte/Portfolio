@@ -2,6 +2,8 @@
 
 A mobile app concept for facility crews and managers who run a fleet of cleaning robots. It is a personal design project; Kleeno is a fictional company.
 
+> A minimal redesign of this app is in [minimal/](minimal/README.md).
+
 ## The problem
 
 Cleaning crews are often on their feet, mid-shift, sometimes wearing gloves, and many prefer Hindi or have limited reading confidence. Robot software is usually built for engineers. Kleeno puts the next thing a person should do first, in plain words.
