@@ -299,6 +299,18 @@ button:focus-visible,input:focus-visible{outline:3px solid #111111!important}
 .scroll button.eztile,.scroll button.eztile[style]{background:#ffffff!important;background-image:none!important;border:1px solid var(--line)!important;color:#111111!important;border-radius:16px!important;box-shadow:none!important}
 .scroll button.eztile [style*="width: 44px"][style*="border-radius"]{background:#f3f3f3!important}
 html body button[style*="background: rgb(31, 97, 73)"][style]{background:#111111!important;background-image:none!important;box-shadow:none!important}
+/* ===== Kleeno Minimal · playful layer: fewer words, soft colour blocks ===== */
+[data-trim]{display:none!important}
+.scroll button.eztile:nth-child(4n+1),.scroll button.eztile:nth-child(4n+1)[style]{background:#e2f6ec!important;border-color:transparent!important}
+.scroll button.eztile:nth-child(4n+2),.scroll button.eztile:nth-child(4n+2)[style]{background:#e3efff!important;border-color:transparent!important}
+.scroll button.eztile:nth-child(4n+3),.scroll button.eztile:nth-child(4n+3)[style]{background:#fff1cc!important;border-color:transparent!important}
+.scroll button.eztile:nth-child(4n+4),.scroll button.eztile:nth-child(4n+4)[style]{background:#ffe4df!important;border-color:transparent!important}
+.scroll button.eztile [style*="width: 44px"][style*="border-radius"]{background:#ffffff!important;border-radius:50%!important}
+.scroll button.eztile{border-radius:22px!important}
+.hero,.hero[style]{background:#5b3fe0!important;border-radius:24px!important}
+.hdr button[style*="border: 1px solid rgb(207, 216, 220)"],.hdr button[style*="rgba(255, 255, 255"]{background:#efeaff!important;color:#2d1f7a!important}
+nav.mainnav>button[aria-current=page]::after{background:#ff6a55!important;height:3px!important;border-radius:3px!important}
+.scroll [style*="border: 1px solid rgb(230, 232, 235)"]{border-radius:20px!important}
 </style>
 </helmet>
 <div lang="{{langCode}}" data-contrast="{{contrast}}" data-glove="{{gloveAttr}}" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #ffffff; font-family: Epilogue, 'Noto Sans Devanagari', system-ui, sans-serif; color: #3b3f45; overflow: hidden">
@@ -503,7 +515,7 @@ html body button[style*="background: rgb(31, 97, 73)"][style]{background:#111111
       </div></sc-if>
       <sc-if value="{{LG.company}}" hint-placeholder-val="{{ false }}"><span style="display: flex; align-items: center; gap: 10px; margin: 4px 0 20px; animation: enter .3s var(--ease-out, ease-out) both"><svg class="leaf" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Kleeno" style="flex: none; display: block; "><rect width="32" height="32" rx="9" fill="#abe2ce"></rect><path d="M9.5 23V12.5a3.25 3.25 0 0 1 6.5 0v7a3.25 3.25 0 0 0 6.5 0V9" fill="none" stroke="#152922" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="22.5" cy="9" r="2.6" fill="#ffffff"></circle></svg><span style="font: 800 24px Epilogue, Noto Sans Devanagari, sans-serif; letter-spacing: -.02em; color: #ffffff">Kleeno</span></span></sc-if>
       <span style="font-size: 28px; line-height: 1.15; font-weight: 700; color: #1f2328; letter-spacing: -.02em">{{LG.title}}</span>
-      <span style="font-size: 14px; color: #5b6168">{{LG.sub}}</span>
+      <span data-trim="1" style="font-size: 14px; color: #5b6168">{{LG.sub}}</span>
     </div>
   </sc-if>
   <sc-if value="{{isProfile}}" hint-placeholder-val="{{ false }}">
@@ -528,9 +540,9 @@ html body button[style*="background: rgb(31, 97, 73)"][style]{background:#111111
   <sc-if value="{{isAdmin}}" hint-placeholder-val="{{ false }}">
     <div class="hdr" style="padding: 40px 12px 16px 20px;  display: flex; align-items: flex-end; gap: 8px"><span class="shim" aria-hidden="true"></span>
       <div style="flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0">
-        <span style="font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #62686f; color: #1b533e">{{A.managerView}}</span>
+        <span data-trim="1" style="font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #62686f; color: #1b533e">{{A.managerView}}</span>
         <span style="font-size: 28px; line-height: 1.15; font-weight: 700; color: #1f2328; letter-spacing: -.02em">{{A.overview}}</span>
-        <span style="font-size: 14px; color: #5b6168">{{A.adminSub}}</span>
+        <span data-trim="1" style="font-size: 14px; color: #5b6168">{{A.adminSub}}</span>
       </div>
     </div>
   </sc-if>
@@ -632,7 +644,7 @@ html body button[style*="background: rgb(31, 97, 73)"][style]{background:#111111
           <span style="font-size: 14px; color: #1f2328">{{lastTitle}} <span style="color: #5b6168">· 6:45 AM</span></span>
         </div>
       </div>
-      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-top: 8px"><span style="font-size: 14px; font-weight: 600; color: #1f2328">{{schedHead}}</span><span style="font-size: 12px; font-weight: 600; color: #62686f">{{schedHint}}</span></div>
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-top: 8px"><span style="font-size: 14px; font-weight: 600; color: #1f2328">{{schedHead}}</span><span data-trim="1" style="font-size: 12px; font-weight: 600; color: #62686f">{{schedHint}}</span></div>
       <div style="border: 1px solid #e6e8eb; border-radius: 16px; overflow: hidden; flex: none">
         <sc-for list="{{schedList}}" as="sl" hint-placeholder-count="5">
           <button onClick="{{sl.open}}" aria-label="{{sl.aria}}" style="{{sl.rowStyle}}"><span style="{{sl.dot}}"></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><b style="font-size: 15px; color: #1f2328; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{sl.title}}</b><span style="font-size: 13px; font-weight: 500; color: #5b6168; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{sl.sub}}</span></span><sc-if value="{{sl.hasTag}}" hint-placeholder-val="{{ false }}"><span style="{{sl.tagStyle}}">{{sl.tag}}</span></sc-if><span aria-hidden="true" style="font-size: 20px; color: #8a9097">›</span></button>
@@ -645,7 +657,7 @@ html body button[style*="background: rgb(31, 97, 73)"][style]{background:#111111
         <div role="tabpanel" style="display: flex; flex-direction: column; gap: 8px">
       <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
         <span style="font-size: 14px; font-weight: 600; color: #1f2328">{{L.mapTitle}}</span>
-        <span style="font-size: 12px; font-weight: 600; color: #62686f">{{coverSub}}</span>
+        <span data-trim="1" style="font-size: 12px; font-weight: 600; color: #62686f">{{coverSub}}</span>
       </div>
       <sc-if value="{{floorHas}}" hint-placeholder-val="{{ true }}"><div role="group" aria-label="{{floorAria}}" style="display: flex; gap: 8px; flex: none"><sc-for list="{{floors}}" as="fl" hint-placeholder-count="2"><button onClick="{{fl.pick}}" aria-pressed="{{fl.on}}" style="{{fl.style}}">{{fl.label}}</button></sc-for></div></sc-if>
       <div style="border: 1px solid #e6e8eb; border-radius: 20px; overflow: hidden; flex: none">
@@ -702,7 +714,7 @@ html body button[style*="background: rgb(31, 97, 73)"][style]{background:#111111
           </div>
         </sc-if>
         <span aria-hidden="true" style="{{pinStyle}}"><span style="{{pinIco}}"></span></span>
-        <span style="position: absolute; left: 8px; bottom: 8px; z-index: 4; pointer-events: none; font-size: 12px; font-weight: 600; color: #1f2328; background: rgba(255,255,255,.92); border-radius: 8px; padding: 4px 8px">{{mapHint}}</span>
+        <span data-trim="1" style="position: absolute; left: 8px; bottom: 8px; z-index: 4; pointer-events: none; font-size: 12px; font-weight: 600; color: #1f2328; background: rgba(255,255,255,.92); border-radius: 8px; padding: 4px 8px">{{mapHint}}</span>
       </div>
       <div role="group" aria-label="{{startHead}}" style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #62686f">{{startHead}}</span><div style="display: flex; gap: 8px"><sc-for list="{{starts}}" as="sp" hint-placeholder-count="2"><button onClick="{{sp.pick}}" aria-pressed="{{sp.on}}" style="{{sp.style}}"><span style="{{sp.ico}}"></span>{{sp.label}}</button></sc-for></div></div>
 
@@ -790,7 +802,7 @@ html body button[style*="background: rgb(31, 97, 73)"][style]{background:#111111
           </sc-for>
         </div>
       </div>
-      <span style="font-size: 12px; color: #5b6168; margin-top: -8px">{{slotHint}}</span>
+      <span data-trim="1" style="font-size: 12px; color: #5b6168; margin-top: -8px">{{slotHint}}</span>
       <div style="display: flex; flex-direction: column; gap: 8px">
         <span style="font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #62686f">{{L.repeat}}</span>
         <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
@@ -799,8 +811,8 @@ html body button[style*="background: rgb(31, 97, 73)"][style]{background:#111111
         <span style="font-size: 13px; font-weight: 600; color: #5b6168; margin-top: 4px">{{daysHead}}</span>
         <div role="group" aria-label="{{daysHead}}" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px"><sc-for list="{{days}}" as="dy" hint-placeholder-count="7"><button onClick="{{dy.pick}}" aria-pressed="{{dy.on}}" style="{{dy.style}}">{{dy.label}}</button></sc-for></div>
       </div>
-      <div role="group" aria-label="{{modeHead}}" style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #62686f">{{modeHead}}</span><div style="display: flex; gap: 8px"><sc-for list="{{modes}}" as="md" hint-placeholder-count="2"><button onClick="{{md.pick}}" aria-pressed="{{md.on}}" style="{{md.style}}">{{md.label}}</button></sc-for></div><span style="font-size: 13px; color: #5b6168">{{modeNote}}</span></div>
-      <div role="group" aria-label="{{notifyHead}}" style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #62686f">{{notifyHead}}</span><div style="display: flex; gap: 8px"><sc-for list="{{notifies}}" as="nt" hint-placeholder-count="4"><button onClick="{{nt.pick}}" aria-pressed="{{nt.on}}" style="{{nt.style}}">{{nt.label}}</button></sc-for></div><span style="font-size: 13px; color: #5b6168">{{notifyNote}}</span></div>
+      <div role="group" aria-label="{{modeHead}}" style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #62686f">{{modeHead}}</span><div style="display: flex; gap: 8px"><sc-for list="{{modes}}" as="md" hint-placeholder-count="2"><button onClick="{{md.pick}}" aria-pressed="{{md.on}}" style="{{md.style}}">{{md.label}}</button></sc-for></div><span data-trim="1" style="font-size: 13px; color: #5b6168">{{modeNote}}</span></div>
+      <div role="group" aria-label="{{notifyHead}}" style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #62686f">{{notifyHead}}</span><div style="display: flex; gap: 8px"><sc-for list="{{notifies}}" as="nt" hint-placeholder-count="4"><button onClick="{{nt.pick}}" aria-pressed="{{nt.on}}" style="{{nt.style}}">{{nt.label}}</button></sc-for></div><span data-trim="1" style="font-size: 13px; color: #5b6168">{{notifyNote}}</span></div>
       <div style="display: flex; flex-direction: column; gap: 4px; border-top: 1px solid #eef0f2; padding-top: 16px"><span style="font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #62686f">{{L.scheduleName}}</span><b style="font-size: 16px; font-weight: 600; color: #1f2328">{{autoName}}</b><span style="font-size: 12px; color: #62686f">{{L.namedAuto}}</span></div>
     </sc-if>
 
@@ -855,7 +867,7 @@ html body button[style*="background: rgb(31, 97, 73)"][style]{background:#111111
         <sc-if value="{{EZ.allOk}}" hint-placeholder-val="{{ false }}">
           <div data-say="{{EZ.okTitle}}" style="display: flex; align-items: center; gap: 14px; padding: 18px 16px; border-radius: 24px; background: linear-gradient(155deg, #d6f1e0 0%, #f2fbf5 70%); box-shadow: inset 0 0 0 1.5px #c3e8d0, 0 12px 26px -18px rgba(31,138,76,.6); flex: none">
             <span aria-hidden="true" style="width: 56px; height: 56px; border-radius: 99px; background: linear-gradient(180deg, #2ba560, #1a7a42); box-shadow: 0 0 0 4px rgba(31,138,76,.15), 0 8px 16px -8px #1f8a4c; flex: none; display: flex; align-items: center; justify-content: center"><span style="{{EZ.okIco}}"></span></span>
-            <div style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><b style="font-size: 20px; line-height: 1.2; color: #17512d">{{EZ.okTitle}}</b><span style="font-size: 15px; color: #17512d">{{EZ.okSub}}</span></div>
+            <div style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><b style="font-size: 20px; line-height: 1.2; color: #17512d">{{EZ.okTitle}}</b><span data-trim="1" style="font-size: 15px; color: #17512d">{{EZ.okSub}}</span></div>
           </div>
         </sc-if>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; flex: none">
@@ -901,7 +913,7 @@ html body button[style*="background: rgb(31, 97, 73)"][style]{background:#111111
         <div class="ring" role="img" aria-label="{{streakAria}}" style="{{streakRing}}"><div style="width: 68px; height: 68px; border-radius: 99px; background: #1b533e; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1"><b style="font-size: 26px; font-variant-numeric: tabular-nums">21</b><span style="font-size: 11px; font-weight: 600; opacity: .9">{{HB.days}}</span></div></div>
         <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
           <b style="font-size: 18px; line-height: 1.25">{{HB.streakTitle}}</b>
-          <span style="font-size: 14px; opacity: .92; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{HB.streakSub}}</span>
+          <span data-trim="1" style="font-size: 14px; opacity: .92; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{HB.streakSub}}</span>
           <div style="display: flex; align-items: center; gap: 8px; margin-top: 4px">
             <span style="font-size: 12px; font-weight: 700; white-space: nowrap">{{crewLevel}}</span>
             <div role="progressbar" aria-label="{{crewAria}}" aria-valuemin="0" aria-valuemax="500" aria-valuenow="{{crewNow}}" style="flex: 1; height: 6px; border-radius: 6px; background: rgba(255,255,255,.25); overflow: hidden"><div style="{{crewBar}}"></div></div>
@@ -910,7 +922,7 @@ html body button[style*="background: rgb(31, 97, 73)"][style]{background:#111111
       </div>
 
       <div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 8px"><span style="font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #62686f">{{HB.quests}}</span><span style="font-size: 12px; font-weight: 600; color: #62686f; font-variant-numeric: tabular-nums">{{questSum}}</span></div>
-      <span style="font-size: 14px; color: #5b6168; margin-top: -8px; flex: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{HB.questsWho}}</span>
+      <span data-trim="1" style="font-size: 14px; color: #5b6168; margin-top: -8px; flex: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{HB.questsWho}}</span>
       <div role="progressbar" aria-label="{{questAria}}" aria-valuemin="0" aria-valuemax="{{questTotal}}" aria-valuenow="{{questDone}}" style="height: 8px; border-radius: 8px; background: #e6e8eb; overflow: hidden; margin-top: -8px; flex: none"><div style="{{questBar}}"></div></div>
       <sc-if value="{{allQuestsDone}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 16px; background: #e3f6ea; color: #17512d; font-size: 14px; font-weight: 600">{{HB.allDone}}</div></sc-if>
       <div style="display: flex; flex-direction: column; gap: 8px">
@@ -919,7 +931,7 @@ html body button[style*="background: rgb(31, 97, 73)"][style]{background:#111111
             <span class="qico" aria-hidden="true" style="{{q.icon}}"><span style="{{q.glyph}}"></span></span>
             <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
               <b style="{{q.titleStyle}}">{{q.title}}</b>
-              <span style="font-size: 12px; color: #5b6168; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{q.sub}}</span>
+              <span data-trim="1" style="font-size: 12px; color: #5b6168; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{q.sub}}</span>
             </div>
             <sc-if value="{{q.open}}" hint-placeholder-val="{{ true }}"><button class="{{q.cls}}" onClick="{{q.go}}" aria-label="{{q.goAria}}" style="flex: none; min-height: 44px; padding: 0 12px; border: 0; border-radius: 14px; background: {{accent}}; color: #ffffff; font: 700 14px Epilogue, 'Noto Sans Devanagari', sans-serif; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1">{{q.goLabel}}<span style="font-size: 11px; font-weight: 600; opacity: .9">{{q.xp}}</span></button></sc-if>
             <sc-if value="{{q.done}}" hint-placeholder-val="{{ false }}"><span class="xpchip" style="flex: none; font-size: 12px; font-weight: 700; color: #17703d; background: #e3f6ea; border-radius: 99px; padding: 6px 10px">{{q.xp}}</span></sc-if>
@@ -941,7 +953,7 @@ html body button[style*="background: rgb(31, 97, 73)"][style]{background:#111111
       <span style="font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #62686f; margin-top: 8px">{{HB.mvp}}</span>
       <button onClick="{{mvpOpen}}" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 12px 16px; border: 2px solid #e6e8eb; border-radius: 20px; background: #ffffff; cursor: pointer; font-family: Epilogue, 'Noto Sans Devanagari', sans-serif; margin-bottom: 8px">
         <span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 16px; flex: none; background: #7b61d1; color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700">{{mvpInitial}}</span>
-        <span style="flex: 1; display: flex; flex-direction: column; gap: 2px; text-align: left"><b style="font-size: 16px; color: #1f2328">{{mvpName}} <span role="img" aria-label="Robot of the week" style="{{starIco}}; vertical-align: -2px"></span></b><span style="font-size: 14px; color: #5b6168; white-space: nowrap">{{HB.mvpSub}}</span></span>
+        <span style="flex: 1; display: flex; flex-direction: column; gap: 2px; text-align: left"><b style="font-size: 16px; color: #1f2328">{{mvpName}} <span role="img" aria-label="Robot of the week" style="{{starIco}}; vertical-align: -2px"></span></b><span data-trim="1" style="font-size: 14px; color: #5b6168; white-space: nowrap">{{HB.mvpSub}}</span></span>
         <span aria-hidden="true" style="font-size: 22px; color: #8a9097">›</span>
       </button>
     </sc-if>
@@ -1009,7 +1021,7 @@ html body button[style*="background: rgb(31, 97, 73)"][style]{background:#111111
               <sc-for list="{{AR.types}}" as="ty" hint-placeholder-count="3"><button type="button" onClick="{{ty.pick}}" aria-pressed="{{ty.pressed}}" style="{{ty.style}}">{{ty.label}}</button></sc-for>
             </div>
           </div>
-          <div style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="{{AR.swatch}}"></span><span style="font-size: 14px; color: #5b6168">{{AR.colourNote}}</span></div>
+          <div style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="{{AR.swatch}}"></span><span data-trim="1" style="font-size: 14px; color: #5b6168">{{AR.colourNote}}</span></div>
           <div style="display: flex; gap: 12px">
             <button type="button" onClick="{{AR.cancel}}" style="flex: 1; min-height: 48px; border: 1.5px solid #cfd8dc; border-radius: 16px; background: #ffffff; font: 600 16px Epilogue, 'Noto Sans Devanagari', sans-serif; color: #3b3f45; cursor: pointer">{{AR.T.cancel}}</button>
             <button type="submit" aria-busy="{{busyAdd}}" style="flex: 2; min-height: 48px; border: 0; border-radius: 16px; background: #1f6149; font: 700 16px Epilogue, 'Noto Sans Devanagari', sans-serif; color: #ffffff; cursor: pointer">{{AR.submitLabel}}</button>
@@ -1068,7 +1080,7 @@ html body button[style*="background: rgb(31, 97, 73)"][style]{background:#111111
         <div style="border-radius: 20px; overflow: hidden; background: #0d1512; color: #ffffff; flex: none">
           <div style="height: 150px; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 40%, #1f6149, #0d1512)"><svg viewBox="0 0 120 60" width="140" aria-hidden="true"><path d="M10 50 H110" stroke="#3daf85" stroke-width="3" stroke-dasharray="6 6" opacity=".6"></path><rect x="44" y="18" width="32" height="28" rx="8" fill="#ffffff"></rect><circle cx="60" cy="32" r="5" fill="#3daf85"></circle></svg></div>
           <div aria-hidden="true" style="height: 4px; background: rgba(255,255,255,.2)"><div style="height: 100%; background: #3daf85; animation: vbar linear both; {{VD.barDur}}"></div></div>
-          <div style="display: flex; align-items: center; gap: 12px; padding: 10px 12px"><span role="status" aria-live="polite" style="flex: 1; min-width: 0; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{VD.caption}}</span><button onClick="{{VD.stop}}" style="min-height: 44px; padding: 0 12px; border: 1px solid rgba(255,255,255,.4); border-radius: 12px; background: transparent; color: #ffffff; font: 600 14px Epilogue, 'Noto Sans Devanagari', sans-serif; cursor: pointer">{{VD.stopLabel}}</button></div>
+          <div style="display: flex; align-items: center; gap: 12px; padding: 10px 12px"><span data-trim="1" role="status" aria-live="polite" style="flex: 1; min-width: 0; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{VD.caption}}</span><button onClick="{{VD.stop}}" style="min-height: 44px; padding: 0 12px; border: 1px solid rgba(255,255,255,.4); border-radius: 12px; background: transparent; color: #ffffff; font: 600 14px Epilogue, 'Noto Sans Devanagari', sans-serif; cursor: pointer">{{VD.stopLabel}}</button></div>
         </div>
       </sc-if>
 
@@ -1269,7 +1281,7 @@ html body button[style*="background: rgb(31, 97, 73)"][style]{background:#111111
       <sc-if value="{{SU.s3}}" hint-placeholder-val="{{ false }}">
         <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #1f2328">{{SU.lcr}}<div style="display: flex; gap: 8px"><input value="{{SU.crewIn}}" onInput="{{SU.tcr}}" onKeyDown="{{SU.cKey}}" placeholder="{{SU.phCr}}" inputmode="email" style="{{SU.field}}"><button onClick="{{SU.addCrew}}" style="flex: none; min-height: 48px; padding: 0 16px; border: 0; border-radius: 14px; background: {{accent}}; color: #ffffff; font: 700 14px Epilogue, 'Noto Sans Devanagari', sans-serif; cursor: pointer; white-space: nowrap">{{SU.invite}}</button></div></label>
         <div role="group" aria-label="{{SU.roleAria}}" style="display: flex; gap: 8px"><sc-for list="{{SU.roles}}" as="x" hint-placeholder-count="2"><button onClick="{{x.pick}}" aria-pressed="{{x.on}}" style="{{x.style}}">{{x.label}}</button></sc-for></div>
-        <span style="font-size: 13px; color: #5b6168; line-height: 1.45; margin-top: -8px">{{SU.roleNote}}</span>
+        <span data-trim="1" style="font-size: 13px; color: #5b6168; line-height: 1.45; margin-top: -8px">{{SU.roleNote}}</span>
         <div style="border: 1px solid #e6e8eb; border-radius: 16px; overflow: hidden; background: #ffffff"><sc-for list="{{SU.crew}}" as="x" hint-placeholder-count="1"><div style="{{SU.row}}"><span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{x.name}}</span><span style="font-size: 12px; font-weight: 700; color: #1b533e; background: #edf7f3; padding: 4px 8px; border-radius: 99px">{{x.role}}</span><button onClick="{{x.rm}}" aria-label="{{x.aria}}" style="flex: none; width: 44px; height: 44px; border: 0; background: none; color: #8a9097; font-size: 22px; cursor: pointer">×</button></div></sc-for></div>
         <div role="group" aria-label="{{SU.escHead}}" style="display: flex; flex-direction: column; gap: 8px; border-top: 1px solid #eef0f2; padding-top: 16px"><span style="font-size: 14px; font-weight: 600; color: #1f2328">{{SU.escHead}}</span><div style="display: flex; gap: 8px"><sc-for list="{{SU.escs}}" as="x" hint-placeholder-count="3"><button onClick="{{x.pick}}" aria-pressed="{{x.on}}" style="{{x.style}}">{{x.label}}</button></sc-for></div></div>
       </sc-if>
@@ -1341,7 +1353,7 @@ html body button[style*="background: rgb(31, 97, 73)"][style]{background:#111111
           <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><b style="font-size: 15px; color: #1f2328; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{EZ.row.label}}</b><span style="font-size: 13px; color: #5b6168; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{EZ.row.sub}}</span></span>
           <button role="switch" aria-checked="{{EZ.on}}" aria-label="{{EZ.row.aria}}" onClick="{{EZ.row.pick}}" style="{{EZ.row.swStyle}}"><span aria-hidden="true" style="{{EZ.row.knob}}"></span></button>
         </div></sc-if>
-        <span style="font-size: 12px; color: #5b6168; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{PF.savedNote}}</span>
+        <span data-trim="1" style="font-size: 12px; color: #5b6168; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{PF.savedNote}}</span>
       </div>
       <span style="font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #62686f; margin-top: 8px">{{PF.demoHead}}</span>
       <div style="border: 1px solid #e6e8eb; border-radius: 20px; background: #ffffff; flex: none; display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 16px">
@@ -1435,7 +1447,7 @@ html body button[style*="background: rgb(31, 97, 73)"][style]{background:#111111
           <span style="flex: none; width: 88px; display: flex; flex-direction: column; gap: 4px; align-items: flex-end"><b style="font-size: 13px; color: #1f2328; white-space: nowrap; font-variant-numeric: tabular-nums">{{si.scoreLabel}}</b><span aria-hidden="true" style="width: 100%; height: 6px; border-radius: 4px; background: #eef0f2; overflow: hidden; display: block"><span style="{{si.bar}}; display: block"></span></span></span>
         </button></sc-for>
       </div>
-      <button onClick="{{newSite}}" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 12px 16px; border: 1.5px dashed #b8cac3; border-radius: 20px; background: #ffffff; cursor: pointer; text-align: left; font-family: Epilogue, 'Noto Sans Devanagari', sans-serif; margin-top: 8px"><span style="width: 40px; height: 40px; border-radius: 14px; background: #edf7f3; color: #1b533e; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; flex: none" aria-hidden="true">+</span><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><b style="font-size: 16px; color: #1f2328">{{newSiteHead}}</b><span style="font-size: 13px; color: #5b6168">{{newSiteSub}}</span></span></button>
+      <button onClick="{{newSite}}" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 12px 16px; border: 1.5px dashed #b8cac3; border-radius: 20px; background: #ffffff; cursor: pointer; text-align: left; font-family: Epilogue, 'Noto Sans Devanagari', sans-serif; margin-top: 8px"><span style="width: 40px; height: 40px; border-radius: 14px; background: #edf7f3; color: #1b533e; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; flex: none" aria-hidden="true">+</span><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><b style="font-size: 16px; color: #1f2328">{{newSiteHead}}</b><span data-trim="1" style="font-size: 13px; color: #5b6168">{{newSiteSub}}</span></span></button>
       <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
         <sc-for list="{{kpis}}" as="k" hint-placeholder-count="4">
           <div style="border: 1px solid #e6e8eb; border-radius: 20px; background: #ffffff; padding: 12px 16px; display: flex; flex-direction: column; gap: 4px">
@@ -1508,7 +1520,7 @@ html body button[style*="background: rgb(31, 97, 73)"][style]{background:#111111
           </div>
         </sc-for>
       </div>
-      <span style="font-size: 12px; color: #62686f; margin-top: -8px">{{MG.periodNote}}</span>
+      <span data-trim="1" style="font-size: 12px; color: #62686f; margin-top: -8px">{{MG.periodNote}}</span>
 
       <span style="font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #62686f; margin-top: 8px">{{MG.T.insights}}</span>
       <div style="border: 1px solid #e6e8eb; border-radius: 20px; background: #ffffff; flex: none; overflow: hidden">
@@ -1565,7 +1577,7 @@ html body button[style*="background: rgb(31, 97, 73)"][style]{background:#111111
 
       <span style="font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #62686f; margin-top: 8px">{{clientHead}}</span>
       <div style="border: 1px solid #e6e8eb; border-radius: 20px; background: #ffffff; flex: none; padding: 16px; display: flex; flex-direction: column; gap: 12px">
-        <span style="font-size: 14px; color: #3b3f45">{{clientSub}}</span>
+        <span data-trim="1" style="font-size: 14px; color: #3b3f45">{{clientSub}}</span>
         <sc-if value="{{clientNot}}" hint-placeholder-val="{{ true }}"><button onClick="{{clientMake}}" aria-busy="{{clientBusy}}" style="min-height: 44px; padding: 0 14px; border: 0; border-radius: 14px; background: {{accent}}; font: 700 14px Epilogue, 'Noto Sans Devanagari', sans-serif; color: #ffffff; cursor: pointer; white-space: nowrap; min-height: 48px; width: 100%">{{clientLabel}}</button></sc-if>
         <sc-if value="{{clientDone}}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 14px; background: #e3f6ea; color: #17512d; font-size: 14px; font-weight: 600">{{clientReady}}</div></sc-if>
       </div>
@@ -1578,7 +1590,7 @@ html body button[style*="background: rgb(31, 97, 73)"][style]{background:#111111
             <div style="display: flex; align-items: center; gap: 12px"><span aria-hidden="true" style="flex: 1; height: 8px; border-radius: 6px; background: #eef0f2; overflow: hidden; display: block"><span style="{{su.bar}}; display: block"></span></span><sc-if value="{{su.canOrder}}" hint-placeholder-val="{{ true }}"><button onClick="{{su.order}}" aria-label="{{su.aria}}" style="min-height: 44px; padding: 0 14px; border: 1.5px solid #cfd8dc; border-radius: 14px; background: #ffffff; font: 600 14px Epilogue, 'Noto Sans Devanagari', sans-serif; color: #1b533e; cursor: pointer; white-space: nowrap">{{su.orderLabel}}</button></sc-if></div>
           </div>
         </sc-for>
-        <span style="font-size: 13px; color: #5b6168">{{supNote}}</span>
+        <span data-trim="1" style="font-size: 13px; color: #5b6168">{{supNote}}</span>
       </sc-if>
       <sc-if value="{{MT.svc}}" hint-placeholder-val="{{ false }}">
         <button onClick="{{bookOpen}}" style="min-height: 44px; padding: 0 14px; border: 0; border-radius: 14px; background: {{accent}}; font: 700 14px Epilogue, 'Noto Sans Devanagari', sans-serif; color: #ffffff; cursor: pointer; white-space: nowrap; min-height: 52px; width: 100%; flex: none">{{bookLabel}}</button>
@@ -1608,7 +1620,7 @@ html body button[style*="background: rgb(31, 97, 73)"][style]{background:#111111
         <div style="border: 1px solid #e6e8eb; border-radius: 20px; background: #ffffff; flex: none; padding: 4px 16px">
           <sc-for list="{{team}}" as="m" hint-placeholder-count="4"><div style="display: flex; align-items: center; gap: 12px; min-height: 60px; border-bottom: 1px solid #eef0f2"><span style="flex: 1; min-width: 0; font-size: 14px; font-weight: 600; color: #1f2328; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{m.who}}</span><sc-if value="{{m.notMe}}" hint-placeholder-val="{{ true }}"><button onClick="{{m.toggle}}" aria-label="{{m.aria}}" style="{{m.roleStyle}}">{{m.role}}</button></sc-if><sc-if value="{{m.me}}" hint-placeholder-val="{{ false }}"><span style="flex: none; font-size: 13px; font-weight: 700; color: #5b6168; white-space: nowrap">{{m.meLabel}} · {{m.role}}</span></sc-if></div></sc-for>
         </div>
-        <span style="font-size: 13px; color: #5b6168">{{teamNote}}</span>
+        <span data-trim="1" style="font-size: 13px; color: #5b6168">{{teamNote}}</span>
         <span style="font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #62686f; margin-top: 8px">{{permHead}}</span>
         <div role="table" aria-label="{{permHead}}" style="border: 1px solid #e6e8eb; border-radius: 20px; background: #ffffff; flex: none; padding: 4px 16px">
           <div role="row" style="display: grid; grid-template-columns: 1fr 56px 64px; gap: 8px; align-items: center; min-height: 40px; border-bottom: 1px solid #eef0f2; font-size: 12px; font-weight: 700; color: #5b6168"><span role="columnheader"></span><sc-for list="{{permCols}}" as="pc" hint-placeholder-count="2"><span role="columnheader" style="text-align: center; white-space: nowrap">{{pc}}</span></sc-for></div>

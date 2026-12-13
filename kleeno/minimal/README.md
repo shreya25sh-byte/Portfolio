@@ -4,9 +4,10 @@ A third take on the [Kleeno](../README.md) concept: the same app and flows, rede
 
 ## The direction
 
-- **White space first:** white screens, black type, large bold page titles.
-- **Flat surfaces:** hairline borders instead of shadows, gradients and tinted cards.
-- **Black pill buttons:** one black main action per screen; the green brand colour is kept only as a quiet accent.
+- **Fewer words:** each screen keeps only what someone needs to act. Extra explanations and sub-lines are gone.
+- **White space first:** white screens, black type, large bold page titles, flat cards with thin borders.
+- **A little playful:** soft mint, sky, butter and blush tiles on the home screen, a violet card for the team streak, and a coral marker on the active tab.
+- **Black main buttons:** one black main action per screen.
 - **Colour means something:** red only for problems and urgent help, amber for warnings, green for done.
 - **Same inclusive features:** Hindi mode, larger text, high contrast, glove mode and reduced motion all still work.
 
