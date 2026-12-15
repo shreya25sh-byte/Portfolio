@@ -58,22 +58,31 @@ $$("[data-copy-email]").forEach((b) =>
   });
   let n = 0;
   try { n = +sessionStorage.getItem("sh-reader") || 0; } catch {}
+  const whenLoaded = (fn) => {
+    if (document.documentElement.classList.contains("is-loaded")) fn();
+    else new MutationObserver((_, o) => { if (document.documentElement.classList.contains("is-loaded")) { o.disconnect(); setTimeout(fn, 500); } })
+      .observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  };
+  // ask the counter, with one retry (free counters are sometimes slow to wake up)
+  const ask = (tries) => {
+    const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 8000);
+    return fetch(COUNTER, { signal: ctl.signal, cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((d) => { clearTimeout(tm); const v = Math.round(+d.value); return v > 0 ? v : Promise.reject("bad"); })
+      .catch((e) => (tries > 1 ? new Promise((res) => setTimeout(res, 1500)).then(() => ask(tries - 1)) : Promise.reject(e)));
+  };
   if (n) show(n);
   else if ($("[data-reader]")) {
-    const ctl = new AbortController(); setTimeout(() => ctl.abort(), 6000);
-    fetch(COUNTER, { signal: ctl.signal, cache: "no-store" })
-      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then((d) => {
-        const v = Math.round(+d.value);
-        if (!(v > 0)) return;
-        try { sessionStorage.setItem("sh-reader", String(v)); } catch {}
-        // on the first visit, wait for the loader to clear so the number stamps in where people can see it
-        const go = () => show(v);
-        if (document.documentElement.classList.contains("is-loaded")) go();
-        else new MutationObserver((_, o) => { if (document.documentElement.classList.contains("is-loaded")) { o.disconnect(); setTimeout(go, 500); } })
-          .observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    ask(2)
+      .then((v) => {
+        try { sessionStorage.setItem("sh-reader", String(v)); localStorage.setItem("sh-reader-last", String(v)); } catch {}
+        whenLoaded(() => show(v));   // on the first visit, the number stamps in once the loader clears
       })
-      .catch(() => {});
+      .catch(() => {
+        // counter unreachable (offline, or blocked by an ad/tracker blocker): a returning reader still sees their own number
+        let last = 0; try { last = +localStorage.getItem("sh-reader-last") || 0; } catch {}
+        if (last) whenLoaded(() => show(last));
+      });
   }
 }
 
@@ -1326,7 +1335,7 @@ if (jenga) {
     const io3 = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io3.disconnect();
-      import(new URL("assets/js/jenga3d.min.js?v=20261214o", document.baseURI).href)
+      import(new URL("assets/js/jenga3d.min.js?v=20261215a", document.baseURI).href)
         .then((m) => m.default(jenga, {
           CORE, FLUFF, say,
           onScore: (n) => (scoreEl.textContent = n),
