@@ -1335,7 +1335,7 @@ if (jenga) {
     const io3 = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io3.disconnect();
-      import(new URL("assets/js/jenga3d.min.js?v=20261223e", document.baseURI).href)
+      import(new URL("assets/js/jenga3d.min.js?v=20261223f", document.baseURI).href)
         .then((m) => m.default(jenga, {
           CORE, FLUFF, say,
           onScore: (n) => (scoreEl.textContent = n),
@@ -2277,7 +2277,6 @@ document.querySelectorAll("img[loading=lazy]").forEach((im) => {
     cv.className = "holiday-sky" + (o.cls ? " " + o.cls : ""); cv.setAttribute("aria-hidden", "true");
     host.prepend(cv);
     const ctx = cv.getContext("2d");
-    const FEST = ["#c8102e", "#1f7a4d", "#d9a63a"];
     const COL = 4, MAXH = o.maxH || 46, SPEED = o.speed || 1;
     let W = 0, H = 0, dpr = 1, pile = [], flakes = [], running = false, raf = 0, last = 0;
     const size = () => {
@@ -2287,46 +2286,64 @@ document.querySelectorAll("img[loading=lazy]").forEach((im) => {
       const old = pile; W = nw; H = nh; cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px"; cv.style.height = H + "px";
       pile = Array.from({ length: Math.ceil(W / COL) + 1 }, (_, i) => old[Math.round(i * (old.length - 1) / Math.max(1, Math.ceil(W / COL)))] || 0);
     };
+    // pre-rendered sprites: a soft round flake (feathered edge, faint cool rim so it reads on paper) and a fine six-armed crystal
+    const sprite = (sz, draw) => { const c = document.createElement("canvas"); c.width = c.height = sz; draw(c.getContext("2d"), sz / 2); return c; };
+    const SOFT = sprite(32, (g, h) => { const gr = g.createRadialGradient(h, h, 0, h, h, h);
+      gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(.45, "rgba(255,255,255,.95)"); gr.addColorStop(.7, "rgba(214,222,236,.55)"); gr.addColorStop(1, "rgba(214,222,236,0)");
+      g.fillStyle = gr; g.fillRect(0, 0, h * 2, h * 2); });
+    const CRYSTAL = sprite(64, (g, h) => { g.translate(h, h); g.lineCap = "round";
+      const arms = (col, lw) => { g.strokeStyle = col; g.lineWidth = lw; for (let k = 0; k < 6; k++) { g.save(); g.rotate(k * Math.PI / 3); g.beginPath();
+        g.moveTo(0, 0); g.lineTo(0, -26); g.moveTo(0, -11); g.lineTo(-6, -17); g.moveTo(0, -11); g.lineTo(6, -17); g.moveTo(0, -19); g.lineTo(-4, -23); g.moveTo(0, -19); g.lineTo(4, -23); g.stroke(); g.restore(); } };
+      arms("rgba(170,184,206,.55)", 5); arms("#fff", 2.6); });
+    // three depths: far = tiny, slow and faint; near = larger, faster and a few are crystals
     const flake = (y) => {
-      const fest = Math.random() < .16;
-      return { x: Math.random() * W, y: y ?? -10, r: fest ? 2.2 + Math.random() * 1.6 : 1.6 + Math.random() * 2.8, vy: (22 + Math.random() * 30) * SPEED, sw: Math.random() * 6.28, sp: .6 + Math.random() * 1.2, c: fest ? FEST[(Math.random() * 3) | 0] : null, rot: Math.random() * 6.28 };
+      const z = Math.random(), depth = z < .55 ? 0 : z < .88 ? 1 : 2;
+      const r = [.7 + Math.random() * .7, 1.3 + Math.random() * .9, 2.2 + Math.random() * 1.4][depth];
+      return { x: Math.random() * W, y: y ?? -8, r, depth, a: [.55, .8, .95][depth], vy: (10 + r * 9 + Math.random() * 6) * SPEED, sw: Math.random() * 6.28, sp: .4 + Math.random() * .9, amp: 6 + r * 5,
+        crystal: depth === 2 && Math.random() < .45, rot: Math.random() * 6.28, vr: (Math.random() - .5) * .8, c: null };
     };
+    let wind = 0, wt = Math.random() * 100;
     const drawPile = () => {
       if (!pile.length) return;
+      const top = H - Math.max(...pile) - 4;
       ctx.beginPath(); ctx.moveTo(0, H);
       for (let i = 0; i < pile.length; i++) ctx.lineTo(i * COL, H - pile[i]);
       ctx.lineTo(W, H); ctx.closePath();
-      ctx.shadowColor = "rgba(17,17,17,.14)"; ctx.shadowBlur = 10; ctx.shadowOffsetY = -2;
-      ctx.fillStyle = "#fffefb"; ctx.fill(); ctx.shadowColor = "transparent";
-      ctx.strokeStyle = "rgba(17,17,17,.08)"; ctx.lineWidth = 1; ctx.beginPath();
-      for (let i = 0; i < pile.length; i++) (i ? ctx.lineTo : ctx.moveTo).call(ctx, i * COL, H - pile[i]);
-      ctx.stroke();
+      const gr = ctx.createLinearGradient(0, top, 0, H); gr.addColorStop(0, "#ffffff"); gr.addColorStop(.5, "#fbfcfe"); gr.addColorStop(1, "#eef2f8");
+      ctx.shadowColor = "rgba(120,135,160,.22)"; ctx.shadowBlur = 8; ctx.shadowOffsetY = -1; ctx.fillStyle = gr; ctx.fill(); ctx.shadowColor = "transparent"; ctx.shadowOffsetY = 0;
+      // a few glints on the surface
+      ctx.fillStyle = "rgba(255,255,255,.95)";
+      for (let i = 3; i < pile.length; i += 7) { if ((i * 37) % 5 > 1) continue; ctx.globalAlpha = .5 + .5 * Math.sin(wt * 1.7 + i); ctx.fillRect(i * COL, H - pile[i] + 2 + (i % 3), 1.2, 1.2); }
+      ctx.globalAlpha = 1;
     };
+
     const land = (f) => {
       const i = Math.max(0, Math.min(pile.length - 1, Math.round(f.x / COL)));
-      if (f.c) return;   // confetti melts into the snow
-      const add = f.r * .55;
+      const add = f.r * .3;
       for (let k = -2; k <= 2; k++) { const j = i + k; if (pile[j] !== undefined) pile[j] = Math.min(MAXH, pile[j] + add * (1 - Math.abs(k) * .3)); }
       for (let j = 1; j < pile.length - 1; j++) pile[j] = pile[j] * .9 + (pile[j - 1] + pile[j + 1]) * .05;   // soft drift shape
     };
     const frame = (t) => {
       const dt = Math.min(.05, (t - (last || t)) / 1000); last = t;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+      wt += dt; wind = Math.sin(wt * .23) * 9 + Math.sin(wt * .61) * 4;   // slow, gusty breeze
       for (const f of flakes) {
-        f.sw += dt * f.sp; f.y += f.vy * dt; f.x += Math.sin(f.sw) * 14 * dt; f.rot += dt;
+        f.sw += dt * f.sp; f.y += f.vy * dt; f.x += (Math.sin(f.sw) * f.amp * .9 + wind * (.4 + f.depth * .3)) * dt; f.rot += f.vr * dt;
+        if (f.x < -10) f.x += W + 20; else if (f.x > W + 10) f.x -= W + 20;
         const ground = H - (pile[Math.max(0, Math.min(pile.length - 1, Math.round(f.x / COL)))] || 0);
         if (f.y >= ground - f.r) { land(f); Object.assign(f, flake()); continue; }
-        if (f.c) { ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(f.rot); ctx.fillStyle = f.c; ctx.globalAlpha = .85; ctx.fillRect(-f.r, -f.r * .6, f.r * 2, f.r * 1.2); ctx.restore(); }
-        else { ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fillStyle = "#fff"; ctx.globalAlpha = .95; ctx.shadowColor = "rgba(17,17,17,.22)"; ctx.shadowBlur = 3; ctx.fill(); ctx.shadowColor = "transparent"; }
-        ctx.globalAlpha = 1;
+        ctx.globalAlpha = f.a;
+        if (f.crystal) { const s2 = f.r * 3.4; ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(f.rot); ctx.drawImage(CRYSTAL, -s2, -s2, s2 * 2, s2 * 2); ctx.restore(); }
+        else { const s2 = f.r * 2.2; ctx.drawImage(SOFT, f.x - s2, f.y - s2, s2 * 2, s2 * 2); }
       }
+      ctx.globalAlpha = 1;
       drawPile();
       if (running && cv.isConnected) raf = requestAnimationFrame(frame);
     };
     size();
     if (reduced) { pile = pile.map((_, i) => 14 + Math.sin(i / 9) * 5 + Math.sin(i / 23) * 6); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); drawPile(); return; }
     pile = pile.map((_, i) => (o.base || 6) + Math.sin(i / 11) * (o.base ? 5 : 2.5) + Math.sin(i / 29) * (o.base ? 6 : 0));   // a first layer so the drift reads straight away
-    flakes = Array.from({ length: Math.round(Math.min(o.max || 90, W / (o.gap || 16))) }, () => flake(Math.random() * H));
+    flakes = Array.from({ length: Math.round(Math.min(o.max || 170, W / (o.gap || 8))) }, () => flake(Math.random() * H));
     addEventListener("resize", () => { size(); });
     new IntersectionObserver(([e]) => {
       if (e.isIntersecting && !running) { running = true; last = 0; raf = requestAnimationFrame(frame); }
@@ -2335,5 +2352,5 @@ document.querySelectorAll("img[loading=lazy]").forEach((im) => {
   }
   // the hero gets a slow drift that builds while you read; the first-visit loader gets a quicker fall onto a drift that's already there
   const hero = $(".hero"); if (hero) holidaySnow(hero);
-  const ld = $(".loader"); if (ld && ld.isConnected) holidaySnow(ld, { base: 22, maxH: 70, speed: 2.2, gap: 12, max: 140, cls: "holiday-sky--loader" });
+  const ld = $(".loader"); if (ld && ld.isConnected) holidaySnow(ld, { base: 22, maxH: 70, speed: 2.2, gap: 6, max: 220, cls: "holiday-sky--loader" });
 })();
