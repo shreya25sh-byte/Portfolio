@@ -5397,11 +5397,21 @@ ul.work .work__item:hover .work__cta:not(#_):not(#__) { background: #fff !import
 .holiday-sky { position: absolute; left: 0; top: 0; pointer-events: none; z-index: -1; }
 
 .is-festive .hero .wrap { position: relative; }
-.holiday-greet { position: absolute; left: 50%; top: calc(100% + 14px); transform: translateX(-50%); white-space: nowrap; margin: 0; grid-column: 1 / -1; grid-row: 1; text-transform: uppercase; padding: 6px 14px 7px; border-radius: 999px; font: 500 12px/1.2 var(--f-mono, "Geist Mono", monospace); letter-spacing: .08em; border: 1px solid currentColor; box-shadow: 0 6px 16px rgba(17,17,17,.08); z-index: 2; }
-.holiday-greet b { font-weight: 600; }
-.holiday-greet em { font-style: normal; opacity: .75; }
-.holiday-greet--xmas { color: #c8102e; background: #fff7f5; }
-.holiday-greet--xmas span { color: #1f7a4d; }
-.holiday-greet--newyear { color: #111; background: #fbf1d4; }
-.holiday-greet--newyear span { color: #d9a63a; }
-@media (max-width: 900px) { .holiday-greet { position: static; transform: none; justify-self: center; display: table; margin: 12px auto 0; grid-row: auto; font-size: 11px; white-space: normal; text-align: center; } }
+.bunting { position: absolute; left: 50%; transform: translateX(-50%); grid-column: 1 / -1; grid-row: 1; pointer-events: none; z-index: 2; }
+.bunting svg { position: absolute; inset: 0; overflow: visible; }
+.bunting .bl { fill: #ffd98a; filter: drop-shadow(0 0 3px rgba(255,190,80,.95)) drop-shadow(0 0 8px rgba(255,170,60,.55)); animation: twinkle 2.4s ease-in-out infinite; }
+.bunting .bl:nth-of-type(3n) { fill: #ffe9b8; }
+.bunting .bf { position: absolute; transform-origin: 50% 0; transform: rotate(var(--r)); animation: swayFlag 5.5s ease-in-out infinite;
+  background: linear-gradient(170deg, #f3e6c8, #e6d3a8); clip-path: polygon(0 0, 100% 0, 100% 78%, 50% 100%, 0 78%);
+  display: grid; place-items: center; box-shadow: inset 0 0 0 1px rgba(110,80,40,.25); }
+.bunting .bf::before { content: ""; position: absolute; top: 3px; left: 50%; width: 22%; height: 9%; margin-left: -11%; border-radius: 50%; background: #2f6b45; box-shadow: -4px 1px 0 -1px #3f8a5a, 4px 1px 0 -1px #3f8a5a, 0 3px 0 -1px #b3202f; opacity: .9; }
+.bunting .bf i { font: 400 1em/1 "PP Editorial New", Georgia, serif; font-style: normal; color: #8e1b24; margin-top: 12%; text-shadow: 0 1px 0 rgba(255,255,255,.4); }
+.bunting--ny .bf { background: linear-gradient(170deg, #1d1d24, #111); box-shadow: inset 0 0 0 1px rgba(217,166,58,.5); }
+.bunting--ny .bf i { color: #e3b448; text-shadow: none; }
+.bunting--ny .bf::before { background: #e3b448; box-shadow: none; width: 10%; margin-left: -5%; }
+@keyframes swayFlag { 0%, 100% { transform: rotate(calc(var(--r) - 3deg)); } 50% { transform: rotate(calc(var(--r) + 3deg)); } }
+@keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+@media (max-width: 900px) { .bunting { position: relative; left: auto; transform: none; justify-self: center; margin: 10px auto 0; grid-row: auto; } }
+@media (prefers-reduced-motion: reduce) { .bunting .bf, .bunting .bl { animation: none; } }
+.bunting--sm .bf::before { display: none; }
+.bunting--sm .bf i { margin-top: 0; }

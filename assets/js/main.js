@@ -1335,7 +1335,7 @@ if (jenga) {
     const io3 = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io3.disconnect();
-      import(new URL("assets/js/jenga3d.min.js?v=20261223d", document.baseURI).href)
+      import(new URL("assets/js/jenga3d.min.js?v=20261223e", document.baseURI).href)
         .then((m) => m.default(jenga, {
           CORE, FLUFF, say,
           onScore: (n) => (scoreEl.textContent = n),
@@ -2239,17 +2239,38 @@ document.querySelectorAll("img[loading=lazy]").forEach((im) => {
   const tp = $(".spin-badge textPath");
   if (tp) tp.textContent = "HAPPY HOLIDAYS · COFFEE'S ON ME · SAY HI ·";
   const badge = $(".spin-badge"); if (badge) badge.setAttribute("aria-label", "Happy holidays. Say hi. Go to contact");
-  // a small greeting ribbon under the masthead: Christmas until the 27th, New Year from the 31st to the 6th
-  const greet = m === 11 && day <= 27 ? ["xmas", "Merry Christmas", "from Issue 03"] : (m === 11 && day >= 31) || m === 0 ? ["newyear", "Happy New Year", m === 0 ? "hello, " + d.getFullYear() : "see you in " + (d.getFullYear() + 1)] : null;
+  // cozy bunting under the masthead: kraft-paper pennants on a twine swag, with a string of warm fairy lights.
+  // "Merry Christmas" until the 27th, "Happy New Year" from the 31st to the 6th.
+  const words = m === 11 && day <= 27 ? "MERRY CHRISTMAS" : (m === 11 && day >= 31) || m === 0 ? "HAPPY NEW YEAR" : null;
   const mastEl = $(".masthead");
-  if (greet && mastEl) {
-    const g = document.createElement("p");
-    g.className = "holiday-greet holiday-greet--" + greet[0];
-    g.innerHTML = `<span aria-hidden="true">✳</span>&nbsp;<b>${greet[1]}</b>&nbsp;·&nbsp;<em>${greet[2]}</em>`;
-    mastEl.after(g);
-    const place = () => { g.style.top = (mastEl.offsetTop + mastEl.offsetHeight + 14) + "px"; };
-    place(); addEventListener("resize", place);
+  if (words && mastEl) {
+    const bt = document.createElement("div");
+    bt.className = "bunting" + (words[0] === "H" ? " bunting--ny" : "");
+    bt.setAttribute("role", "img"); bt.setAttribute("aria-label", words.charAt(0) + words.slice(1).toLowerCase());
+    mastEl.after(bt);
+    const build = () => {
+      const narrow = innerWidth <= 900;
+      const W = Math.min(narrow ? mastEl.offsetWidth : 780, mastEl.offsetWidth), fw = narrow ? Math.min(24, W / 17) : 40, fh = fw * 1.3, sag = narrow ? 18 : 34;
+      const H = sag + fh + 18;
+      bt.style.width = W + "px"; bt.style.height = H + "px";
+      if (!narrow) bt.style.top = (mastEl.offsetTop + mastEl.offsetHeight + 4) + "px"; else bt.style.top = "";
+      const y = (t) => 6 + sag * 4 * t * (1 - t), dy = (t) => sag * 4 * (1 - 2 * t) / W;
+      let svg = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="M0,${y(0)} Q${W / 2},${6 + sag * 2} ${W},${y(1)}" fill="none" stroke="#8a6a44" stroke-width="1.4"/>`;
+      const lights = narrow ? 14 : 22;
+      for (let i = 0; i <= lights; i++) { const t = (i + .5) / (lights + 1), x = t * W; svg += `<circle class="bl" cx="${x.toFixed(1)}" cy="${(y(t) + 3).toFixed(1)}" r="${narrow ? 2.4 : 3.4}" style="animation-delay:${(-(i * .37) % 2.4).toFixed(2)}s"/>`; }
+      svg += "</svg>";
+      const chars = [...words]; const n = chars.length;
+      let flags = "";
+      chars.forEach((ch, i) => {
+        if (ch === " ") return;
+        const t = (i + .5) / n, x = t * W, ang = Math.atan(dy(t)) * 57.3;
+        flags += `<span class="bf" style="left:${(x - fw / 2).toFixed(1)}px;top:${(y(t) - 1).toFixed(1)}px;width:${fw.toFixed(1)}px;height:${fh.toFixed(1)}px;font-size:${(fw * .62).toFixed(1)}px;--r:${ang.toFixed(1)}deg;animation-delay:${(-i * .23).toFixed(2)}s"><i>${ch}</i></span>`;
+      });
+      bt.classList.toggle("bunting--sm", fw < 30); bt.innerHTML = svg + flags;
+    };
+    build(); addEventListener("resize", build);
   }
+
   function holidaySnow(host, o = {}) {
     // snow over the hero that settles into a drift along the bottom, with a little red, green and gold among it
     const cv = document.createElement("canvas");
