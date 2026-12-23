@@ -5396,3 +5396,12 @@ ul.work .work__item:hover .work__cta:not(#_):not(#__) { background: #fff !import
 .is-festive .hero { position: relative; isolation: isolate; }
 .holiday-sky { position: absolute; left: 0; top: 0; pointer-events: none; z-index: -1; }
 
+.is-festive .hero .wrap { position: relative; }
+.holiday-greet { position: absolute; left: 50%; top: calc(100% + 14px); transform: translateX(-50%); white-space: nowrap; margin: 0; grid-column: 1 / -1; grid-row: 1; text-transform: uppercase; padding: 6px 14px 7px; border-radius: 999px; font: 500 12px/1.2 var(--f-mono, "Geist Mono", monospace); letter-spacing: .08em; border: 1px solid currentColor; box-shadow: 0 6px 16px rgba(17,17,17,.08); z-index: 2; }
+.holiday-greet b { font-weight: 600; }
+.holiday-greet em { font-style: normal; opacity: .75; }
+.holiday-greet--xmas { color: #c8102e; background: #fff7f5; }
+.holiday-greet--xmas span { color: #1f7a4d; }
+.holiday-greet--newyear { color: #111; background: #fbf1d4; }
+.holiday-greet--newyear span { color: #d9a63a; }
+@media (max-width: 900px) { .holiday-greet { position: static; transform: none; justify-self: center; display: table; margin: 12px auto 0; grid-row: auto; font-size: 11px; white-space: normal; text-align: center; } }

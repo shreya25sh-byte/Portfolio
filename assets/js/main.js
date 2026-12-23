@@ -1335,7 +1335,7 @@ if (jenga) {
     const io3 = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io3.disconnect();
-      import(new URL("assets/js/jenga3d.min.js?v=20261223b", document.baseURI).href)
+      import(new URL("assets/js/jenga3d.min.js?v=20261223d", document.baseURI).href)
         .then((m) => m.default(jenga, {
           CORE, FLUFF, say,
           onScore: (n) => (scoreEl.textContent = n),
@@ -2239,6 +2239,17 @@ document.querySelectorAll("img[loading=lazy]").forEach((im) => {
   const tp = $(".spin-badge textPath");
   if (tp) tp.textContent = "HAPPY HOLIDAYS · COFFEE'S ON ME · SAY HI ·";
   const badge = $(".spin-badge"); if (badge) badge.setAttribute("aria-label", "Happy holidays. Say hi. Go to contact");
+  // a small greeting ribbon under the masthead: Christmas until the 27th, New Year from the 31st to the 6th
+  const greet = m === 11 && day <= 27 ? ["xmas", "Merry Christmas", "from Issue 03"] : (m === 11 && day >= 31) || m === 0 ? ["newyear", "Happy New Year", m === 0 ? "hello, " + d.getFullYear() : "see you in " + (d.getFullYear() + 1)] : null;
+  const mastEl = $(".masthead");
+  if (greet && mastEl) {
+    const g = document.createElement("p");
+    g.className = "holiday-greet holiday-greet--" + greet[0];
+    g.innerHTML = `<span aria-hidden="true">✳</span>&nbsp;<b>${greet[1]}</b>&nbsp;·&nbsp;<em>${greet[2]}</em>`;
+    mastEl.after(g);
+    const place = () => { g.style.top = (mastEl.offsetTop + mastEl.offsetHeight + 14) + "px"; };
+    place(); addEventListener("resize", place);
+  }
   function holidaySnow(host, o = {}) {
     // snow over the hero that settles into a drift along the bottom, with a little red, green and gold among it
     const cv = document.createElement("canvas");
