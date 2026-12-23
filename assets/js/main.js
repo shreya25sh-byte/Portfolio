@@ -2239,66 +2239,69 @@ document.querySelectorAll("img[loading=lazy]").forEach((im) => {
   const tp = $(".spin-badge textPath");
   if (tp) tp.textContent = "HAPPY HOLIDAYS · COFFEE'S ON ME · SAY HI ·";
   const badge = $(".spin-badge"); if (badge) badge.setAttribute("aria-label", "Happy holidays. Say hi. Go to contact");
-  // snow over the hero that settles into a drift along the bottom, with a little red, green and gold among it
-  const hero = $(".hero");
-  if (!hero) return;
-  const cv = document.createElement("canvas");
-  cv.className = "holiday-sky"; cv.setAttribute("aria-hidden", "true");
-  hero.prepend(cv);
-  const ctx = cv.getContext("2d");
-  const FEST = ["#c8102e", "#1f7a4d", "#d9a63a"];
-  const COL = 4, MAXH = 46;
-  let W = 0, H = 0, dpr = 1, pile = [], flakes = [], running = false, raf = 0, last = 0;
-  const size = () => {
-    const r = hero.getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio || 1);
-    const nw = Math.round(r.width), nh = Math.round(r.height);
-    if (nw === W && nh === H) return;
-    const old = pile; W = nw; H = nh; cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px"; cv.style.height = H + "px";
-    pile = Array.from({ length: Math.ceil(W / COL) + 1 }, (_, i) => old[Math.round(i * (old.length - 1) / Math.max(1, Math.ceil(W / COL)))] || 0);
-  };
-  const flake = (y) => {
-    const fest = Math.random() < .16;
-    return { x: Math.random() * W, y: y ?? -10, r: fest ? 2.2 + Math.random() * 1.6 : 1.6 + Math.random() * 2.8, vy: 22 + Math.random() * 30, sw: Math.random() * 6.28, sp: .6 + Math.random() * 1.2, c: fest ? FEST[(Math.random() * 3) | 0] : null, rot: Math.random() * 6.28 };
-  };
-  const drawPile = () => {
-    if (!pile.length) return;
-    ctx.beginPath(); ctx.moveTo(0, H);
-    for (let i = 0; i < pile.length; i++) ctx.lineTo(i * COL, H - pile[i]);
-    ctx.lineTo(W, H); ctx.closePath();
-    ctx.shadowColor = "rgba(17,17,17,.14)"; ctx.shadowBlur = 10; ctx.shadowOffsetY = -2;
-    ctx.fillStyle = "#fffefb"; ctx.fill(); ctx.shadowColor = "transparent";
-    ctx.strokeStyle = "rgba(17,17,17,.08)"; ctx.lineWidth = 1; ctx.beginPath();
-    for (let i = 0; i < pile.length; i++) (i ? ctx.lineTo : ctx.moveTo).call(ctx, i * COL, H - pile[i]);
-    ctx.stroke();
-  };
-  const land = (f) => {
-    const i = Math.max(0, Math.min(pile.length - 1, Math.round(f.x / COL)));
-    if (f.c) return;   // confetti melts into the snow
-    const add = f.r * .55;
-    for (let k = -2; k <= 2; k++) { const j = i + k; if (pile[j] !== undefined) pile[j] = Math.min(MAXH, pile[j] + add * (1 - Math.abs(k) * .3)); }
-    for (let j = 1; j < pile.length - 1; j++) pile[j] = pile[j] * .9 + (pile[j - 1] + pile[j + 1]) * .05;   // soft drift shape
-  };
-  const frame = (t) => {
-    const dt = Math.min(.05, (t - (last || t)) / 1000); last = t;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-    for (const f of flakes) {
-      f.sw += dt * f.sp; f.y += f.vy * dt; f.x += Math.sin(f.sw) * 14 * dt; f.rot += dt;
-      const ground = H - (pile[Math.max(0, Math.min(pile.length - 1, Math.round(f.x / COL)))] || 0);
-      if (f.y >= ground - f.r) { land(f); Object.assign(f, flake()); continue; }
-      if (f.c) { ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(f.rot); ctx.fillStyle = f.c; ctx.globalAlpha = .85; ctx.fillRect(-f.r, -f.r * .6, f.r * 2, f.r * 1.2); ctx.restore(); }
-      else { ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fillStyle = "#fff"; ctx.globalAlpha = .95; ctx.shadowColor = "rgba(17,17,17,.22)"; ctx.shadowBlur = 3; ctx.fill(); ctx.shadowColor = "transparent"; }
-      ctx.globalAlpha = 1;
-    }
-    drawPile();
-    if (running) raf = requestAnimationFrame(frame);
-  };
-  size();
-  if (reduced) { pile = pile.map((_, i) => 14 + Math.sin(i / 9) * 5 + Math.sin(i / 23) * 6); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); drawPile(); return; }
-  pile = pile.map((_, i) => 6 + Math.sin(i / 11) * 2.5);   // a thin first layer so the drift reads straight away
-  flakes = Array.from({ length: Math.round(Math.min(90, W / 16)) }, () => flake(Math.random() * H));
-  addEventListener("resize", () => { size(); });
-  new IntersectionObserver(([e]) => {
-    if (e.isIntersecting && !running) { running = true; last = 0; raf = requestAnimationFrame(frame); }
-    else if (!e.isIntersecting) { running = false; cancelAnimationFrame(raf); }
-  }).observe(hero);
+  function holidaySnow(host, o = {}) {
+    // snow over the hero that settles into a drift along the bottom, with a little red, green and gold among it
+    const cv = document.createElement("canvas");
+    cv.className = "holiday-sky" + (o.cls ? " " + o.cls : ""); cv.setAttribute("aria-hidden", "true");
+    host.prepend(cv);
+    const ctx = cv.getContext("2d");
+    const FEST = ["#c8102e", "#1f7a4d", "#d9a63a"];
+    const COL = 4, MAXH = o.maxH || 46, SPEED = o.speed || 1;
+    let W = 0, H = 0, dpr = 1, pile = [], flakes = [], running = false, raf = 0, last = 0;
+    const size = () => {
+      const r = host.getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio || 1);
+      const nw = Math.round(r.width), nh = Math.round(r.height);
+      if (nw === W && nh === H) return;
+      const old = pile; W = nw; H = nh; cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px"; cv.style.height = H + "px";
+      pile = Array.from({ length: Math.ceil(W / COL) + 1 }, (_, i) => old[Math.round(i * (old.length - 1) / Math.max(1, Math.ceil(W / COL)))] || 0);
+    };
+    const flake = (y) => {
+      const fest = Math.random() < .16;
+      return { x: Math.random() * W, y: y ?? -10, r: fest ? 2.2 + Math.random() * 1.6 : 1.6 + Math.random() * 2.8, vy: (22 + Math.random() * 30) * SPEED, sw: Math.random() * 6.28, sp: .6 + Math.random() * 1.2, c: fest ? FEST[(Math.random() * 3) | 0] : null, rot: Math.random() * 6.28 };
+    };
+    const drawPile = () => {
+      if (!pile.length) return;
+      ctx.beginPath(); ctx.moveTo(0, H);
+      for (let i = 0; i < pile.length; i++) ctx.lineTo(i * COL, H - pile[i]);
+      ctx.lineTo(W, H); ctx.closePath();
+      ctx.shadowColor = "rgba(17,17,17,.14)"; ctx.shadowBlur = 10; ctx.shadowOffsetY = -2;
+      ctx.fillStyle = "#fffefb"; ctx.fill(); ctx.shadowColor = "transparent";
+      ctx.strokeStyle = "rgba(17,17,17,.08)"; ctx.lineWidth = 1; ctx.beginPath();
+      for (let i = 0; i < pile.length; i++) (i ? ctx.lineTo : ctx.moveTo).call(ctx, i * COL, H - pile[i]);
+      ctx.stroke();
+    };
+    const land = (f) => {
+      const i = Math.max(0, Math.min(pile.length - 1, Math.round(f.x / COL)));
+      if (f.c) return;   // confetti melts into the snow
+      const add = f.r * .55;
+      for (let k = -2; k <= 2; k++) { const j = i + k; if (pile[j] !== undefined) pile[j] = Math.min(MAXH, pile[j] + add * (1 - Math.abs(k) * .3)); }
+      for (let j = 1; j < pile.length - 1; j++) pile[j] = pile[j] * .9 + (pile[j - 1] + pile[j + 1]) * .05;   // soft drift shape
+    };
+    const frame = (t) => {
+      const dt = Math.min(.05, (t - (last || t)) / 1000); last = t;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+      for (const f of flakes) {
+        f.sw += dt * f.sp; f.y += f.vy * dt; f.x += Math.sin(f.sw) * 14 * dt; f.rot += dt;
+        const ground = H - (pile[Math.max(0, Math.min(pile.length - 1, Math.round(f.x / COL)))] || 0);
+        if (f.y >= ground - f.r) { land(f); Object.assign(f, flake()); continue; }
+        if (f.c) { ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(f.rot); ctx.fillStyle = f.c; ctx.globalAlpha = .85; ctx.fillRect(-f.r, -f.r * .6, f.r * 2, f.r * 1.2); ctx.restore(); }
+        else { ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fillStyle = "#fff"; ctx.globalAlpha = .95; ctx.shadowColor = "rgba(17,17,17,.22)"; ctx.shadowBlur = 3; ctx.fill(); ctx.shadowColor = "transparent"; }
+        ctx.globalAlpha = 1;
+      }
+      drawPile();
+      if (running && cv.isConnected) raf = requestAnimationFrame(frame);
+    };
+    size();
+    if (reduced) { pile = pile.map((_, i) => 14 + Math.sin(i / 9) * 5 + Math.sin(i / 23) * 6); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); drawPile(); return; }
+    pile = pile.map((_, i) => (o.base || 6) + Math.sin(i / 11) * (o.base ? 5 : 2.5) + Math.sin(i / 29) * (o.base ? 6 : 0));   // a first layer so the drift reads straight away
+    flakes = Array.from({ length: Math.round(Math.min(o.max || 90, W / (o.gap || 16))) }, () => flake(Math.random() * H));
+    addEventListener("resize", () => { size(); });
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !running) { running = true; last = 0; raf = requestAnimationFrame(frame); }
+      else if (!e.isIntersecting) { running = false; cancelAnimationFrame(raf); }
+    }).observe(host);
+  }
+  // the hero gets a slow drift that builds while you read; the first-visit loader gets a quicker fall onto a drift that's already there
+  const hero = $(".hero"); if (hero) holidaySnow(hero);
+  const ld = $(".loader"); if (ld && ld.isConnected) holidaySnow(ld, { base: 22, maxH: 70, speed: 2.2, gap: 12, max: 140, cls: "holiday-sky--loader" });
 })();
