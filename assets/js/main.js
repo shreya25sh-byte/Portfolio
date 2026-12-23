@@ -1335,7 +1335,7 @@ if (jenga) {
     const io3 = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io3.disconnect();
-      import(new URL("assets/js/jenga3d.min.js?v=20261215a", document.baseURI).href)
+      import(new URL("assets/js/jenga3d.min.js?v=20261223a", document.baseURI).href)
         .then((m) => m.default(jenga, {
           CORE, FLUFF, say,
           onScore: (n) => (scoreEl.textContent = n),
@@ -2225,4 +2225,35 @@ document.querySelectorAll("img[loading=lazy]").forEach((im) => {
   };
   addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
   addEventListener("resize", upd); upd();
+})();
+
+/* ---------- Holiday edition (1 Dec – 6 Jan, visitor's own date): a few quiet touches, gone on their own after the season ---------- */
+(() => {
+  const d = new Date(), m = d.getMonth(), day = d.getDate();
+  if (!((m === 11) || (m === 0 && day <= 6))) return;
+  document.documentElement.classList.add("is-festive");
+  // masthead: this issue is the holiday edition
+  const mid = $(".masthead > span:nth-child(2)");
+  if (mid) mid.innerHTML = 'A research zine · <em class="masthead__holiday">holiday edition</em>';
+  // the spinning stamp sends season's greetings
+  const tp = $(".spin-badge textPath");
+  if (tp) tp.textContent = "HAPPY HOLIDAYS · COFFEE'S ON ME · SAY HI ·";
+  const badge = $(".spin-badge"); if (badge) badge.setAttribute("aria-label", "Happy holidays. Say hi. Go to contact");
+  // a light fall of paper confetti over the hero only, in the riso inks
+  const hero = $(".hero");
+  if (!hero || reduced) return;
+  const sky = document.createElement("div");
+  sky.className = "holiday-sky"; sky.setAttribute("aria-hidden", "true");
+  const inks = ["#ff3fa4", "#111", "#ffe14d", "#f5f5f2"];
+  for (let i = 0; i < 22; i++) {
+    const f = document.createElement("i");
+    f.style.left = (Math.random() * 100).toFixed(1) + "%";
+    f.style.setProperty("--s", (4 + Math.random() * 4).toFixed(1) + "px");
+    f.style.setProperty("--c", inks[i % inks.length]);
+    f.style.setProperty("--d", (11 + Math.random() * 10).toFixed(1) + "s");
+    f.style.setProperty("--x", ((Math.random() - .5) * 60).toFixed(0) + "px");
+    f.style.animationDelay = (-Math.random() * 20).toFixed(1) + "s";
+    sky.appendChild(f);
+  }
+  hero.prepend(sky);
 })();

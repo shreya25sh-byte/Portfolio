@@ -5389,3 +5389,13 @@ ul.work .work__item:hover .work__cta:not(#_):not(#__) { background: #fff !import
 .kl-try__list b { color: var(--kleeno, #1c3579); }
 .kl-try__note { font-size: 12px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
 @media (max-width: 760px) { .kl-try { flex-direction: column; align-items: center; gap: 24px; } }
+
+/* ==== Holiday edition (JS adds .is-festive 1 Dec – 6 Jan) ==== */
+.masthead__holiday { font-style: normal; color: var(--accent, #ff3fa4); }
+.is-festive .hero { position: relative; isolation: isolate; }
+.holiday-sky { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; }
+.holiday-sky i { position: absolute; top: -12px; width: var(--s); height: var(--s); border-radius: 50%; background: var(--c); opacity: .55;
+  animation: holidayFall var(--d) linear infinite; }
+.holiday-sky i:nth-child(3n) { border-radius: 1px; transform: rotate(45deg); }
+@keyframes holidayFall { from { transform: translate(0, -12px) rotate(0deg); } to { transform: translate(var(--x), calc(100vh + 24px)) rotate(240deg); } }
+@media (prefers-reduced-motion: reduce) { .holiday-sky { display: none; } }
