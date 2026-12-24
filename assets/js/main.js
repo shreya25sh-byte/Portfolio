@@ -1335,7 +1335,7 @@ if (jenga) {
     const io3 = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io3.disconnect();
-      import(new URL("assets/js/jenga3d.min.js?v=20261224b", document.baseURI).href)
+      import(new URL("assets/js/jenga3d.min.js?v=20261224c", document.baseURI).href)
         .then((m) => m.default(jenga, {
           CORE, FLUFF, say,
           onScore: (n) => (scoreEl.textContent = n),
@@ -2357,5 +2357,36 @@ document.querySelectorAll("img[loading=lazy]").forEach((im) => {
   }
   // the hero gets a slow drift that builds while you read; the first-visit loader gets a quicker fall onto a drift that's already there
   const hero = $(".hero"); if (hero) holidaySnow(hero, { scale: 1.3, gap: 6, max: 220 });
+  // a snow cap settling on the yellow roles band: lumpy, overhanging the edge a little, and slowly getting deeper
+  const band = $(".roles");
+  if (band) {
+    const cap = document.createElement("canvas"); cap.className = "roles-snow"; cap.setAttribute("aria-hidden", "true"); band.prepend(cap);
+    const g = cap.getContext("2d"); const UP = 26, DOWN = 10;
+    let w = 0, depth = reduced ? 13 : 4, seed = Array.from({ length: 400 }, () => Math.random());
+    const paint = () => {
+      const r = band.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+      if (Math.round(r.width) !== w) { w = Math.round(r.width); cap.width = w * dpr; cap.height = (UP + DOWN) * dpr; cap.style.width = w + "px"; cap.style.height = UP + DOWN + "px"; }
+      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, UP + DOWN);
+      const step = 6, n = Math.ceil(w / step) + 1, top = [];
+      for (let i = 0; i <= n; i++) { const t = i / n; top.push(UP - depth * (.72 + .28 * Math.sin(t * 19 + seed[0] * 6) * .5 + .28 * seed[i % 400] * .6) - Math.sin(t * 7 + seed[1] * 5) * depth * .18); }
+      // shadow cast down onto the band
+      g.fillStyle = "rgba(90,70,20,.16)"; g.filter = "blur(2.5px)"; g.fillRect(0, UP + 1, w, 4); g.filter = "none";
+      // the cap, with little clumps hanging over the front edge
+      g.beginPath(); g.moveTo(0, UP + 1);
+      for (let i = 0; i <= n; i++) g.lineTo(i * step, top[i]);
+      g.lineTo(w, UP + 1);
+      for (let i = n; i >= 0; i -= 1) { const hang = seed[(i * 7) % 400] > .86 ? 2 + seed[(i * 3) % 400] * Math.min(7, depth * .45) : seed[(i * 5) % 400] * 1.4; g.lineTo(i * step, UP + 1 + hang); }
+      g.closePath();
+      const gr = g.createLinearGradient(0, UP - depth, 0, UP + DOWN); gr.addColorStop(0, "#ffffff"); gr.addColorStop(.7, "#f8fafd"); gr.addColorStop(1, "#e7ecf4");
+      g.fillStyle = gr; g.fill();
+      g.strokeStyle = "rgba(140,150,170,.25)"; g.lineWidth = 1; g.beginPath(); for (let i = 0; i <= n; i++) (i ? g.lineTo : g.moveTo).call(g, i * step, top[i] + 1.5); g.stroke();
+    };
+    paint(); addEventListener("resize", paint);
+    if (!reduced) {
+      let on = false, tm = 0;
+      const grow = () => { if (!on || depth >= 17) return; depth = Math.min(17, depth + .25); paint(); tm = setTimeout(grow, 900); };
+      new IntersectionObserver(([e]) => { on = e.isIntersecting; clearTimeout(tm); if (on) grow(); }).observe(band);
+    }
+  }
   const ld = $(".loader"); if (ld && ld.isConnected) holidaySnow(ld, { base: 22, maxH: 70, speed: 2.2, gap: 5, max: 260, scale: 1.6, cls: "holiday-sky--loader" });
 })();

@@ -5415,3 +5415,4 @@ ul.work .work__item:hover .work__cta:not(#_):not(#__) { background: #fff !import
 @media (prefers-reduced-motion: reduce) { .bunting .bf, .bunting .bl { animation: none; } }
 .bunting--sm .bf::before { display: none; }
 .bunting--sm .bf i { margin-top: 0; }
+.roles-snow { position: absolute; left: 0; top: -26px; pointer-events: none; z-index: 3; }
