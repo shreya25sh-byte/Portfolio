@@ -1335,7 +1335,7 @@ if (jenga) {
     const io3 = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io3.disconnect();
-      import(new URL("assets/js/jenga3d.min.js?v=20261224d", document.baseURI).href)
+      import(new URL("assets/js/jenga3d.min.js?v=20261224f", document.baseURI).href)
         .then((m) => m.default(jenga, {
           CORE, FLUFF, say,
           onScore: (n) => (scoreEl.textContent = n),
@@ -2242,6 +2242,35 @@ document.querySelectorAll("img[loading=lazy]").forEach((im) => {
   // cozy bunting under the masthead: kraft-paper pennants on a twine swag, with a string of warm fairy lights.
   // "Merry Christmas" until the 27th, "Happy New Year" from the 31st to the 6th.
   const words = m === 11 && day <= 27 ? "MERRY CHRISTMAS" : (m === 11 && day >= 31) || m === 0 ? "HAPPY NEW YEAR" : null;
+  const drawBunting = (bt, W, narrow, fw, sag) => {
+    const fh = fw * 1.3, H = sag + fh + 18;
+    bt.style.width = W + "px"; bt.style.height = H + "px";
+      const y = (t) => 6 + sag * 4 * t * (1 - t), dy = (t) => sag * 4 * (1 - 2 * t) / W;
+    let svg = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="M0,${y(0)} Q${W / 2},${6 + sag * 2} ${W},${y(1)}" fill="none" stroke="#8a6a44" stroke-width="1.4"/>`;
+    const lights = narrow ? 14 : 22;
+    for (let i = 0; i <= lights; i++) { const t = (i + .5) / (lights + 1), x = t * W; svg += `<circle class="bl" cx="${x.toFixed(1)}" cy="${(y(t) + 3).toFixed(1)}" r="${narrow ? 2.4 : 3.4}" style="animation-delay:${(-(i * .37) % 2.4).toFixed(2)}s"/>`; }
+    svg += "</svg>";
+    const chars = [...words]; const n = chars.length;
+    let flags = "";
+    chars.forEach((ch, i) => {
+      if (ch === " ") return;
+      const t = (i + .5) / n, x = t * W, ang = Math.atan(dy(t)) * 57.3;
+      flags += `<span class="bf" style="left:${(x - fw / 2).toFixed(1)}px;top:${(y(t) - 1).toFixed(1)}px;width:${fw.toFixed(1)}px;height:${fh.toFixed(1)}px;font-size:${(fw * .62).toFixed(1)}px;--r:${ang.toFixed(1)}deg;animation-delay:${(-i * .23).toFixed(2)}s"><i>${ch}</i></span>`;
+    });
+    bt.classList.toggle("bunting--sm", fw < 30); bt.innerHTML = svg + flags;
+  };
+  // the first-visit loader says it too
+  const ldLabel = $(".loader .loader__label");
+  if (words && ldLabel) {
+    const lg = document.createElement("p");
+    lg.className = "loader__greet" + (words[0] === "H" ? " loader__greet--ny" : "");
+    lg.innerHTML = `<span aria-hidden="true">✳</span> ${words[0] === "H" ? "Happy New Year" : "Merry Christmas"}`;
+    ldLabel.before(lg);
+    const lb = document.createElement("div"); lb.className = "bunting bunting--loader" + (words[0] === "H" ? " bunting--ny" : ""); lb.setAttribute("aria-hidden", "true");
+    $(".loader").prepend(lb);
+    const lbuild = () => { const narrow = innerWidth <= 900, W = Math.min(780, innerWidth - 40), fw = narrow ? Math.min(24, W / 17) : 40; drawBunting(lb, W, narrow, fw, narrow ? 18 : 34); };
+    lbuild(); addEventListener("resize", lbuild);
+  }
   const mastEl = $(".masthead");
   if (words && mastEl) {
     const bt = document.createElement("div");
@@ -2250,23 +2279,9 @@ document.querySelectorAll("img[loading=lazy]").forEach((im) => {
     mastEl.after(bt);
     const build = () => {
       const narrow = innerWidth <= 900;
-      const W = Math.min(narrow ? mastEl.offsetWidth : 780, mastEl.offsetWidth), fw = narrow ? Math.min(24, W / 17) : 40, fh = fw * 1.3, sag = narrow ? 18 : 34;
-      const H = sag + fh + 18;
-      bt.style.width = W + "px"; bt.style.height = H + "px";
+      const W = Math.min(narrow ? mastEl.offsetWidth : 780, mastEl.offsetWidth), fw = narrow ? Math.min(24, W / 17) : 40, sag = narrow ? 18 : 34;
       if (!narrow) bt.style.top = (mastEl.offsetTop + mastEl.offsetHeight + 4) + "px"; else bt.style.top = "";
-      const y = (t) => 6 + sag * 4 * t * (1 - t), dy = (t) => sag * 4 * (1 - 2 * t) / W;
-      let svg = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="M0,${y(0)} Q${W / 2},${6 + sag * 2} ${W},${y(1)}" fill="none" stroke="#8a6a44" stroke-width="1.4"/>`;
-      const lights = narrow ? 14 : 22;
-      for (let i = 0; i <= lights; i++) { const t = (i + .5) / (lights + 1), x = t * W; svg += `<circle class="bl" cx="${x.toFixed(1)}" cy="${(y(t) + 3).toFixed(1)}" r="${narrow ? 2.4 : 3.4}" style="animation-delay:${(-(i * .37) % 2.4).toFixed(2)}s"/>`; }
-      svg += "</svg>";
-      const chars = [...words]; const n = chars.length;
-      let flags = "";
-      chars.forEach((ch, i) => {
-        if (ch === " ") return;
-        const t = (i + .5) / n, x = t * W, ang = Math.atan(dy(t)) * 57.3;
-        flags += `<span class="bf" style="left:${(x - fw / 2).toFixed(1)}px;top:${(y(t) - 1).toFixed(1)}px;width:${fw.toFixed(1)}px;height:${fh.toFixed(1)}px;font-size:${(fw * .62).toFixed(1)}px;--r:${ang.toFixed(1)}deg;animation-delay:${(-i * .23).toFixed(2)}s"><i>${ch}</i></span>`;
-      });
-      bt.classList.toggle("bunting--sm", fw < 30); bt.innerHTML = svg + flags;
+      drawBunting(bt, W, narrow, fw, sag);
     };
     build(); addEventListener("resize", build);
   }
