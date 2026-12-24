@@ -1335,7 +1335,7 @@ if (jenga) {
     const io3 = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io3.disconnect();
-      import(new URL("assets/js/jenga3d.min.js?v=20261223f", document.baseURI).href)
+      import(new URL("assets/js/jenga3d.min.js?v=20261224a", document.baseURI).href)
         .then((m) => m.default(jenga, {
           CORE, FLUFF, say,
           onScore: (n) => (scoreEl.textContent = n),
@@ -2288,18 +2288,21 @@ document.querySelectorAll("img[loading=lazy]").forEach((im) => {
     };
     // pre-rendered sprites: a soft round flake (feathered edge, faint cool rim so it reads on paper) and a fine six-armed crystal
     const sprite = (sz, draw) => { const c = document.createElement("canvas"); c.width = c.height = sz; draw(c.getContext("2d"), sz / 2); return c; };
-    const SOFT = sprite(32, (g, h) => { const gr = g.createRadialGradient(h, h, 0, h, h, h);
-      gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(.45, "rgba(255,255,255,.95)"); gr.addColorStop(.7, "rgba(214,222,236,.55)"); gr.addColorStop(1, "rgba(214,222,236,0)");
+    // each flake carries a soft shadow just below it (light comes from above), then a feathered white body
+    const SOFT = sprite(36, (g, h) => {
+      const sh = g.createRadialGradient(h, h + 2.2, 0, h, h + 2.2, h * .8); sh.addColorStop(0, "rgba(110,120,140,.38)"); sh.addColorStop(1, "rgba(110,120,140,0)");
+      g.fillStyle = sh; g.fillRect(0, 0, h * 2, h * 2);
+      const gr = g.createRadialGradient(h, h, 0, h, h, h * .72); gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(.6, "rgba(255,255,255,.96)"); gr.addColorStop(1, "rgba(255,255,255,0)");
       g.fillStyle = gr; g.fillRect(0, 0, h * 2, h * 2); });
     const CRYSTAL = sprite(64, (g, h) => { g.translate(h, h); g.lineCap = "round";
-      const arms = (col, lw) => { g.strokeStyle = col; g.lineWidth = lw; for (let k = 0; k < 6; k++) { g.save(); g.rotate(k * Math.PI / 3); g.beginPath();
+      const arms = (col, lw, oy) => { g.strokeStyle = col; g.lineWidth = lw; for (let k = 0; k < 6; k++) { g.save(); g.translate(0, oy); g.rotate(k * Math.PI / 3); g.beginPath();
         g.moveTo(0, 0); g.lineTo(0, -26); g.moveTo(0, -11); g.lineTo(-6, -17); g.moveTo(0, -11); g.lineTo(6, -17); g.moveTo(0, -19); g.lineTo(-4, -23); g.moveTo(0, -19); g.lineTo(4, -23); g.stroke(); g.restore(); } };
-      arms("rgba(170,184,206,.55)", 5); arms("#fff", 2.6); });
+      arms("rgba(110,122,145,.4)", 3.4, 2.4); arms("#fff", 2.6, 0); });
     // three depths: far = tiny, slow and faint; near = larger, faster and a few are crystals
     const flake = (y) => {
       const z = Math.random(), depth = z < .55 ? 0 : z < .88 ? 1 : 2;
-      const r = [.7 + Math.random() * .7, 1.3 + Math.random() * .9, 2.2 + Math.random() * 1.4][depth];
-      return { x: Math.random() * W, y: y ?? -8, r, depth, a: [.55, .8, .95][depth], vy: (10 + r * 9 + Math.random() * 6) * SPEED, sw: Math.random() * 6.28, sp: .4 + Math.random() * .9, amp: 6 + r * 5,
+      const r = [.7 + Math.random() * .7, 1.3 + Math.random() * .9, 2.2 + Math.random() * 1.4][depth] * (o.scale || 1);
+      return { x: Math.random() * W, y: y ?? -8, r, depth, a: o.scale ? [.85, .95, 1][depth] : [.55, .8, .95][depth], vy: (10 + r * 9 + Math.random() * 6) * SPEED, sw: Math.random() * 6.28, sp: .4 + Math.random() * .9, amp: 6 + r * 5,
         crystal: depth === 2 && Math.random() < .45, rot: Math.random() * 6.28, vr: (Math.random() - .5) * .8, c: null };
     };
     let wind = 0, wt = Math.random() * 100;
@@ -2310,7 +2313,9 @@ document.querySelectorAll("img[loading=lazy]").forEach((im) => {
       for (let i = 0; i < pile.length; i++) ctx.lineTo(i * COL, H - pile[i]);
       ctx.lineTo(W, H); ctx.closePath();
       const gr = ctx.createLinearGradient(0, top, 0, H); gr.addColorStop(0, "#ffffff"); gr.addColorStop(.5, "#fbfcfe"); gr.addColorStop(1, "#eef2f8");
-      ctx.shadowColor = "rgba(120,135,160,.22)"; ctx.shadowBlur = 8; ctx.shadowOffsetY = -1; ctx.fillStyle = gr; ctx.fill(); ctx.shadowColor = "transparent"; ctx.shadowOffsetY = 0;
+      ctx.fillStyle = gr; ctx.fill();
+      ctx.save(); ctx.clip(); ctx.translate(0, 3); ctx.beginPath(); for (let i = 0; i < pile.length; i++) (i ? ctx.lineTo : ctx.moveTo).call(ctx, i * COL, H - pile[i]);
+      ctx.strokeStyle = "rgba(120,132,155,.22)"; ctx.lineWidth = 4; ctx.filter = "blur(2px)"; ctx.stroke(); ctx.restore(); ctx.filter = "none";
       // a few glints on the surface
       ctx.fillStyle = "rgba(255,255,255,.95)";
       for (let i = 3; i < pile.length; i += 7) { if ((i * 37) % 5 > 1) continue; ctx.globalAlpha = .5 + .5 * Math.sin(wt * 1.7 + i); ctx.fillRect(i * COL, H - pile[i] + 2 + (i % 3), 1.2, 1.2); }
@@ -2352,5 +2357,5 @@ document.querySelectorAll("img[loading=lazy]").forEach((im) => {
   }
   // the hero gets a slow drift that builds while you read; the first-visit loader gets a quicker fall onto a drift that's already there
   const hero = $(".hero"); if (hero) holidaySnow(hero);
-  const ld = $(".loader"); if (ld && ld.isConnected) holidaySnow(ld, { base: 22, maxH: 70, speed: 2.2, gap: 6, max: 220, cls: "holiday-sky--loader" });
+  const ld = $(".loader"); if (ld && ld.isConnected) holidaySnow(ld, { base: 22, maxH: 70, speed: 2.2, gap: 5, max: 260, scale: 1.6, cls: "holiday-sky--loader" });
 })();
