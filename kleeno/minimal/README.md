@@ -1,13 +1,13 @@
 # Kleeno Minimal · robot cleaning app
 
-A third take on the [Kleeno](../README.md) concept: the same app and flows, redesigned in a minimal style inspired by modern travel and ride apps. It is a personal design project; Kleeno is a fictional company.
+A third take on the [Kleeno](../README.md) concept: the same app and flows, redesigned in a minimal style with its own playful identity. It is a personal design project; Kleeno is a fictional company.
 
 ## The direction
 
 - **Fewer words:** each screen keeps only what someone needs to act. Extra explanations and sub-lines are gone.
-- **White space first:** white screens, black type, large bold page titles, flat cards with thin borders.
+- **White space first:** white screens, indigo type, large bold page titles, flat cards with thin borders.
 - **A little playful:** soft mint, sky, butter and blush gradient tiles on the home screen, a violet gradient streak card with a slow shine, gentle background glows, tiles that pop in and lift when tapped, and a coral marker on the active tab. All motion switches off when the phone asks for reduced motion.
-- **Black main buttons:** one black main action per screen.
+- **Its own look:** one violet pill button for the main action on each screen, deep indigo text instead of pure black, and soft lilac chips and tabs.
 - **Colour means something:** red only for problems and urgent help, amber for warnings, green for done.
 - **Same inclusive features:** Hindi mode, larger text, high contrast, glove mode and reduced motion all still work.
 
