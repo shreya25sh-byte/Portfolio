@@ -243,7 +243,7 @@ button[style*="background: rgb(31, 97, 73)"][style*="color: rgb(255, 255, 255)"]
 .ezcard::after{display:none}
 /* ===== Kleeno Minimal: white space, black type, one quiet accent. No glows, grain, gradients or drop shadows. ===== */
 :root{--ink:#111111;--deep:#111111;--teal:#111111;--mid:#222222;--acc:#1b533e;--glow:#1b533e;--bg:#ffffff;--line:#ebebeb;--sub:#6a6a6a}
-.ambient,.shim,.hdr::before,.hdr::after,.hero::before,.robohero::before,.robohero::after{display:none!important}
+.hdr::before,.hdr::after{display:none!important}
 .scroll{background:#ffffff!important}
 #dc-root,[data-contrast]{letter-spacing:-.01em}
 /* headers: white, big bold black titles */
@@ -301,16 +301,33 @@ button:focus-visible,input:focus-visible{outline:3px solid #111111!important}
 html body button[style*="background: rgb(31, 97, 73)"][style]{background:#111111!important;background-image:none!important;box-shadow:none!important}
 /* ===== Kleeno Minimal · playful layer: fewer words, soft colour blocks ===== */
 [data-trim]{display:none!important}
-.scroll button.eztile:nth-child(4n+1),.scroll button.eztile:nth-child(4n+1)[style]{background:#e2f6ec!important;border-color:transparent!important}
-.scroll button.eztile:nth-child(4n+2),.scroll button.eztile:nth-child(4n+2)[style]{background:#e3efff!important;border-color:transparent!important}
-.scroll button.eztile:nth-child(4n+3),.scroll button.eztile:nth-child(4n+3)[style]{background:#fff1cc!important;border-color:transparent!important}
-.scroll button.eztile:nth-child(4n+4),.scroll button.eztile:nth-child(4n+4)[style]{background:#ffe4df!important;border-color:transparent!important}
+.scroll button.eztile:nth-child(4n+1),.scroll button.eztile:nth-child(4n+1)[style]{background:linear-gradient(150deg,#d6f3e4 0%,#ffffff 92%)!important;border-color:transparent!important}
+.scroll button.eztile:nth-child(4n+2),.scroll button.eztile:nth-child(4n+2)[style]{background:linear-gradient(150deg,#dbe9ff 0%,#ffffff 92%)!important;border-color:transparent!important}
+.scroll button.eztile:nth-child(4n+3),.scroll button.eztile:nth-child(4n+3)[style]{background:linear-gradient(150deg,#ffecb8 0%,#ffffff 92%)!important;border-color:transparent!important}
+.scroll button.eztile:nth-child(4n+4),.scroll button.eztile:nth-child(4n+4)[style]{background:linear-gradient(150deg,#ffdcd5 0%,#ffffff 92%)!important;border-color:transparent!important}
 .scroll button.eztile [style*="width: 44px"][style*="border-radius"]{background:#ffffff!important;border-radius:50%!important}
 .scroll button.eztile{border-radius:22px!important}
-.hero,.hero[style]{background:#5b3fe0!important;border-radius:24px!important}
+.hero,.hero[style]{background:linear-gradient(135deg,#7a5cff 0%,#5b3fe0 55%,#3f27b8 100%)!important;border-radius:24px!important;position:relative;overflow:hidden}
 .hdr button[style*="border: 1px solid rgb(207, 216, 220)"],.hdr button[style*="rgba(255, 255, 255"]{background:#efeaff!important;color:#2d1f7a!important}
 nav.mainnav>button[aria-current=page]::after{background:#ff6a55!important;height:3px!important;border-radius:3px!important}
 .scroll [style*="border: 1px solid rgb(230, 232, 235)"]{border-radius:20px!important}
+
+/* gradients and gentle motion, back */
+.ambient .a1{background:radial-gradient(closest-side,rgba(122,92,255,.16),transparent)!important}
+.ambient .a2{background:radial-gradient(closest-side,rgba(47,191,133,.14),transparent)!important}
+.hero::before{display:block!important;content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent 0 70%,rgba(255,255,255,.22) 80%,transparent 90%);opacity:1!important;animation:kxspin 9s linear infinite!important;pointer-events:none}
+.hero>*{position:relative;z-index:1}
+@keyframes kxspin{to{transform:rotate(360deg)}}
+.scroll button.eztile{transition:transform .18s cubic-bezier(.3,1.6,.5,1),box-shadow .2s!important}
+.scroll button.eztile:hover{transform:translateY(-2px)}
+.scroll button.eztile:active{transform:scale(.96)!important}
+.scroll button.eztile [style*="width: 44px"][style*="border-radius"]{animation:kxpop .5s cubic-bezier(.3,1.6,.5,1) both}
+.scroll button.eztile:nth-child(2) [style*="width: 44px"]{animation-delay:.06s}
+.scroll button.eztile:nth-child(3) [style*="width: 44px"]{animation-delay:.12s}
+.scroll button.eztile:nth-child(4) [style*="width: 44px"]{animation-delay:.18s}
+@keyframes kxpop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+button[style*="background: rgb(38, 111, 84)"],button[style*="background: rgb(27, 83, 62)"],button[style*="background: rgb(31, 97, 73)"],.bookbtn,html body button[style*="background: rgb(31, 97, 73)"][style]{background:linear-gradient(180deg,#2b2b2b,#0a0a0a)!important}
+@media (prefers-reduced-motion:reduce){.hero::before,.scroll button.eztile [style*="width: 44px"]{animation:none!important}.scroll button.eztile:hover{transform:none}}
 </style>
 </helmet>
 <div lang="{{langCode}}" data-contrast="{{contrast}}" data-glove="{{gloveAttr}}" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #ffffff; font-family: Epilogue, 'Noto Sans Devanagari', system-ui, sans-serif; color: #3b3f45; overflow: hidden">
@@ -913,7 +930,7 @@ nav.mainnav>button[aria-current=page]::after{background:#ff6a55!important;height
         <div class="ring" role="img" aria-label="{{streakAria}}" style="{{streakRing}}"><div style="width: 68px; height: 68px; border-radius: 99px; background: #1b533e; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1"><b style="font-size: 26px; font-variant-numeric: tabular-nums">21</b><span style="font-size: 11px; font-weight: 600; opacity: .9">{{HB.days}}</span></div></div>
         <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
           <b style="font-size: 18px; line-height: 1.25">{{HB.streakTitle}}</b>
-          <span data-trim="1" style="font-size: 14px; opacity: .92; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{HB.streakSub}}</span>
+          <span style="font-size: 14px; opacity: .92; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{HB.streakSub}}</span>
           <div style="display: flex; align-items: center; gap: 8px; margin-top: 4px">
             <span style="font-size: 12px; font-weight: 700; white-space: nowrap">{{crewLevel}}</span>
             <div role="progressbar" aria-label="{{crewAria}}" aria-valuemin="0" aria-valuemax="500" aria-valuenow="{{crewNow}}" style="flex: 1; height: 6px; border-radius: 6px; background: rgba(255,255,255,.25); overflow: hidden"><div style="{{crewBar}}"></div></div>
