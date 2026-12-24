@@ -1335,7 +1335,7 @@ if (jenga) {
     const io3 = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io3.disconnect();
-      import(new URL("assets/js/jenga3d.min.js?v=20261224c", document.baseURI).href)
+      import(new URL("assets/js/jenga3d.min.js?v=20261224d", document.baseURI).href)
         .then((m) => m.default(jenga, {
           CORE, FLUFF, say,
           onScore: (n) => (scoreEl.textContent = n),
@@ -2290,14 +2290,14 @@ document.querySelectorAll("img[loading=lazy]").forEach((im) => {
     const sprite = (sz, draw) => { const c = document.createElement("canvas"); c.width = c.height = sz; draw(c.getContext("2d"), sz / 2); return c; };
     // each flake carries a soft shadow just below it (light comes from above), then a feathered white body
     const SOFT = sprite(36, (g, h) => {
-      const sh = g.createRadialGradient(h, h + 2.2, 0, h, h + 2.2, h * .8); sh.addColorStop(0, "rgba(110,120,140,.38)"); sh.addColorStop(1, "rgba(110,120,140,0)");
+      const sh = g.createRadialGradient(h, h * 1.42, 0, h, h * 1.42, h * .58); sh.addColorStop(0, "rgba(100,110,130,.42)"); sh.addColorStop(1, "rgba(110,120,140,0)");
       g.fillStyle = sh; g.fillRect(0, 0, h * 2, h * 2);
-      const gr = g.createRadialGradient(h, h, 0, h, h, h * .72); gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(.6, "rgba(255,255,255,.96)"); gr.addColorStop(1, "rgba(255,255,255,0)");
+      const gr = g.createRadialGradient(h, h * .86, 0, h, h * .86, h * .6); gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(.6, "rgba(255,255,255,.96)"); gr.addColorStop(1, "rgba(255,255,255,0)");
       g.fillStyle = gr; g.fillRect(0, 0, h * 2, h * 2); });
-    const CRYSTAL = sprite(64, (g, h) => { g.translate(h, h); g.lineCap = "round";
-      const arms = (col, lw, oy) => { g.strokeStyle = col; g.lineWidth = lw; for (let k = 0; k < 6; k++) { g.save(); g.translate(0, oy); g.rotate(k * Math.PI / 3); g.beginPath();
-        g.moveTo(0, 0); g.lineTo(0, -26); g.moveTo(0, -11); g.lineTo(-6, -17); g.moveTo(0, -11); g.lineTo(6, -17); g.moveTo(0, -19); g.lineTo(-4, -23); g.moveTo(0, -19); g.lineTo(4, -23); g.stroke(); g.restore(); } };
-      arms("rgba(110,122,145,.4)", 3.4, 2.4); arms("#fff", 2.6, 0); });
+    const crystalArms = (col, lw) => sprite(64, (g, h) => { g.translate(h, h); g.lineCap = "round"; g.strokeStyle = col; g.lineWidth = lw;
+      for (let k = 0; k < 6; k++) { g.save(); g.rotate(k * Math.PI / 3); g.beginPath();
+        g.moveTo(0, 0); g.lineTo(0, -26); g.moveTo(0, -11); g.lineTo(-6, -17); g.moveTo(0, -11); g.lineTo(6, -17); g.moveTo(0, -19); g.lineTo(-4, -23); g.moveTo(0, -19); g.lineTo(4, -23); g.stroke(); g.restore(); } });
+    const CRYSTAL = crystalArms("#fff", 2.8), CRYSTAL_SH = crystalArms("rgba(100,112,135,.45)", 3.4);
     // three depths: far = tiny, slow and faint; near = larger, faster and a few are crystals
     const flake = (y) => {
       const z = Math.random(), depth = z < .55 ? 0 : z < .88 ? 1 : 2;
@@ -2338,7 +2338,7 @@ document.querySelectorAll("img[loading=lazy]").forEach((im) => {
         const ground = H - (pile[Math.max(0, Math.min(pile.length - 1, Math.round(f.x / COL)))] || 0);
         if (f.y >= ground - f.r) { land(f); Object.assign(f, flake()); continue; }
         ctx.globalAlpha = f.a;
-        if (f.crystal) { const s2 = f.r * 3.4; ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(f.rot); ctx.drawImage(CRYSTAL, -s2, -s2, s2 * 2, s2 * 2); ctx.restore(); }
+        if (f.crystal) { const s2 = f.r * 3.4; ctx.save(); ctx.translate(f.x, f.y + Math.max(1.5, f.r * .6)); ctx.rotate(f.rot); ctx.drawImage(CRYSTAL_SH, -s2, -s2, s2 * 2, s2 * 2); ctx.restore(); ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(f.rot); ctx.drawImage(CRYSTAL, -s2, -s2, s2 * 2, s2 * 2); ctx.restore(); }
         else { const s2 = f.r * 2.2; ctx.drawImage(SOFT, f.x - s2, f.y - s2, s2 * 2, s2 * 2); }
       }
       ctx.globalAlpha = 1;
