@@ -1335,7 +1335,7 @@ if (jenga) {
     const io3 = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io3.disconnect();
-      import(new URL("assets/js/jenga3d.min.js?v=20261224a", document.baseURI).href)
+      import(new URL("assets/js/jenga3d.min.js?v=20261224b", document.baseURI).href)
         .then((m) => m.default(jenga, {
           CORE, FLUFF, say,
           onScore: (n) => (scoreEl.textContent = n),
@@ -2356,6 +2356,6 @@ document.querySelectorAll("img[loading=lazy]").forEach((im) => {
     }).observe(host);
   }
   // the hero gets a slow drift that builds while you read; the first-visit loader gets a quicker fall onto a drift that's already there
-  const hero = $(".hero"); if (hero) holidaySnow(hero);
+  const hero = $(".hero"); if (hero) holidaySnow(hero, { scale: 1.3, gap: 6, max: 220 });
   const ld = $(".loader"); if (ld && ld.isConnected) holidaySnow(ld, { base: 22, maxH: 70, speed: 2.2, gap: 5, max: 260, scale: 1.6, cls: "holiday-sky--loader" });
 })();
